@@ -1,0 +1,67 @@
+/* VIRSTON · закреплённая верхняя зона: шапка + навигация */
+:root{
+  --tb-hdr:72px;
+  --tb-total:72px;
+  --tb-paper:#FAFAF7;
+  --tb-card:#F2F1EC;
+  --tb-ink:#0E0E10;
+  --tb-line:rgba(14,14,16,.12);
+  --tb-brand:#E62B53;
+  --tb-brand-deep:#B81C3F;
+  --tb-brand-hot:#FF4F74;
+  --above-h:var(--tb-total);
+  --hdr-h:var(--tb-total);
+}
+html{ scroll-padding-top:calc(var(--tb-total) + 16px); overflow-x:clip; }
+body{ overflow-x:clip; padding-top:var(--tb-total); }
+
+#hdr, header.vtop-header{
+  position:fixed !important; top:0; left:0; right:0; width:100%;
+  z-index:60; background:var(--tb-paper);
+  border-bottom:1px solid var(--tb-line);
+  transition:box-shadow .25s ease, background-color .25s ease;
+}
+.vtop-crumbs{
+  position:fixed !important; left:0; right:0; width:100%;
+  top:var(--tb-hdr); z-index:59;
+  background:var(--tb-paper);
+  border-bottom:1px solid var(--tb-line);
+  transition:box-shadow .25s ease, background-color .25s ease;
+}
+.vtop-stuck{
+  box-shadow:0 10px 30px -18px rgba(14,14,16,.55);
+  background:rgba(250,250,247,.94);
+  backdrop-filter:blur(10px) saturate(140%);
+  -webkit-backdrop-filter:blur(10px) saturate(140%);
+}
+.vtop-crumbs.vtop-stuck{ box-shadow:0 14px 26px -22px rgba(14,14,16,.5); }
+
+.mob-menu-overlay{
+  top:var(--tb-total) !important;
+  max-height:calc(100vh - var(--tb-total));
+  overflow-y:auto; z-index:58 !important;
+}
+
+.hero-fit{
+  min-height:calc(100vh - var(--tb-total));
+  min-height:calc(100svh - var(--tb-total));
+}
+section[id], form[id], div[id]{ scroll-margin-top:calc(var(--tb-total) + 16px); }
+
+*{ scrollbar-width:thin; scrollbar-color:var(--tb-brand) var(--tb-card); }
+::-webkit-scrollbar{ width:11px; height:11px; }
+::-webkit-scrollbar-track{ background:var(--tb-card); }
+::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,var(--tb-brand),var(--tb-brand-deep));
+  border:3px solid var(--tb-card); border-radius:99px;
+}
+::-webkit-scrollbar-thumb:hover{ background:linear-gradient(180deg,var(--tb-brand-hot),var(--tb-ink)); }
+::-webkit-scrollbar-corner{ background:var(--tb-card); }
+
+@media (prefers-reduced-motion:reduce){
+  #hdr, header.vtop-header, .vtop-crumbs{ transition:none; }
+}
+@media print{
+  #hdr, header.vtop-header, .vtop-crumbs{ position:static !important; }
+  body{ padding-top:0; }
+}

@@ -141,8 +141,196 @@
     text-align:center; border-bottom:none !important;
   }
   .mob-menu-overlay .mob-cta:hover { background:#B81C3F !important; }
-</style>
-  <link rel="stylesheet" href="assets/shared/hero-fit.css" />
+    /* ── VIRSTON · hero страниц решений: ручная посадка в экран ── */
+  :root { --hdr-h: 72px; }
+  html { scroll-padding-top: calc(var(--hdr-h) + 14px); }
+  * { scrollbar-width: thin; scrollbar-color: #E62B53 #F2F1EC; }
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track { background: #F2F1EC; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#E62B53,#B81C3F); border: 3px solid #F2F1EC; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg,#FF4F74,#0E0E10); }
+  ::-webkit-scrollbar-corner { background: #F2F1EC; }
+  .hero-fit { display:flex; flex-direction:column; align-items:stretch;
+    min-height:calc(100vh - var(--hdr-h)); min-height:calc(100svh - var(--hdr-h)); }
+  .hero-fit > * { width:100%; }
+  .hero-shadow { background: linear-gradient(90deg, rgba(14,14,16,.82) 0%, rgba(14,14,16,.6) 42%, rgba(14,14,16,.25) 78%, rgba(14,14,16,.1) 100%); }
+  .hero-grain { background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size: 3px 3px; mix-blend-mode: overlay; }
+  .hero-bgimg { transform-origin: 62% 38%; animation: heroDrift 26s ease-in-out infinite alternate; }
+  @keyframes heroDrift { from { transform: scale(1); } to { transform: scale(1.06); } }
+  .hero-crumbs { position:relative; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    padding-top:clamp(8px,1.4vh,16px); padding-bottom:clamp(6px,1.1vh,12px);
+    font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    color:rgba(255,255,255,.55); border-bottom:1px solid rgba(255,255,255,.1); }
+  .hero-crumbs a { color:rgba(255,255,255,.55); text-decoration:none; transition:color .15s; }
+  .hero-crumbs a:hover { color:#FF4F74; }
+  .hero-crumbs .sep { color:rgba(255,255,255,.3); }
+  .hero-crumbs .cur { color:#fff; }
+  .hero-top { padding-top:clamp(10px,1.6vh,22px); padding-bottom:clamp(6px,1vh,12px); }
+  .hero-badges { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .hero-badges span { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.16em;
+    text-transform:uppercase; padding:4px 9px; border:1px solid rgba(255,255,255,.25); color:rgba(255,255,255,.75); }
+  .hero-badges .p0 { border-color:#E62B53; color:#FF4F74; background:rgba(230,43,83,.14); }
+  .hero-body { flex:1 1 auto; display:grid; grid-template-columns:minmax(0,7fr) minmax(0,4fr);
+    gap:clamp(20px,3vw,52px); align-content:center; align-items:center; text-align:left;
+    padding-top:clamp(14px,3vh,52px); padding-bottom:clamp(14px,3vh,52px); }
+  .hero-body > * { margin-left:0; margin-right:0; }
+  .hero-eyebrow { margin-bottom:clamp(10px,1.8vh,26px); }
+  .hero-title { font-size:clamp(30px,calc(4.4vh + 1vw),64px); line-height:1.05; }
+  .hero-lead { margin-top:clamp(12px,2.2vh,30px); font-size:clamp(14px,calc(1.05vh + .55vw),17px); }
+  .hero-actions { margin-top:clamp(14px,2.4vh,34px); }
+  .hero-app { border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.05);
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    padding:clamp(14px,2.2vh,26px) clamp(14px,1.6vw,24px); }
+  .hero-app .app-label { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em;
+    text-transform:uppercase; color:rgba(255,255,255,.55); margin-bottom:clamp(6px,1.2vh,14px); }
+  .hero-app ol { list-style:none; margin:0; padding:0; }
+  .hero-app li { display:grid; grid-template-columns:30px 1fr; gap:10px; align-items:baseline;
+    padding-top:clamp(6px,1.1vh,12px); padding-bottom:clamp(6px,1.1vh,12px);
+    border-top:1px solid rgba(255,255,255,.1);
+    font-size:clamp(12px,calc(1.05vh + .4vw),14px); color:rgba(255,255,255,.85);
+    transition:background .15s, transform .15s; }
+  .hero-app li:first-child { border-top:0; }
+  .hero-app li:hover { background:rgba(255,255,255,.06); transform:translateX(3px); }
+  .hero-app li .n { font-family:'JetBrains Mono',monospace; font-size:11px; color:#FF4F74; }
+  .hero-metric { padding-top:clamp(10px,1.9vh,28px); padding-bottom:clamp(10px,1.9vh,28px); }
+  .hero-metric .metric-num { font-size:clamp(30px,calc(3.4vh + .6vw),56px); }
+  .hero-fit .rise { animation:heroRise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-fit .d1 { animation-delay:.05s; } .hero-fit .d2 { animation-delay:.12s; }
+  .hero-fit .d3 { animation-delay:.2s; }  .hero-fit .d4 { animation-delay:.28s; }
+  .hero-fit .d5 { animation-delay:.36s; } .hero-fit .d6 { animation-delay:.44s; }
+  @keyframes heroRise { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+  @media (min-width:768px) and (max-height:660px) {
+    .hero-crumbs { padding-top:6px; padding-bottom:4px; }
+    .hero-top { padding-top:8px; padding-bottom:4px; }
+    .hero-body { padding-top:10px; padding-bottom:10px; gap:24px; }
+    .hero-eyebrow { margin-bottom:8px; }
+    .hero-title { font-size:clamp(26px,calc(3.6vh + .8vw),44px); }
+    .hero-lead { margin-top:10px; font-size:14px; }
+    .hero-actions { margin-top:12px; }
+    .hero-app { padding:12px 14px; }
+    .hero-app li { padding-top:5px; padding-bottom:5px; }
+    .hero-metric { padding-top:8px; padding-bottom:8px; }
+    .hero-metric .metric-num { font-size:28px; }
+  }
+  @media (max-width:767px) {
+    .hero-fit { min-height:0; }
+    .hero-body { grid-template-columns:1fr; padding-top:40px; padding-bottom:48px; align-content:start; }
+    .hero-title { font-size:clamp(28px,7.6vw,40px); }
+    .hero-lead { font-size:15px; }
+    .hero-line { white-space:normal; }
+  }
+  @media (max-height:560px) { .hero-fit { min-height:0; } }
+  @media (prefers-reduced-motion:reduce) { .hero-bgimg { animation:none; } .hero-fit .rise { animation:none; } }
+  /* ── VIRSTON · hero решений v2: один путь крошек, метрики целиком в экране ── */
+  :root { --above-h: 113px; } /* шапка 72px + светлая строка крошек ~41px */
+  html { scroll-padding-top: calc(var(--above-h) + 14px); }
+  * { scrollbar-width: thin; scrollbar-color: #E62B53 #F2F1EC; }
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track { background: #F2F1EC; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#E62B53,#B81C3F); border: 3px solid #F2F1EC; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg,#FF4F74,#0E0E10); }
+  ::-webkit-scrollbar-corner { background: #F2F1EC; }
+  .hero-fit { display:flex; flex-direction:column; align-items:stretch;
+    min-height:calc(100vh - var(--above-h)); min-height:calc(100svh - var(--above-h)); }
+  .hero-fit > * { width:100%; }
+  .hero-fit .hero-crumbs { display:none; } /* страховка от дубля крошек внутри hero */
+  .hero-shadow { background: linear-gradient(90deg, rgba(14,14,16,.82) 0%, rgba(14,14,16,.6) 42%, rgba(14,14,16,.25) 78%, rgba(14,14,16,.1) 100%); }
+  .hero-grain { background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size: 3px 3px; mix-blend-mode: overlay; }
+  .hero-bgimg { transform-origin: 62% 38%; animation: heroDrift 26s ease-in-out infinite alternate; }
+  @keyframes heroDrift { from { transform: scale(1); } to { transform: scale(1.06); } }
+  .hero-top { padding-top:clamp(8px,1.4vh,20px); padding-bottom:clamp(4px,.9vh,10px); }
+  .hero-badges { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+  .hero-badges span { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.16em;
+    text-transform:uppercase; padding:4px 9px; border:1px solid rgba(255,255,255,.25); color:rgba(255,255,255,.75); }
+  .hero-badges .p0 { border-color:#E62B53; color:#FF4F74; background:rgba(230,43,83,.14); }
+  .hero-body { flex:1 1 auto; display:grid; grid-template-columns:minmax(0,7fr) minmax(0,4fr);
+    gap:clamp(20px,3vw,52px); align-content:center; align-items:center; text-align:left;
+    padding-top:clamp(12px,2.6vh,46px); padding-bottom:clamp(12px,2.6vh,46px); }
+  .hero-body > * { margin-left:0; margin-right:0; }
+  .hero-eyebrow { margin-bottom:clamp(10px,1.8vh,26px); }
+  .hero-title { font-size:clamp(30px,calc(4.4vh + 1vw),64px); line-height:1.05; }
+  .hero-lead { margin-top:clamp(12px,2.2vh,30px); font-size:clamp(14px,calc(1.05vh + .55vw),17px); }
+  .hero-actions { margin-top:clamp(14px,2.4vh,34px); }
+  .hero-app { border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.05);
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    padding:clamp(14px,2.2vh,26px) clamp(14px,1.6vw,24px); }
+  .hero-app .app-label { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em;
+    text-transform:uppercase; color:rgba(255,255,255,.55); margin-bottom:clamp(6px,1.2vh,14px); }
+  .hero-app ol { list-style:none; margin:0; padding:0; }
+  .hero-app li { display:grid; grid-template-columns:30px 1fr; gap:10px; align-items:baseline;
+    padding-top:clamp(6px,1.1vh,12px); padding-bottom:clamp(6px,1.1vh,12px);
+    border-top:1px solid rgba(255,255,255,.1);
+    font-size:clamp(12px,calc(1.05vh + .4vw),14px); color:rgba(255,255,255,.85);
+    transition:background .15s, transform .15s; }
+  .hero-app li:first-child { border-top:0; }
+  .hero-app li:hover { background:rgba(255,255,255,.06); transform:translateX(3px); }
+  .hero-app li .n { font-family:'JetBrains Mono',monospace; font-size:11px; color:#FF4F74; }
+  .hero-metric { padding-top:clamp(9px,1.7vh,26px); padding-bottom:clamp(9px,1.7vh,26px); }
+  .hero-metric .metric-num { font-size:clamp(28px,calc(3.2vh + .6vw),54px); }
+  .hero-fit .rise { animation:heroRise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-fit .d1 { animation-delay:.05s; } .hero-fit .d2 { animation-delay:.12s; }
+  .hero-fit .d3 { animation-delay:.2s; }  .hero-fit .d4 { animation-delay:.28s; }
+  .hero-fit .d5 { animation-delay:.36s; } .hero-fit .d6 { animation-delay:.44s; }
+  @keyframes heroRise { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+  @media (min-width:768px) and (max-height:660px) {
+    .hero-top { padding-top:6px; padding-bottom:3px; }
+    .hero-body { padding-top:10px; padding-bottom:10px; gap:24px; }
+    .hero-eyebrow { margin-bottom:8px; }
+    .hero-title { font-size:clamp(26px,calc(3.6vh + .8vw),44px); }
+    .hero-lead { margin-top:10px; font-size:14px; }
+    .hero-actions { margin-top:12px; }
+    .hero-app { padding:12px 14px; }
+    .hero-app li { padding-top:5px; padding-bottom:5px; }
+    .hero-metric { padding-top:8px; padding-bottom:8px; }
+    .hero-metric .metric-num { font-size:28px; }
+  }
+  @media (max-width:767px) {
+    .hero-fit { min-height:0; }
+    .hero-body { grid-template-columns:1fr; padding-top:40px; padding-bottom:48px; align-content:start; }
+    .hero-title { font-size:clamp(28px,7.6vw,40px); }
+    .hero-lead { font-size:15px; }
+    .hero-line { white-space:normal; }
+    .hero-badges { justify-content:flex-start; }
+  }
+  @media (max-height:560px) { .hero-fit { min-height:0; } }
+  @media (prefers-reduced-motion:reduce) { .hero-bgimg { animation:none; } .hero-fit .rise { animation:none; } }
+  /* ── № 01 способы решения + раскрывающиеся модельные ряды ── */
+  .sol2-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(20px,2.4vw,36px); }
+  .sol2-card { background:#fff; border:1px solid rgba(14,14,16,.1); display:flex; flex-direction:column; }
+  .sol2-photo { aspect-ratio:539 / 337; overflow:hidden; background:#15151a; }
+  .sol2-photo img { width:100%; height:100%; object-fit:cover; transition:transform .8s ease; }
+  .sol2-card:hover .sol2-photo img { transform:scale(1.04); }
+  .sol2-body { padding:clamp(18px,2.2vw,30px); display:flex; flex-direction:column; flex-grow:1; }
+  .sol2-title { font-family:'Manrope',sans-serif; font-weight:700; letter-spacing:-.03em;
+    font-size:clamp(20px,calc(2.2vh + .5vw),28px); line-height:1.1; color:#0E0E10; }
+  .sol2-text { font-size:14px; color:#5B5C61; line-height:1.6; margin-top:10px; }
+  .sol2-btn { margin-top:auto; padding-top:18px; }
+  .sol2-toggle .chev { transition:transform .3s ease; }
+  .sol2-toggle[aria-expanded="true"] .chev { transform:rotate(180deg); }
+  .rev-panel { display:grid; grid-template-rows:0fr; opacity:0;
+    transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1), opacity .4s ease; }
+  .rev-panel.open { grid-template-rows:1fr; opacity:1; }
+  .rev-inner { overflow:hidden; min-height:0; }
+  .rev-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    padding-top:clamp(28px,5vh,56px); }
+  .rev-collapse { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:#5B5C61; background:none; border:1px solid rgba(14,14,16,.25);
+    padding:8px 14px; cursor:pointer; transition:color .15s, border-color .15s, background .15s; }
+  .rev-collapse:hover { background:#0E0E10; color:#fff; border-color:#0E0E10; }
+  .prod-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(18px,2vw,30px);
+    margin-top:clamp(20px,3vh,36px); padding-bottom:8px; }
+  .prod-card { background:#fff; border:1px solid rgba(14,14,16,.1); display:flex; flex-direction:column; }
+  .prod-photo { aspect-ratio:539 / 337; overflow:hidden;
+    background:repeating-linear-gradient(135deg,#ECEAE3 0 18px,#E4E2DA 18px 36px);
+    color:#5B5C61; font:500 12px 'JetBrains Mono',monospace;
+    display:flex; align-items:center; justify-content:center; text-transform:uppercase; letter-spacing:.12em; }
+  .prod-photo img { width:100%; height:100%; object-fit:cover; }
+  .prod-body { padding:16px 18px 18px; display:flex; flex-direction:column; flex-grow:1; }
+  .prod-name { font-family:'Manrope',sans-serif; font-weight:700; letter-spacing:-.02em; font-size:19px; color:#0E0E10; }
+  .prod-desc { font-size:13px; color:#5B5C61; line-height:1.55; margin-top:6px; }
+  .prod-btn { margin-top:auto; padding-top:14px; }
+  @media (max-width:899px) { .sol2-grid, .prod-grid { grid-template-columns:1fr; } }</style>
+  <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
 
@@ -208,75 +396,77 @@
   </div>
 </div>
 
-<!-- ===== HERO ===== -->
-<section class="relative bg-ink text-white overflow-hidden">
+<!-- ===== HERO · ПЫЛЕПОДАВЛЕНИЕ ===== -->
+<section class="hero-fit relative bg-ink text-white overflow-hidden">
   <div class="absolute inset-0">
-    <img src="assets/index/pushka-karier.png" alt="Пылеподавление" class="w-full h-full object-cover object-center" style="opacity:0.4;" />
+    <img src="assets/index/pushka-karier.png" alt="" class="hero-bgimg absolute inset-0 w-full h-full object-cover object-center" />
+    <div class="absolute inset-0 hero-shadow"></div>
+    <div class="absolute inset-0 hero-grain"></div>
   </div>
 
-  <div class="relative container-x pt-8 pb-3 flex items-center justify-between text-white/70 mono text-[11px] tracking-[.2em] uppercase">
-    <span>RU / 03 ⟶ ПЫЛЕПОДАВЛЕНИЕ</span>
-    <span class="hidden md:inline">P0 · ПРИОРИТЕТНОЕ НАПРАВЛЕНИЕ</span>
-  </div>
-
-  <div class="relative container-x pt-16 pb-24 md:pt-24 md:pb-36">
-    <div class="grid-12 items-end">
-      <div class="col-span-12 md:col-span-8">
-        <div class="flex items-center gap-3 mb-7">
-          <span class="brand-bar w-9 h-[3px]"></span>
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-white/85">Готовое решение · от 2019</span>
-        </div>
-        <h1 class="display text-white text-[52px] sm:text-[72px] md:text-[100px] lg:text-[120px]" style="font-size: 76px">
-          Системы<br/>промышленного<br/><span class="brand-text">пылеподавления</span>
-        </h1>
-        <p class="mt-8 max-w-[580px] text-[17px] text-white/80 leading-[1.55]">
-          Снижение запылённости до 80—90% методом аэрозольной агломерации.
-          Форсуночные системы для закрытых цехов и пушки TM&nbsp;VIRSTON с радиусом до 60 м для открытых площадок.
-        </p>
-        <div class="mt-10 flex flex-wrap items-center gap-3">
-          <a href="index.html#form" class="btn-primary !text-[14px]">
-            Запросить расчёт
-            <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
-          </a>
-          <a href="#cases" class="btn-on-dark">Кейсы 14 объектов</a>
-        </div>
-      </div>
-      <div class="col-span-12 md:col-span-4 hidden md:block">
-        <div class="border border-white/15 bg-white/[.04] backdrop-blur-sm p-6">
-          <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55 mb-4">Применимость</div>
-          <ul class="text-[13px] space-y-3 text-white/80">
-            <li class="flex items-start gap-3"><span class="brand-text mono text-[11px] mt-0.5">01</span> Угольные склады, торф</li>
-            <li class="flex items-start gap-3"><span class="brand-text mono text-[11px] mt-0.5">02</span> Цемзаводы, ГОК, металлургия</li>
-            <li class="flex items-start gap-3"><span class="brand-text mono text-[11px] mt-0.5">03</span> Конвейеры, перегрузка</li>
-            <li class="flex items-start gap-3"><span class="brand-text mono text-[11px] mt-0.5">04</span> Деревообработка, текстиль</li>
-            <li class="flex items-start gap-3"><span class="brand-text mono text-[11px] mt-0.5">05</span> Вагоноопрокидыватели</li>
-          </ul>
-        </div>
-      </div>
+  <div class="hero-top relative container-x flex items-center justify-between gap-4 flex-wrap text-white/70 mono text-[11px] tracking-[.2em] uppercase">
+    <span class="rise d1">RU / 01 ⟶ ПЫЛЕПОДАВЛЕНИЕ</span>
+    <div class="hero-badges rise d1">
+      <span class="p0">P0 · приоритетное направление</span>
     </div>
   </div>
 
-  <!-- KPI strip -->
-  <div class="relative border-t border-white/15 bg-ink/85 backdrop-blur-sm">
-    <div class="container-x grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
-      <div class="py-5 md:py-7 pr-6">
+  <div class="hero-body relative container-x">
+    <div>
+      <div class="hero-eyebrow flex items-center gap-3 rise d2">
+        <span class="brand-bar w-9 h-[3px]"></span>
+        <span class="mono text-[11px] tracking-[.2em] uppercase text-white/85">Готовое решение · от 2019</span>
+      </div>
+      <h1 class="hero-title display text-white rise d2">
+        <span class="hero-line">Системы</span>
+        <span class="hero-line">промышленного</span>
+        <span class="hero-line" style="color: rgb(224, 92, 120)">пылеподавления</span>
+      </h1>
+      <p class="hero-lead max-w-[560px] text-white/80 leading-[1.55] rise d3">
+        Снижение запылённости до 80—90% методом аэрозольной агломерации.
+        Форсуночные системы для закрытых цехов и пушки TM VIRSTON с радиусом до 60 м для открытых площадок.
+      </p>
+      <div class="hero-actions flex flex-wrap items-center gap-3 rise d4">
+        <a href="index.html#form" class="btn-primary !text-[14px]">
+          Запросить расчёт
+          <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
+        </a>
+        <a href="#cases" class="btn-on-dark">Решения</a>
+      </div>
+    </div>
+
+    <aside class="hero-app rise d5">
+      <div class="app-label">Применимость</div>
+      <ol>
+        <li><span class="n">01</span><span>Угольные склады, торф</span></li>
+        <li><span class="n">02</span><span>Цемзаводы, ГОК, металлургия</span></li>
+        <li><span class="n">03</span><span>Конвейеры, перегрузка</span></li>
+        <li><span class="n">04</span><span>Деревообработка, текстиль</span></li>
+        <li><span class="n">05</span><span>Вагоноопрокидыватели</span></li>
+      </ol>
+    </aside>
+  </div>
+
+  <div class="relative border-t border-white/15 bg-ink/85 backdrop-blur-sm rise d6">
+    <div class="container-x grid grid-cols-2 md:grid-cols-4">
+      <div class="hero-metric pr-6 border-r border-white/10">
         <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[01] Снижение пыли</div>
-        <div class="display num text-[44px] md:text-[56px] mt-1 leading-none">80<span class="text-white/55">—</span>90<span class="brand-text text-[22px] align-top ml-1">%</span></div>
+        <div class="metric-num display num mt-1 leading-none">80—90<span class="text-[18px] text-white/65 ml-2">%</span></div>
         <div class="text-[12px] text-white/65 mt-1">метод агломерации</div>
       </div>
-      <div class="py-5 md:py-7 px-6">
+      <div class="hero-metric px-6 md:border-r border-white/10">
         <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[02] Радиус пушек</div>
-        <div class="display num text-[44px] md:text-[56px] mt-1 leading-none">до 60<span class="text-[20px] text-white/65 ml-2">м</span></div>
+        <div class="metric-num display num mt-1 leading-none"><span class="text-[18px] text-white/65 mr-2">до</span>60<span class="text-[18px] text-white/65 ml-2">м</span></div>
         <div class="text-[12px] text-white/65 mt-1">VIRSTON T60 · S60 · S30</div>
       </div>
-      <div class="py-5 md:py-7 px-6">
+      <div class="hero-metric px-6 border-t border-white/10 md:border-t-0 border-r md:border-r border-white/10">
         <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[03] Объекты</div>
-        <div class="display num text-[44px] md:text-[56px] mt-1 leading-none">35<span class="brand-text text-[22px] align-top ml-1">+</span></div>
+        <div class="metric-num display num mt-1 leading-none">35<span class="brand-text text-[22px] align-top ml-1">+</span></div>
         <div class="text-[12px] text-white/65 mt-1">в трёх странах</div>
       </div>
-      <div class="py-5 md:py-7 px-6">
+      <div class="hero-metric px-6 border-t border-white/10 md:border-t-0">
         <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[04] Гарантия</div>
-        <div class="display num text-[44px] md:text-[56px] mt-1 leading-none">18<span class="text-[18px] text-white/65 ml-2">мес.</span></div>
+        <div class="metric-num display num mt-1 leading-none">18<span class="text-[18px] text-white/65 ml-2">мес.</span></div>
         <div class="text-[12px] text-white/65 mt-1">оборудование TM VIRSTON</div>
       </div>
     </div>
@@ -284,51 +474,207 @@
 </section>
 
 <!-- ===== PROBLEM ===== -->
-<section class="s bg-paper">
+<!-- ===== № 01 / СПОСОБЫ РЕШЕНИЯ ===== -->
+<section id="solutions-way" class="s bg-card border-y hairline">
   <div class="container-x">
-    <div class="grid-12 mb-14">
-      <div class="col-span-12 md:col-span-5">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 01 / Что решает система</span>
+    <div class="flex items-center gap-3 mb-4">
+      <span class="brand-bar w-6 h-[2px]"></span>
+      <span class="label-eyebrow">№ 01 / Способы решения пылеподавления</span>
+    </div>
+
+    <div class="sol2-grid">
+      <div class="sol2-card">
+        <div class="sol2-photo"><img src="assets/pylepodavlenie/cannon-1.png" alt="Пушка пылеподавления VIRSTON в работе" /></div>
+        <div class="sol2-body">
+          <div class="sol2-title">Пушки пылеподавления</div>
+          <p class="sol2-text">Дальнобойная аэрозольная струя 20—80 м закрывает открытые площадки без монтажа магистралей: угольные склады, карьеры, отсыпка, ГОК. Мобильность — пушка на шасси, прицепе или автомобиле переходит с точки на точку за минуты. Мощность — кольцо из 30 форсунок и поворот 340° держат купол тумана над источником пыли при ветре до 15 м/с.</p>
+          <div class="sol2-btn">
+            <button type="button" class="btn-primary sol2-toggle" data-panel="rev-cannons" aria-expanded="false" aria-controls="rev-cannons">
+              Смотреть
+              <svg class="chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+            </button>
+          </div>
         </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Пыль — это<br/>не косметика</h2>
       </div>
-      <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
-        <p class="text-[17px] text-steel leading-[1.55] max-w-[540px]">
-          На производственных и открытых площадках пыль создаёт сразу три класса проблем — нормативный, технологический и пожарный. Системы пылеподавления VIRSTON закрывают каждый из них.
-        </p>
+
+      <div class="sol2-card">
+        <div class="sol2-photo"><img src="assets/pylepodavlenie/image%2032.png" alt="Форсуночная система пылеподавления над конвейером" /></div>
+        <div class="sol2-body">
+          <div class="sol2-title">Форсуночные системы пылеподавления</div>
+          <p class="sol2-text">Локальное подавление пыли прямо в источнике: форсуночные контуры над конвейерами, в точках пересыпа, над бункерами и вагоноопрокидывателями. Исполнение любой формы — магистраль повторяет геометрию укрытий и конструкций. Опции: зимний электрообогрев, дозирование ПАВ, водоподготовка, управление по датчикам запылённости и интеграция в АСУ ТП.</p>
+          <div class="sol2-btn">
+            <button type="button" class="btn-primary sol2-toggle" data-panel="rev-nozzles" aria-expanded="false" aria-controls="rev-nozzles">
+              Смотреть
+              <svg class="chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 border hairline-strong divide-y md:divide-y-0 md:divide-x divide-[rgba(14,14,16,0.18)] bg-white">
-      <div class="p-8">
-        <div class="flex items-start justify-between mb-12">
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">01</span>
-          <span class="display num text-[40px] brand-text">ПДК</span>
+    <!-- Панель: модельный ряд пушек -->
+    <div class="rev-panel" id="rev-cannons" aria-hidden="true">
+      <div class="rev-inner">
+        <div class="rev-head">
+          <div>
+            <div class="flex items-center gap-3 mb-3"><span class="brand-bar w-6 h-[2px]"></span><span class="label-eyebrow">№ 02 / Модельный ряд пушек VIRSTON</span></div>
+            <h3 class="display text-[30px] md:text-[40px] tracking-tighter">Шесть исполнений —<br/>под любую площадку</h3>
+          </div>
+          <button type="button" class="rev-collapse" data-panel="rev-cannons">Свернуть ↑</button>
         </div>
-        <h3 class="display text-[24px] tracking-tighter">Нормативы рабочих мест</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">ГОСТ 12.1.005, СанПиН 1.2.3685-21. Превышение ПДК на участке — штрафы Роспотребнадзора и Ростехнадзора, остановка производства, аттестация рабочих мест с отрицательным заключением.</p>
+        <div class="prod-grid">
+          <div class="prod-card">
+            <div class="prod-photo"><img src="assets/pylepodavlenie/cannon-s20.png" alt="Пушка пылеподавления VIRSTON S20, дальность до 20 м" loading="lazy" /></div>
+            <div class="prod-body">
+              <div class="prod-name">Virston S20</div>
+              <p class="prod-desc">Пушка пылеподавления с дальностью до 20 м на колёсном шасси. Поворот 340°, питание 220 В — для локальных зон: малые склады, стройплощадки, галереи конвейеров.</p>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-photo"><img src="assets/pylepodavlenie/cannon-s30.png" alt="Пушка пылеподавления VIRSTON S30, дальность до 30 м" loading="lazy" /></div>
+            <div class="prod-body">
+              <div class="prod-name">Virston S30</div>
+              <p class="prod-desc">Пушка пылеподавления с дальностью до 30 м на колёсном шасси. Режим осцилляции, наклон ±45° — оптимум для узлов перегрузки и складов сыпучих материалов.</p>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-photo"><img src="assets/pylepodavlenie/cannon-t60.png" alt="Пушка пылеподавления VIRSTON T60, дальность до 60 м" loading="lazy" /></div>
+            <div class="prod-body">
+              <div class="prod-name">Virston T60</div>
+              <p class="prod-desc">Дальнобойная пушка до 60 м на стационарной раме или мачте. Кольцо распыла из 30 форсунок, мотор-редуктор поворота, автоматика по датчикам PM и ветра.</p>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-photo"><img src="assets/pylepodavlenie/cannon-t80.png" alt="Пушка пылеподавления VIRSTON T80, дальность до 80 м" loading="lazy" /></div>
+            <div class="prod-body">
+              <div class="prod-name">Virston T80</div>
+              <p class="prod-desc">Флагманская пушка до 80 м для крупных открытых складов и карьеров. Усиленный насосный модуль, ветрозащитный алгоритм, исполнение до −25 °C.</p>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-photo"><img src="assets/pylepodavlenie/cannon-trailer.png" alt="Пушка пылеподавления VIRSTON на прицепном шасси" loading="lazy" /></div>
+            <div class="prod-body">
+              <div class="prod-name">На прицепе</div>
+              <p class="prod-desc">Пушка монтируется на прицепное шасси для мобильного использования: переброска между площадками без демонтажа, работа от ДГУ или сети.</p>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-photo"><img src="assets/pylepodavlenie/cannon-maz.png" alt="Пушка пылеподавления VIRSTON на шасси грузовика МАЗ" loading="lazy" /></div>
+            <div class="prod-body">
+              <div class="prod-name">На МАЗе</div>
+              <p class="prod-desc">Пушка монтируется на грузовике для мобильного использования: пылеподавление по маршруту движения, на отсыпке и технологических дорогах карьера.</p>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="p-8">
-        <div class="flex items-start justify-between mb-12">
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">02</span>
-          <span class="display num text-[40px] brand-text">Кл.&nbsp;Б</span>
+    </div>
+
+    <!-- Панель: форсуночные системы, точки применения -->
+    <div class="rev-panel" id="rev-nozzles" aria-hidden="true">
+      <div class="rev-inner">
+        <div class="rev-head">
+          <div>
+            <div class="flex items-center gap-3 mb-3"><span class="brand-bar w-6 h-[2px]"></span><span class="label-eyebrow">№ 03 / Форсуночные системы — точки применения</span></div>
+            <h3 class="display text-[30px] md:text-[40px] tracking-tighter">Шесть типовых узлов —<br/>пыль осаждается в источнике</h3>
+          </div>
+          <button type="button" class="rev-collapse" data-panel="rev-nozzles">Свернуть ↑</button>
         </div>
-        <h3 class="display text-[24px] tracking-tighter">Пожар и взрыв</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Угольная, мучная, древесная и металлическая пыль образуют взрывоопасные пылевоздушные смеси (класс Б). Требования ФЗ-123 и ПУЭ — обязательное пылеподавление и контроль концентрации.</p>
-      </div>
-      <div class="p-8">
-        <div class="flex items-start justify-between mb-12">
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">03</span>
-          <span class="display num text-[40px] brand-text">−15%</span>
+        <div class="prod-grid">
+          <div class="prod-card">
+            <div class="prod-photo"><img src="assets/pylepodavlenie/nozzle-dsk.jpg" alt="Форсуночный контур пылеподавления над дробилками и грохотами ДСК" loading="lazy" /></div>
+            <div class="prod-body">
+              <div class="prod-name">Дробильно-сортировочные комбинаты</div>
+              <p class="prod-desc">Форсуночные контуры над дробилками и грохотами: туман 10—40 мкм связывает пыль в источнике, не снижая видимость и не переувлажняя продукт.</p>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-photo"><img src="assets/pylepodavlenie/nozzle-stacker.jpg" alt="Купол аэрозоля над точкой выгрузки стакера-ретривера" loading="lazy" /></div>
+            <div class="prod-body">
+              <div class="prod-name">Стакер</div>
+              <p class="prod-desc">Купол аэрозоля над точкой падения материала в зоне выгрузки стакера-ретривера. Автоматический пуск по датчику движения ленты.</p>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-photo"><img src="assets/pylepodavlenie/nozzle-vagon.jpg" alt="Распыляющая завеса над приёмным бункером вагоноопрокидывателя" loading="lazy" /></div>
+            <div class="prod-body">
+              <div class="prod-name">Вагоноопрокидыватели</div>
+              <p class="prod-desc">Импульсная завеса над приёмным бункером в момент опрокидывания вагона: защита персонала и оборудования зала, снижение запылённости до норматива.</p>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-photo"><img src="assets/pylepodavlenie/nozzle-ship.jpg" alt="Форсуночный контур по стреле судопогрузочной машины" loading="lazy" /></div>
+            <div class="prod-body">
+              <div class="prod-name">Пылеподавление на судопогрузочных машинах</div>
+              <p class="prod-desc">Контур по стреле и точке пересыпа судопогрузочной машины. Нержавеющая магистраль в морском исполнении, устойчивая работа при ветре до 15 м/с.</p>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-photo"><img src="assets/pylepodavlenie/nozzle-conveyor.jpg" alt="Форсуночные кольца в точках пересыпа ленточных конвейеров" loading="lazy" /></div>
+            <div class="prod-body">
+              <div class="prod-name">Транспортировочные ленты и точки пересыпа</div>
+              <p class="prod-desc">Локальные форсуночные кольца в точках пересыпа и на укрытиях конвейеров: пыль осаждается до выхода в галерею, без луж на ленте и роликах.</p>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-photo"><img src="assets/pylepodavlenie/nozzle-ceh.png" alt="Форсуночные кольца в точках пересыпа ленточных конвейеров" loading="lazy" /></div>
+            <div class="prod-body">
+              <div class="prod-name">Цеха и производственные помещения</div>
+              <p class="prod-desc">Туманообразующие линии под перекрытием цеха: зонирование по электромагнитным клапанам, управление по датчикам PM2.5/PM10, без осадка на оборудовании.</p>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+            </div>
+          </div>
         </div>
-        <h3 class="display text-[24px] tracking-tighter">Брак и износ</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Пыль на оптике сенсоров, в подшипниках, на полировке и лаке — это брак, простой и преждевременный износ. Снижение запылённости на 80% увеличивает MTBF оборудования по факту.</p>
       </div>
     </div>
   </div>
 </section>
+
+<script>
+(function () {
+  function offset() {
+    return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tb-total')) || 113;
+  }
+  function setState(panel, open) {
+    panel.classList.toggle('open', open);
+    panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+    document.querySelectorAll('.sol2-toggle[data-panel="' + panel.id + '"]').forEach(function (b) {
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+  function toggle(id, scroll) {
+    var panel = document.getElementById(id);
+    if (!panel) return;
+    var willOpen = !panel.classList.contains('open');
+    document.querySelectorAll('.rev-panel.open').forEach(function (p) { if (p !== panel) setState(p, false); });
+    setState(panel, willOpen);
+    if (willOpen && scroll !== false) {
+      setTimeout(function () {
+        var y = panel.getBoundingClientRect().top + (window.pageYOffset || 0) - offset() - 12;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }, 120);
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var btn = t.closest('.sol2-toggle');
+    if (btn) { toggle(btn.getAttribute('data-panel')); return; }
+    var col = t.closest('.rev-collapse');
+    if (col) { toggle(col.getAttribute('data-panel'), false); }
+  });
+})();
+</script>
 
 <!-- ===== PRINCIPLE ===== -->
 <section class="s bg-card border-y hairline">
@@ -413,219 +759,13 @@
 </section>
 
 <!-- ===== TWO TYPES ===== -->
-<section class="s bg-paper">
-  <div class="container-x">
-    <div class="grid-12 mb-12">
-      <div class="col-span-12 md:col-span-5">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 03 / Два типа систем</span>
-        </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Под закрытый цех<br/>или открытую площадку</h2>
-      </div>
-      <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
-        <p class="text-[17px] text-steel leading-[1.55] max-w-[520px]">
-          Принцип один — реализация разная. Конвейер в цехе требует точечной форсуночной системы. Угольный склад на 4 га — пушки с дальнобойной струёй и автоматикой по датчикам ветра.
-        </p>
-      </div>
-    </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <a href="#" class="bg-white border hairline-strong photo-zoom group block">
-        <div class="aspect-[4/3] overflow-hidden bg-card">
-          <img src="assets/index/spray-mine.png" class="w-full h-full object-cover" alt="" />
-        </div>
-        <div class="p-8">
-          <div class="flex items-center justify-between mb-4">
-            <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">A · Стационарные форсуночные</span>
-            <span class="text-[11px] mono text-steel">Закрытые помещения</span>
-          </div>
-          <h3 class="display text-[30px] tracking-tighter">Конвейеры, перегрузка,<br/>цеха</h3>
-          <p class="text-[14px] text-steel mt-3 leading-[1.6]">
-            Магистраль из нержавеющей трубы или нейлона по периметру зоны. Туманообразующие форсунки на узлах перегрузки, над конвейерами, у вагоноопрокидывателей. Зонирование через электромагнитные клапаны и шкаф управления.
-          </p>
-          <div class="grid grid-cols-3 gap-4 mt-6 pt-6 border-t hairline">
-            <div><div class="mono text-[10px] uppercase tracking-wider text-mute">Давление</div><div class="display num text-[20px] mt-1">70—100 бар</div></div>
-            <div><div class="mono text-[10px] uppercase tracking-wider text-mute">Зон</div><div class="display num text-[20px] mt-1">до 16</div></div>
-            <div><div class="mono text-[10px] uppercase tracking-wider text-mute">Капля</div><div class="display num text-[20px] mt-1">10—40 мкм</div></div>
-          </div>
-        </div>
-      </a>
-      <a href="#" class="bg-white border hairline-strong photo-zoom group block">
-        <div class="aspect-[4/3] overflow-hidden bg-card">
-          <img src="assets/index/cannon-spray-1.png" class="w-full h-full object-cover" alt="" />
-        </div>
-        <div class="p-8">
-          <div class="flex items-center justify-between mb-4">
-            <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">B · Пушки VIRSTON</span>
-            <span class="text-[11px] mono text-steel">Открытые площадки</span>
-          </div>
-          <h3 class="display text-[30px] tracking-tighter">Уголь, цемент,<br/>отсыпка, ГОК</h3>
-          <p class="text-[14px] text-steel mt-3 leading-[1.6]">
-            Дальнобойная аэрозольная струя 30, 40 или 60 м. Поворот 340°, наклон ±45°, режим осцилляции. Стационарное, прицепное и контейнерное исполнение. Опция дозирования ПАВ для угольных и торфяных складов.
-          </p>
-          <div class="grid grid-cols-3 gap-4 mt-6 pt-6 border-t hairline">
-            <div><div class="mono text-[10px] uppercase tracking-wider text-mute">Дальность</div><div class="display num text-[20px] mt-1">до 60 м</div></div>
-            <div><div class="mono text-[10px] uppercase tracking-wider text-mute">Поворот</div><div class="display num text-[20px] mt-1">340°</div></div>
-            <div><div class="mono text-[10px] uppercase tracking-wider text-mute">Серия</div><div class="display num text-[20px] mt-1">S30/60·T60</div></div>
-          </div>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
 
 <!-- ===== CANNONS RANGE ===== -->
-<section class="s bg-ink text-white relative overflow-hidden">
-  <div class="absolute top-0 right-0 brand-bar w-[200px] h-[6px]"></div>
-  <div class="container-x">
-    <div class="grid-12 mb-14">
-      <div class="col-span-12 md:col-span-6">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-white/55">№ 04 / Модельный ряд пушек</span>
-        </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter text-white">Пушки VIRSTON.<br/>S30 · S60 · T60</h2>
-      </div>
-      <div class="col-span-12 md:col-span-5 md:col-start-8 self-end">
-        <p class="text-[17px] text-white/70 leading-[1.55] max-w-[460px]">
-          Собственная разработка с 2019 года. Стальной корпус, мотор-редуктор поворота, кольцо распыла из 30 форсунок. Шкаф управления с сенсорной панелью и режимами по датчикам.
-        </p>
-      </div>
-    </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <!-- big preview -->
-      <div class="lg:col-span-7 relative">
-        <div class="aspect-[4/3] bg-white/[.04] border border-white/15 overflow-hidden">
-          <img id="cannonPreview" src="assets/produktsiya-pushki/cannon-t60.png" alt="" class="w-full h-full object-contain p-8" />
-        </div>
-        <div class="absolute left-4 top-4 mono text-[10px] uppercase tracking-[.2em] text-white/65">SPEC SHEET / <span id="cannonId">T60</span></div>
-      </div>
-
-      <!-- spec block -->
-      <div class="lg:col-span-5 space-y-3">
-        <div class="model-card is-active p-5 cursor-pointer" data-model="S30" data-img="assets/cannons-mounted.png">
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="mono text-[10px] uppercase tracking-[.2em] text-mute">Стационарная</div>
-              <div class="display text-[26px] tracking-tighter mt-1 text-ink">VIRSTON S30</div>
-            </div>
-            <div class="text-right">
-              <div class="display num text-[28px] text-ink">30 м</div>
-              <div class="mono text-[10px] uppercase text-mute">дальность</div>
-            </div>
-          </div>
-          <div class="dot-rule my-4 opacity-30"></div>
-          <div class="grid grid-cols-3 gap-3 text-[12px] text-steel">
-            <div><div class="text-mute">Расход</div><div class="text-ink num">~30 л/мин</div></div>
-            <div><div class="text-mute">Поворот</div><div class="text-ink num">340° · ±45°</div></div>
-            <div><div class="text-mute">Питание</div><div class="text-ink num">380В · 3,5кВт</div></div>
-          </div>
-        </div>
-        <div class="model-card p-5 cursor-pointer" data-model="S60" data-img="assets/cannons-workshop.png">
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="mono text-[10px] uppercase tracking-[.2em] text-mute">Стационарная</div>
-              <div class="display text-[26px] tracking-tighter mt-1 text-ink">VIRSTON S60</div>
-            </div>
-            <div class="text-right">
-              <div class="display num text-[28px] text-ink">60 м</div>
-              <div class="mono text-[10px] uppercase text-mute">дальность</div>
-            </div>
-          </div>
-          <div class="dot-rule my-4 opacity-30"></div>
-          <div class="grid grid-cols-3 gap-3 text-[12px] text-steel">
-            <div><div class="text-mute">Расход</div><div class="text-ink num">~60 л/мин</div></div>
-            <div><div class="text-mute">Поворот</div><div class="text-ink num">340° · ±45°</div></div>
-            <div><div class="text-mute">Питание</div><div class="text-ink num">380В · 7,5кВт</div></div>
-          </div>
-        </div>
-        <div class="model-card p-5 cursor-pointer" data-model="T60" data-img="assets/cannon-t60.png">
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="mono text-[10px] uppercase tracking-[.2em] text-mute">Прицепная · мобильная</div>
-              <div class="display text-[26px] tracking-tighter mt-1 text-ink">VIRSTON T60</div>
-            </div>
-            <div class="text-right">
-              <div class="display num text-[28px] text-ink">60 м</div>
-              <div class="mono text-[10px] uppercase text-mute">дальность</div>
-            </div>
-          </div>
-          <div class="dot-rule my-4 opacity-30"></div>
-          <div class="grid grid-cols-3 gap-3 text-[12px] text-steel">
-            <div><div class="text-mute">Шасси</div><div class="text-ink">прицеп 750 кг</div></div>
-            <div><div class="text-mute">ДГУ</div><div class="text-ink">опция</div></div>
-            <div><div class="text-mute">ПАВ-дозатор</div><div class="text-ink">опция</div></div>
-          </div>
-        </div>
-
-        <p class="text-[12px] text-white/55 mt-4 leading-[1.55]">
-          Полные характеристики, паспорта и сертификаты — по запросу. Возможны нестандартные исполнения: морозостойкое, во взрывозащищённом исполнении, с интеграцией в SCADA по Modbus TCP.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ===== SYSTEM COMPOSITION ===== -->
-<section class="s bg-paper">
-  <div class="container-x">
-    <div class="grid-12 mb-14">
-      <div class="col-span-12 md:col-span-5">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 05 / Состав системы</span>
-        </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Что входит<br/>в систему</h2>
-      </div>
-      <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
-        <p class="text-[17px] text-steel leading-[1.55] max-w-[520px]">
-          Поставляется как готовый модульный комплекс — без необходимости подбора компонентов под заказчика. Все элементы согласованы по производительности, давлению и протоколам.
-        </p>
-      </div>
-    </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[rgba(14,14,16,0.12)] border hairline-strong">
-      <article class="bg-white p-6">
-        <div class="aspect-[5/4] mb-5 bg-card overflow-hidden"><img src="assets/index/pumps-workshop.png" class="w-full h-full object-cover"/></div>
-        <div class="mono text-[10px] uppercase tracking-[.18em] text-mute">01 / Насосная установка</div>
-        <h4 class="display text-[20px] tracking-tighter mt-1.5">VIRSTON Duplex / Basic</h4>
-        <p class="text-[13px] text-steel mt-2 leading-[1.55]">Speroni · Pratissoli. Двигатели Siemens · ABB. Резервируемая компоновка с автозапуском по аварии.</p>
-      </article>
-      <article class="bg-white p-6">
-        <div class="aspect-[5/4] mb-5 bg-card overflow-hidden"><img src="assets/ohlazhdenie/cabinet-control.jpg" class="w-full h-full object-cover"/></div>
-        <div class="mono text-[10px] uppercase tracking-[.18em] text-mute">02 / Шкаф управления</div>
-        <h4 class="display text-[20px] tracking-tighter mt-1.5">Сенсорная HMI · Modbus</h4>
-        <p class="text-[13px] text-steel mt-2 leading-[1.55]">Зональное управление, журнал событий, удалённая диагностика. Готов к подключению к АСУ ТП.</p>
-      </article>
-      <article class="bg-white p-6">
-        <div class="aspect-[5/4] mb-5 bg-card overflow-hidden"><img src="assets/pylepodavlenie/nozzle-virston.png" class="w-full h-full object-cover"/></div>
-        <div class="mono text-[10px] uppercase tracking-[.18em] text-mute">03 / Форсунки</div>
-        <h4 class="display text-[20px] tracking-tighter mt-1.5">Туманообразующие · 70—100 бар</h4>
-        <p class="text-[13px] text-steel mt-2 leading-[1.55]">Импульсные и плоскоструйные. Капля 10—40 мкм. Бронзовый или керамический корпус, антикапельный клапан.</p>
-      </article>
-      <article class="bg-white p-6">
-        <div class="aspect-[5/4] mb-5 bg-card overflow-hidden"><img src="assets/pylepodavlenie/fittings.png" class="w-full h-full object-cover"/></div>
-        <div class="mono text-[10px] uppercase tracking-[.18em] text-mute">04 / Магистраль</div>
-        <h4 class="display text-[20px] tracking-tighter mt-1.5">Нейлон · нержавейка</h4>
-        <p class="text-[13px] text-steel mt-2 leading-[1.55]">Slip-lock или резьбовые фитинги. Возможен монтаж в труднодоступных местах: воздухопроводы, чиллеры, под перекрытиями.</p>
-      </article>
-      <article class="bg-white p-6">
-        <div class="aspect-[5/4] mb-5 bg-card overflow-hidden"><img src="assets/pylepodavlenie/datchiki.png" class="w-full h-full object-cover"/></div>
-        <div class="mono text-[10px] uppercase tracking-[.18em] text-mute">05 / Датчики</div>
-        <h4 class="display text-[20px] tracking-tighter mt-1.5">Запылённость · ветер · движение</h4>
-        <p class="text-[13px] text-steel mt-2 leading-[1.55]">Запуск по PM2.5/PM10, по датчику движения на конвейере, отключение при штормовом ветре. 24/7 — мониторинг.</p>
-      </article>
-      <article class="bg-white p-6">
-        <div class="aspect-[5/4] mb-5 bg-card overflow-hidden"><img src="assets/dezbariers/container.png" class="w-full h-full object-cover"/></div>
-        <div class="mono text-[10px] uppercase tracking-[.18em] text-mute">06 / Опции</div>
-        <h4 class="display text-[20px] tracking-tighter mt-1.5">ПАВ-дозатор · контейнер · ДГУ</h4>
-        <p class="text-[13px] text-steel mt-2 leading-[1.55]">Дозирование ПАВ для угля и торфа. Контейнерное исполнение для удалённых площадок. Дизель-генератор на удалении от ЛЭП.</p>
-      </article>
-    </div>
-  </div>
-</section>
 
 <!-- ===== STATIONARY SYSTEMS VIDEO ===== -->
 <section class="s bg-card border-y hairline">
@@ -634,7 +774,7 @@
       <div class="col-span-12 md:col-span-5">
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 06 / Стационарные системы пылеподавления</span>
+          <span class="label-eyebrow">№ 03 / Стационарные системы пылеподавления</span>
         </div>
         <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Работа системы<br/>на объекте</h2>
       </div>
@@ -668,7 +808,7 @@
       <div class="col-span-12 md:col-span-5">
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">Дополнительное решение</span>
+          <span class="label-eyebrow">№ 04 / Дополнительное решение</span>
         </div>
         <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Ветро-пылезащитные<br/>экраны</h2>
       </div>
@@ -790,7 +930,7 @@
       <div class="col-span-12 md:col-span-5">
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 07 / Якорные кейсы</span>
+          <span class="label-eyebrow">№ 05 / Якорные кейсы</span>
         </div>
         <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Где работает<br/>пылеподавление<br/>VIRSTON</h2>
       </div>
@@ -905,69 +1045,7 @@
 </section>
 
 <!-- ===== DOCS ===== -->
-<section class="s bg-card border-y hairline">
-  <div class="container-x">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-      <div class="lg:col-span-5">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 08 / Документация</span>
-        </div>
-        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Сертификаты,<br/>паспорта,<br/>тендерный пакет</h2>
-        <p class="text-[15px] text-steel mt-6 max-w-[440px] leading-[1.6]">
-          Полный пакет документации для проектных организаций, тендерных процедур и согласований с надзорными органами.
-        </p>
-        <a href="#" class="btn-secondary mt-8">Запросить пакет в PDF →</a>
-      </div>
-      <div class="lg:col-span-7">
-        <ul class="bg-white border hairline-strong divide-y hairline">
-          <li class="p-5 flex items-center justify-between">
-            <div>
-              <div class="mono text-[10px] uppercase tracking-wider text-mute mb-1">EAC · ТР ТС</div>
-              <div class="display text-[18px] tracking-tighter">Сертификат соответствия ЕАС</div>
-            </div>
-            <span class="mono text-[12px] text-steel">PDF · 1.2 МБ</span>
-          </li>
-          <li class="p-5 flex items-center justify-between">
-            <div>
-              <div class="mono text-[10px] uppercase tracking-wider text-mute mb-1">РСТ</div>
-              <div class="display text-[18px] tracking-tighter">Декларация о соответствии РСТ</div>
-            </div>
-            <span class="mono text-[12px] text-steel">PDF · 0.8 МБ</span>
-          </li>
-          <li class="p-5 flex items-center justify-between">
-            <div>
-              <div class="mono text-[10px] uppercase tracking-wider text-mute mb-1">Роспотребнадзор</div>
-              <div class="display text-[18px] tracking-tighter">Санитарно-эпидемиологическое заключение</div>
-            </div>
-            <span class="mono text-[12px] text-steel">PDF · 0.6 МБ</span>
-          </li>
-          <li class="p-5 flex items-center justify-between">
-            <div>
-              <div class="mono text-[10px] uppercase tracking-wider text-mute mb-1">ТУ</div>
-              <div class="display text-[18px] tracking-tighter">Технические условия (ТУ BY)</div>
-            </div>
-            <span class="mono text-[12px] text-steel">PDF · 1.4 МБ</span>
-          </li>
-          <li class="p-5 flex items-center justify-between">
-            <div>
-              <div class="mono text-[10px] uppercase tracking-wider text-mute mb-1">Паспорта</div>
-              <div class="display text-[18px] tracking-tighter">Паспорта пушек VIRSTON S30 / S60 / T60</div>
-            </div>
-            <span class="mono text-[12px] text-steel">PDF · 3 файла</span>
-          </li>
-          <li class="p-5 flex items-center justify-between">
-            <div>
-              <div class="mono text-[10px] uppercase tracking-wider text-mute mb-1">Протоколы</div>
-              <div class="display text-[18px] tracking-tighter">Протоколы испытаний эффективности</div>
-            </div>
-            <span class="mono text-[12px] text-steel">PDF · 2.1 МБ</span>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- ===== FAQ ===== -->
 <section class="s bg-paper">
@@ -976,7 +1054,7 @@
       <div class="lg:col-span-4">
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 09 / Частые вопросы</span>
+          <span class="label-eyebrow">№ 06 / Частые вопросы</span>
         </div>
         <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Что обычно<br/>спрашивают</h2>
       </div>
@@ -1040,7 +1118,7 @@
       <div class="lg:col-span-5">
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-white/55">№ 10 / Заявка</span>
+          <span class="mono text-[11px] tracking-[.2em] uppercase text-white/55">№ 08 / Заявка</span>
         </div>
         <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Расчёт системы<br/>пылеподавления</h2>
         <p class="text-[16px] text-white/70 mt-6 max-w-[440px] leading-[1.55]">
@@ -1214,6 +1292,6 @@
   });
 })();
 </script>
-  <script src="assets/shared/hero-fit.js" defer></script>
+  <script src="assets/shared/topbar.js" defer></script>
 </body>
 </html>

@@ -125,8 +125,196 @@
     text-align:center; border-bottom:none !important;
   }
   .mob-menu-overlay .mob-cta:hover { background:#B81C3F !important; }
-</style>
-  <link rel="stylesheet" href="assets/shared/hero-fit.css" />
+  /* ── VIRSTON · hero uvlazhnenie: один путь крошек, метрики целиком в экране ── */
+  :root { --above-h: 113px; } /* шапка 72px + светлая строка крошек ~41px */
+  html { scroll-padding-top: calc(var(--above-h) + 14px); }
+  html, body { overflow-x: hidden; }
+  body { margin: 0; }
+  * { scrollbar-width: thin; scrollbar-color: #E62B53 #F2F1EC; }
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track { background: #F2F1EC; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#E62B53,#B81C3F); border: 3px solid #F2F1EC; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg,#FF4F74,#0E0E10); }
+  ::-webkit-scrollbar-corner { background: #F2F1EC; }
+  .hero-line { display: block; }
+  .hero-fit { display:flex; flex-direction:column; align-items:stretch; margin-top:0; width:100%; max-width:100%;
+    min-height:calc(100vh - var(--above-h)); min-height:calc(100svh - var(--above-h)); }
+  .hero-fit > * { width:100%; }
+  .hero-fit .hero-crumbs { display:none; } /* страховка от дубля крошек внутри hero */
+  .hero-fit .container-x { width:100%; max-width:1440px; margin-left:auto; margin-right:auto; }
+  .hero-top, .hero-body { max-width:1440px; }
+  .hero-shadow { background: linear-gradient(90deg, rgba(14,14,16,.82) 0%, rgba(14,14,16,.6) 42%, rgba(14,14,16,.25) 78%, rgba(14,14,16,.1) 100%); }
+  .hero-grain { background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size: 3px 3px; mix-blend-mode: overlay; }
+  .hero-bgimg { transform-origin: 62% 38%; animation: heroDrift 26s ease-in-out infinite alternate; }
+  @keyframes heroDrift { from { transform: scale(1); } to { transform: scale(1.06); } }
+  .hero-top { padding-top:clamp(8px,1.4vh,20px); padding-bottom:clamp(4px,.9vh,10px); }
+  .hero-badges { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end; margin-left:auto; }
+  .hero-badges span { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.16em;
+    text-transform:uppercase; padding:4px 9px; border:1px solid rgba(255,255,255,.25); color:rgba(255,255,255,.75); }
+  .hero-badges .p0 { border-color:#E62B53; color:#FF4F74; background:rgba(230,43,83,.14); }
+  .hero-body { flex:1 1 auto; display:grid; grid-template-columns:minmax(0,7fr) minmax(0,4fr);
+    gap:clamp(20px,3vw,52px); align-content:center; align-items:center; text-align:left;
+    padding-top:clamp(12px,2.6vh,46px); padding-bottom:clamp(12px,2.6vh,46px); }
+  .hero-body > * { margin-left:0; margin-right:0; }
+  .hero-eyebrow { margin-bottom:clamp(10px,1.8vh,26px); }
+  .hero-title { font-size:clamp(30px,calc(4.4vh + 1vw),64px); line-height:1.05; }
+  .hero-lead { margin-top:clamp(12px,2.2vh,30px); font-size:clamp(14px,calc(1.05vh + .55vw),17px); }
+  .hero-actions { margin-top:clamp(14px,2.4vh,34px); }
+  .hero-app { border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.05); max-width:100%;
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    padding:clamp(14px,2.2vh,26px) clamp(14px,1.6vw,24px); }
+  .hero-app .app-label { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em;
+    text-transform:uppercase; color:rgba(255,255,255,.55); margin-bottom:clamp(6px,1.2vh,14px); }
+  .hero-app ol { list-style:none; margin:0; padding:0; }
+  .hero-app li { display:grid; grid-template-columns:30px 1fr; gap:10px; align-items:baseline;
+    padding-top:clamp(6px,1.1vh,12px); padding-bottom:clamp(6px,1.1vh,12px);
+    border-top:1px solid rgba(255,255,255,.1);
+    font-size:clamp(12px,calc(1.05vh + .4vw),14px); color:rgba(255,255,255,.85);
+    transition:background .15s, transform .15s; }
+  .hero-app li:first-child { border-top:0; }
+  .hero-app li:hover { background:rgba(255,255,255,.06); transform:translateX(3px); }
+  .hero-app li .n { font-family:'JetBrains Mono',monospace; font-size:11px; color:#FF4F74; }
+  .hero-metric { padding-top:clamp(9px,1.7vh,26px); padding-bottom:clamp(9px,1.7vh,26px); }
+  .hero-metric .metric-num { font-size:clamp(28px,calc(3.2vh + .6vw),54px); }
+  .hero-fit .rise { animation:heroRise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-fit .d1 { animation-delay:.05s; } .hero-fit .d2 { animation-delay:.12s; }
+  .hero-fit .d3 { animation-delay:.2s; }  .hero-fit .d4 { animation-delay:.28s; }
+  .hero-fit .d5 { animation-delay:.36s; } .hero-fit .d6 { animation-delay:.44s; }
+  @keyframes heroRise { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+  @media (min-width:768px) and (max-height:660px) {
+    .hero-top { padding-top:6px; padding-bottom:3px; }
+    .hero-body { padding-top:10px; padding-bottom:10px; gap:24px; }
+    .hero-eyebrow { margin-bottom:8px; }
+    .hero-title { font-size:clamp(26px,calc(3.6vh + .8vw),44px); }
+    .hero-lead { margin-top:10px; font-size:14px; }
+    .hero-actions { margin-top:12px; }
+    .hero-app { padding:12px 14px; }
+    .hero-app li { padding-top:5px; padding-bottom:5px; }
+    .hero-metric { padding-top:8px; padding-bottom:8px; }
+    .hero-metric .metric-num { font-size:28px; }
+  }
+  @media (max-width:767px) {
+    .hero-fit { min-height:0; }
+    .hero-body { grid-template-columns:1fr; padding-top:40px; padding-bottom:48px; align-content:start; }
+    .hero-title { font-size:clamp(28px,7.6vw,40px); }
+    .hero-lead { font-size:15px; }
+    .hero-line { white-space:normal; }
+    .hero-badges { justify-content:flex-start; }
+  }
+  @media (max-height:560px) { .hero-fit { min-height:0; } }
+  @media (prefers-reduced-motion:reduce) { .hero-bgimg { animation:none; } .hero-fit .rise { animation:none; } }
+  /* ── № 01 Применение: карточки отраслей ── */
+  .app-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+    background:#fff; border:1px solid rgba(14,14,16,.12); }
+  .app-card { padding:clamp(16px,1.6vw,24px); border-left:1px solid rgba(14,14,16,.12); }
+  .app-card:first-child { border-left:0; }
+  .app-card:nth-child(n+4) { border-top:1px solid rgba(14,14,16,.12); }
+  .app-photo { position:relative; aspect-ratio:4/3; overflow:hidden;
+    background:repeating-linear-gradient(135deg,#ECEAE3 0 18px,#E4E2DA 18px 36px); }
+  .app-photo img { width:100%; height:100%; object-fit:cover; }
+  .app-photo.no-img::after { content:attr(data-ph); position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font:500 12px 'JetBrains Mono',monospace; letter-spacing:.12em; text-transform:uppercase; color:#5B5C61; }
+  .app-num { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.18em;
+    text-transform:uppercase; color:#8C8D92; margin-top:14px; }
+  .app-title { font-family:'Manrope',sans-serif; font-weight:700; font-size:20px;
+    letter-spacing:-.02em; color:#0E0E10; margin-top:6px; }
+  .app-desc { font-size:13px; color:#5B5C61; line-height:1.55; margin-top:6px; }
+  @media (max-width:1023px) {
+    .app-grid { grid-template-columns:1fr; }
+    .app-card { border-left:0; border-top:1px solid rgba(14,14,16,.12); }
+    .app-card:first-child { border-top:0; }
+  }
+
+  /* ── № 02 Принцип работы: схема с обозначениями ── */
+  .dz-grid { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+    gap:clamp(20px,2.4vw,36px); align-items:start; }
+  .dz-photo { margin:0; position:relative; background:#fff; border:1px solid rgba(14,14,16,.1); padding:10px; }
+  .dz-photo img { width:100%; height:auto; display:block; }
+  .dz-photo.no-img { min-height:320px;
+    background:repeating-linear-gradient(135deg,#ECEAE3 0 18px,#E4E2DA 18px 36px); }
+  .dz-photo.no-img::after { content:'Схема · система увлажнения'; position:absolute; inset:10px;
+    display:flex; align-items:center; justify-content:center;
+    font:500 12px 'JetBrains Mono',monospace; letter-spacing:.12em; text-transform:uppercase; color:#5B5C61; }
+  .dz-photo figcaption { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.18em;
+    text-transform:uppercase; color:#8C8D92; padding:10px 6px 4px; }
+  .dz-legend { background:#fff; border:1px solid rgba(14,14,16,.1); padding:clamp(18px,2.2vw,28px); }
+  .dz-label { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em;
+    text-transform:uppercase; color:#E62B53; margin-bottom:14px; }
+  .dz-legend ol { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
+  .dz-legend li { display:grid; grid-template-columns:26px 1fr; gap:10px; align-items:baseline;
+    font-size:14px; font-weight:600; color:#0E0E10; }
+  .dz-legend li .n, .dz-notes li .n { font-family:'JetBrains Mono',monospace; font-size:11px; color:#E62B53; }
+  .dz-block { margin-top:clamp(28px,5vh,56px); }
+  .dz-notes { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
+  .dz-notes2 { display:grid; grid-template-columns:1fr 1fr; gap:14px 40px; }
+  .dz-notes li { display:grid; grid-template-columns:26px 1fr; gap:10px;
+    font-size:14px; color:#5B5C61; line-height:1.6; }
+  .dz-notes b { color:#0E0E10; font-weight:600; }
+  @media (max-width:1023px) {
+    .dz-grid { grid-template-columns:1fr; }
+    .dz-notes2 { grid-template-columns:1fr; }
+  }
+
+  /* ── № 03 Преимущества: карточки с иконками ── */
+  .adv-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(16px,1.6vw,24px); }
+  .adv-card { background:#fff; border:1px solid rgba(14,14,16,.1);
+    padding:clamp(16px,1.8vw,26px); display:flex; flex-direction:column; gap:10px; }
+  .adv-icon { width:40px; height:40px; border:1px solid rgba(230,43,83,.45);
+    display:flex; align-items:center; justify-content:center; color:#E62B53; flex-shrink:0; }
+  .adv-icon svg { width:22px; height:22px; }
+  .adv-title { font-family:'Manrope',sans-serif; font-weight:700; font-size:17px;
+    line-height:1.15; letter-spacing:-.01em; color:#0E0E10; }
+  .adv-text { font-size:13px; color:#5B5C61; line-height:1.55; }
+  @media (max-width:1279px) { .adv-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  @media (max-width:767px) { .adv-grid { grid-template-columns:1fr; } }
+
+  /* ── № 04 Проекты: карусель ── */
+  .prj-slider { margin-top:clamp(20px,3vh,36px); }
+  .prj-viewport { overflow:hidden; }
+  .prj-track { display:flex; gap:24px; transition:transform .5s cubic-bezier(.2,.7,.2,1); }
+  .prj-card { flex:0 0 calc((100% - 48px)/3); background:#fff; border:1px solid rgba(14,14,16,.1);
+    display:flex; flex-direction:column; }
+  .prj-photo { position:relative; aspect-ratio:539/337; overflow:hidden;
+    background:repeating-linear-gradient(135deg,#ECEAE3 0 18px,#E4E2DA 18px 36px); }
+  .prj-photo img { width:100%; height:100%; object-fit:cover; }
+  .prj-photo.no-img::after { content:attr(data-ph); position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font:500 12px 'JetBrains Mono',monospace; letter-spacing:.12em; text-transform:uppercase; color:#5B5C61; }
+  .prj-body { padding:16px 18px 18px; }
+  .prj-top { display:flex; justify-content:space-between; gap:10px;
+    font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.16em;
+    text-transform:uppercase; margin-bottom:8px; }
+  .prj-top .loc { color:#8C8D92; }
+  .prj-top .tag { color:#E62B53; }
+  .prj-name { font-family:'Manrope',sans-serif; font-weight:700; font-size:19px;
+    letter-spacing:-.02em; color:#0E0E10; }
+  .prj-desc { font-size:13px; color:#5B5C61; line-height:1.55; margin-top:6px; }
+  .prj-nav { display:flex; align-items:center; gap:14px; margin-top:18px; }
+  .prj-btn { width:40px; height:40px; border:1px solid rgba(255,255,255,.3); background:none;
+    color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer;
+    transition:background .15s, border-color .15s; }
+  .prj-btn:hover { background:#E62B53; border-color:#E62B53; }
+  .prj-dots { display:flex; gap:6px; align-items:center; }
+  .prj-dot { width:8px; height:2px; background:rgba(255,255,255,.3); cursor:pointer; transition:.2s; }
+  .prj-dot.on { width:24px; background:#E62B53; }
+  .prj-counter { font-size:11px; letter-spacing:.2em; color:rgba(255,255,255,.5); margin-left:auto; }
+  @media (max-width:1099px) { .prj-card { flex-basis:calc((100% - 24px)/2); } }
+  @media (max-width:759px) { .prj-card { flex-basis:100%; } }    /* ── Единая форма: поля в прямоугольниках, как на главной ── */
+  #form label { display:block; font-family:'JetBrains Mono',monospace; font-size:11px;
+    letter-spacing:.14em; text-transform:uppercase; color:#5B5C61; margin:0 0 8px; }
+  #form input, #form select, #form textarea { display:block; width:100%;
+    background:#F8F8F6; border:1px solid rgba(14,14,16,.16); border-radius:0;
+    padding:15px 16px; font-family:'Inter',sans-serif; font-size:15px; color:#0E0E10;
+    outline:none; transition:border-color .15s, background .15s; }
+  #form input::placeholder, #form textarea::placeholder { color:#9A9B9F; }
+  #form input:focus, #form select:focus, #form textarea:focus { border-color:#E62B53; background:#fff; }
+  #form textarea { min-height:120px; resize:vertical; }
+  #form select { appearance:none; -webkit-appearance:none; cursor:pointer; padding-right:44px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230E0E10' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 16px center; }
+  #form select option { color:#0E0E10; background:#fff; }</style>
+  <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
 
@@ -192,77 +380,78 @@
   </div>
 </div>
 
-<!-- ===== HERO ===== -->
-<section class="relative bg-ink text-white overflow-hidden">
+<!-- ===== HERO · УВЛАЖНЕНИЕ ===== -->
+<section class="hero-fit relative bg-ink text-white overflow-hidden">
   <div class="absolute inset-0">
-    <img src="assets/index/molodech.png" class="w-full h-full object-cover object-center" style="opacity:0.4;" alt="" />
-    
+    <img src="assets/index/warehouse.png" alt="" class="hero-bgimg absolute inset-0 w-full h-full object-cover object-center" />
+    <div class="absolute inset-0 hero-shadow"></div>
+    <div class="absolute inset-0 hero-grain"></div>
   </div>
 
-  <div class="relative container-x pt-8 pb-3 flex items-center justify-between text-white/70 mono text-[11px] tracking-[.2em] uppercase">
-    <span>RU / 04 ⟶ УВЛАЖНЕНИЕ</span>
-    <span class="hidden md:inline">SOLUTION · ADIABATIC HUMIDIFICATION</span>
-  </div>
-
-  <div class="relative container-x pt-16 pb-24 md:pt-24 md:pb-36">
-    <div class="grid-12 items-end">
-      <div class="col-span-12 md:col-span-8">
-        <div class="flex items-center gap-3 mb-7">
-          <span class="brand-bar w-9 h-[3px]"></span>
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-white/85">Готовое решение · от 2008</span>
-        </div>
-        <h1 class="display text-white text-[52px] sm:text-[72px] md:text-[100px] lg:text-[120px]" style="font-size: 76px">
-          Системы<br/>промышленного<br/><span class="brand-text">увлажнения</span>
-        </h1>
-        <p class="mt-8 max-w-[600px] text-[17px] text-white/80 leading-[1.55]">
-          Адиабатическое увлажнение туманом высокого давления.
-          Удержание RH&nbsp;55—70% круглый год — без подтёков, без луж, без переувлажнения.
-          Энергопотребление в&nbsp;6—10 раз ниже паровых систем.
-        </p>
-        <div class="mt-10 flex flex-wrap items-center gap-3">
-          <a href="index.html#form" class="btn-primary !text-[14px]">
-            Запросить расчёт
-            <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
-          </a>
-          <a href="#cases" class="btn-on-dark">8 отраслевых кейсов</a>
-        </div>
-      </div>
-      <div class="col-span-12 md:col-span-4 hidden md:block">
-        <div class="border border-white/15 bg-white/[.04] backdrop-blur-sm p-6">
-          <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55 mb-4">Где применяется</div>
-          <ul class="text-[13px] space-y-3 text-white/80">
-            <li class="flex items-start gap-3"><span class="brand-text mono text-[11px] mt-0.5">01</span> Деревообработка, мебель</li>
-            <li class="flex items-start gap-3"><span class="brand-text mono text-[11px] mt-0.5">02</span> Текстиль, лён, бумага</li>
-            <li class="flex items-start gap-3"><span class="brand-text mono text-[11px] mt-0.5">03</span> Птицефабрики, тепличные хозяйства</li>
-            <li class="flex items-start gap-3"><span class="brand-text mono text-[11px] mt-0.5">04</span> Полиграфия, типографии</li>
-            <li class="flex items-start gap-3"><span class="brand-text mono text-[11px] mt-0.5">05</span> Серверные, ЦОД, музеи</li>
-          </ul>
-        </div>
-      </div>
+  <div class="hero-top relative container-x flex items-center justify-between gap-4 flex-wrap text-white/70 mono text-[11px] tracking-[.2em] uppercase">
+    <span class="rise d1">RU / 02 ⟶ УВЛАЖНЕНИЕ</span>
+    <div class="hero-badges rise d1">
+      <span>Solution · adiabatic humidification</span>
     </div>
   </div>
 
-  <!-- KPI strip -->
-  <div class="relative border-t border-white/15 bg-ink/85 backdrop-blur-sm">
-    <div class="container-x grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
-      <div class="py-5 md:py-7 pr-6">
+  <div class="hero-body relative container-x">
+    <div>
+      <div class="hero-eyebrow flex items-center gap-3 rise d2">
+        <span class="brand-bar w-9 h-[3px]"></span>
+        <span class="mono text-[11px] tracking-[.2em] uppercase text-white/85">Готовое решение · от 2008</span>
+      </div>
+      <h1 class="hero-title display text-white rise d2">
+        <span class="hero-line">Системы</span>
+        <span class="hero-line">промышленного</span>
+        <span class="hero-line" style="color: rgb(224, 92, 120)">увлажнения</span>
+      </h1>
+      <p class="hero-lead max-w-[600px] text-white/80 leading-[1.55] rise d3">
+        Адиабатическое увлажнение туманом высокого давления.
+        Удержание RH 55—70% круглый год — без подтёков, без луж, без переувлажнения.
+        Энергопотребление в 6—10 раз ниже паровых систем.
+      </p>
+      <div class="hero-actions flex flex-wrap items-center gap-3 rise d4">
+        <a href="index.html#form" class="btn-primary !text-[14px]">
+          Запросить расчёт
+          <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
+        </a>
+        <a href="#cases" class="btn-on-dark">Решения</a>
+      </div>
+    </div>
+
+    <aside class="hero-app rise d5">
+      <div class="app-label">Где применяется</div>
+      <ol>
+        <li><span class="n">01</span><span>Деревообработка, мебель</span></li>
+        <li><span class="n">02</span><span>Текстиль, лён, бумага</span></li>
+        <li><span class="n">03</span><span>Птицефабрики, тепличные хозяйства</span></li>
+        <li><span class="n">04</span><span>Полиграфия, типографии</span></li>
+        <li><span class="n">05</span><span>Серверные, ЦОД, музеи</span></li>
+      </ol>
+    </aside>
+  </div>
+
+  <div class="relative border-t border-white/15 bg-ink/85 backdrop-blur-sm rise d6">
+    <div class="container-x grid grid-cols-2 md:grid-cols-4">
+      <div class="hero-metric pr-6 border-r border-white/10">
         <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[01] RH в цехе</div>
-        <div class="display num text-[44px] md:text-[56px] mt-1 leading-none">55<span class="text-white/55">—</span>70<span class="brand-text text-[22px] align-top ml-1">%</span></div>
+        <div class="metric-num display num mt-1 leading-none">55—70<span class="text-[18px] text-white/65 ml-2">%</span></div>
         <div class="text-[12px] text-white/65 mt-1">круглый год · ±3%</div>
       </div>
-      <div class="py-5 md:py-7 px-6">
+      <div class="hero-metric px-6 md:border-r border-white/10">
         <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[02] Расход энергии</div>
-        <div class="display num text-[44px] md:text-[56px] mt-1 leading-none">×6<span class="text-white/55">—</span>10<span class="brand-text text-[22px] align-top ml-1">↓</span></div>
+        <div class="metric-num display num mt-1 leading-none">×6—10<span class="text-[18px] text-white/65 ml-2">↓</span></div>
         <div class="text-[12px] text-white/65 mt-1">по сравнению с паром</div>
       </div>
-      <div class="py-5 md:py-7 px-6">
+      <div class="hero-metric px-6 border-t border-white/10 md:border-t-0 border-r md:border-r border-white/10">
         <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[03] Капля</div>
-        <div class="display num text-[44px] md:text-[56px] mt-1 leading-none">10<span class="text-white/55">—</span>15<span class="text-[20px] text-white/65 ml-1">мкм</span></div>
+        <div class="metric-num display num mt-1 leading-none">10—15<span class="text-[18px] text-white/65 ml-2">мкм</span></div>
         <div class="text-[12px] text-white/65 mt-1">испаряется в воздухе</div>
       </div>
-      <div class="py-5 md:py-7 px-6">
+      <div class="hero-metric px-6 border-t border-white/10 md:border-t-0">
         <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[04] Зон</div>
-        <div class="display num text-[44px] md:text-[56px] mt-1 leading-none">до 16</div>
+        <div class="metric-num display num mt-1 leading-none"><span class="text-[18px] text-white/65 mr-2">до</span>16</div>
         <div class="text-[12px] text-white/65 mt-1">независимое управление</div>
       </div>
     </div>
@@ -270,336 +459,250 @@
 </section>
 
 <!-- ===== WHY HUMIDIFY ===== -->
-<section class="s bg-paper">
+<!-- ===== № 01 / ПРИМЕНЕНИЕ ===== -->
+<section class="s bg-card border-y hairline">
   <div class="container-x">
-    <div class="grid-12 mb-14">
-      <div class="col-span-12 md:col-span-5">
+    <div class="grid-12 mb-10">
+      <div class="col-span-12 md:col-span-6">
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 01 / Зачем поддерживать RH</span>
+          <span class="label-eyebrow">№ 01 / Применение</span>
         </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Сухой воздух —<br/>это убытки</h2>
+        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Где работает<br/>увлажнение</h2>
       </div>
-      <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
-        <p class="text-[17px] text-steel leading-[1.55] max-w-[540px]">
-          Зимой относительная влажность в производственных помещениях падает до 15—25%. Это пересушенный материал, статическое электричество, брак и преждевременный износ оборудования.
+      <div class="col-span-12 md:col-span-5 md:col-start-8 self-end">
+        <p class="text-[16px] text-steel leading-[1.6]">
+          У каждой отрасли — свой риск по влажности: от древесной пыли и статики
+          до коробления бумаги и потерь рассады. Шесть типовых применений —
+          и проблемы, которые туман снимает в каждом.
         </p>
       </div>
     </div>
 
-    <!-- RH gauge -->
-    <div class="bg-white border hairline-strong p-8 md:p-10 mb-10">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-        <div class="md:col-span-3">
-          <div class="mono text-[10px] uppercase tracking-[.2em] text-mute">Цеховая норма RH</div>
-          <div class="display num text-[36px] tracking-tighter mt-2">55 — 70%</div>
-          <p class="text-[13px] text-steel mt-2 leading-[1.55]">Оптимум для древесины, текстиля, бумаги, плёнки и большинства промышленных материалов.</p>
-        </div>
-        <div class="md:col-span-9">
-          <div class="flex items-center justify-between mono text-[10px] uppercase tracking-wider text-mute mb-2">
-            <span>0%</span><span>25</span><span>50</span><span>75</span><span>100%</span>
-          </div>
-          <div class="rh-bar">
-            <div class="target" style="left:55%"></div>
-            <div class="fill" style="width:22%"></div>
-            <div class="mark" style="left:22%"></div>
-          </div>
-          <div class="grid grid-cols-3 gap-4 mt-4 text-[12px]">
-            <div><span class="brand-text mono">●</span> <span class="text-ink font-medium">Зима без увлажнения: 15—25%</span></div>
-            <div class="text-center"><span class="mono text-mute">●</span> <span class="text-steel">Цель: <span class="text-ink font-medium">55—70%</span></span></div>
-            <div class="text-right"><span class="mono text-mute">●</span> <span class="text-steel">Переувлажнение: &gt;80%</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 border hairline-strong divide-y md:divide-y-0 md:divide-x divide-[rgba(14,14,16,0.18)] bg-white">
-      <div class="p-8">
-        <div class="flex items-start justify-between mb-12">
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">01</span>
-          <span class="display num text-[40px] brand-text">−8%</span>
-        </div>
-        <h3 class="display text-[22px] tracking-tighter">Усушка материалов</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Древесина теряет до 8% массы за отопительный сезон. Появляются трещины, коробление, расхождение шипов. На отделке — отслоение лака и краски.</p>
-      </div>
-      <div class="p-8">
-        <div class="flex items-start justify-between mb-12">
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">02</span>
-          <span class="display num text-[40px] brand-text">10⁴ В</span>
-        </div>
-        <h3 class="display text-[22px] tracking-tighter">Статическое электричество</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">При RH ниже 35% накопление заряда — до десятков киловольт. Брак на упаковочных линиях, прилипание полотна, искрение и риск возгорания пыли в воздухе.</p>
-      </div>
-      <div class="p-8">
-        <div class="flex items-start justify-between mb-12">
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">03</span>
-          <span class="display num text-[40px] brand-text">+22%</span>
-        </div>
-        <h3 class="display text-[22px] tracking-tighter">Рост производительности</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">В нормированной RH-среде падает простой по браку, реже останавливаются линии для смены оснастки, на птицефабриках на 6—9% растёт сохранность поголовья.</p>
-      </div>
+    <div class="app-grid">
+      <article class="app-card">
+        <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/uvlag/molodech.png" alt="Ткацкий цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
+        <div class="app-num">01 / Деревообработка</div>
+        <div class="app-title">Древесная пыль на производстве</div>
+        <p class="app-desc">Сухой воздух поднимает мелкую пыль над станками, а статика притягивает её к заготовке и лаку. Удержание RH 55—65% связывает пыль и снимает заряд — меньше брака и уборок.</p>
+      </article>
+      <article class="app-card">
+        <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/uvlag/tkach.png" alt="Ткацкий цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
+        <div class="app-num">02 / Текстиль</div>
+        <div class="app-title">Обрывность нити и пух</div>
+        <p class="app-desc">При RH ниже 45% волокно становится хрупким: обрывы на станках, пух и статика в цехе. RH 60—75% возвращает волокну эластичность и снижает простои.</p>
+      </article>
+      <article class="app-card">
+        <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/uvlag/warehouse.png" alt="Ткацкий цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
+        <div class="app-num">03 / Теплицы</div>
+        <div class="app-title">Микроклимат для рассады</div>
+        <p class="app-desc">Без контроля влажности рассада теряет тургор, рост замедляется. Туман держит стабильные RH 70—85% и одновременно снижает температуру под кровлей на 4—7 °C.</p>
+      </article>
+      <article class="app-card">
+                <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/uvlag/lab.png" alt="Ткацкий цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
+        <div class="app-num">04 / Лаборатории</div>
+        <div class="app-title">Точность измерений</div>
+        <p class="app-desc">Пробы и реактивы меняют свойства при скачках влажности, оборудование дрейфует. Точное удержание RH 45—55% сохраняет воспроизводимость результатов.</p>
+      </article>
+      <article class="app-card">
+        <div class="app-photo" data-ph="Фото · Типографии"><img src="assets/uvlag/print.png" alt="Печатный цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
+        <div class="app-num">05 / Типографии</div>
+        <div class="app-title">Коробление листа и статика</div>
+        <p class="app-desc">Сухая бумага коробится, застревает в приводе и копит заряд на ламинации. RH 50—60% держит лист плоским, а совмещение красок — стабильным по всему тиражу.</p>
+      </article>
+      <article class="app-card">
+<div class="app-photo" data-ph="Фото · Типографии"><img src="assets/uvlag/tkan.png" alt="Печатный цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>        <div class="app-num">06 / Производственные участки</div>
+        <div class="app-title">Пыль и перегрев</div>
+        <p class="app-desc">Мелкая пыль висит в воздухе цеха, летом температура превышает норму. Туман связывает пыль и охлаждает воздух на 5—8 °C — без луж на полу и оборудовании.</p>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- ===== HOW IT WORKS ===== -->
-<section class="s bg-card border-y hairline">
+<!-- ===== № 02 / ПРИНЦИП РАБОТЫ ===== -->
+<section id="principle" class="s bg-paper">
   <div class="container-x">
-    <div class="grid-12 mb-14">
-      <div class="col-span-12 md:col-span-5">
+    <div class="grid-12 mb-10">
+      <div class="col-span-12 md:col-span-6">
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
           <span class="label-eyebrow">№ 02 / Принцип работы</span>
         </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Адиабатическое<br/>распыление</h2>
+        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Как устроено промышленное<br/>увлажнение</h2>
       </div>
-      <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
-        <p class="text-[17px] text-steel leading-[1.55] max-w-[540px]">
-          Вода под давлением 70—100 бар через форсунки превращается в туман с каплей 10—15 мкм. Капля испаряется в воздухе, отбирая тепло — естественное охлаждение бонусом. Никаких подтёков на полу.
+      <div class="col-span-12 md:col-span-5 md:col-start-8 self-end">
+        <p class="text-[16px] text-steel leading-[1.6]">
+          Шесть узлов на схеме — от водоподготовки до датчиков в зонах.
+          Ниже — роль каждого в работе системы.
         </p>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div class="lg:col-span-7 bg-white border hairline-strong p-8 md:p-10 relative">
-        <div class="grid grid-cols-4 gap-4 mb-8">
-          <div class="text-center">
-            <div class="aspect-square bg-card rounded-full flex items-center justify-center mx-auto" style="max-width:120px">
-              <svg width="44" height="44" viewBox="0 0 44 44"><rect x="18" y="6" width="8" height="14" fill="none" stroke="#0E0E10" stroke-width="1.5"/><path d="M14 20 L22 38 L30 20Z" fill="var(--brand)" opacity=".25" stroke="var(--brand)" stroke-width="1.4"/></svg>
-            </div>
-            <div class="mono text-[10px] uppercase tracking-[.18em] text-mute mt-3">01 Вода ВД</div>
-            <div class="text-[12px] text-steel mt-1">70—100 бар</div>
-          </div>
-          <div class="text-center">
-            <div class="aspect-square bg-card rounded-full flex items-center justify-center mx-auto" style="max-width:120px">
-              <svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="3" fill="var(--brand)"/><circle cx="12" cy="14" r="2" fill="var(--brand)"/><circle cx="32" cy="14" r="2" fill="var(--brand)"/><circle cx="32" cy="32" r="2.4" fill="var(--brand)"/><circle cx="14" cy="32" r="2" fill="var(--brand)"/><circle cx="22" cy="8" r="1.5" fill="var(--brand)"/></svg>
-            </div>
-            <div class="mono text-[10px] uppercase tracking-[.18em] text-mute mt-3">02 Туман</div>
-            <div class="text-[12px] text-steel mt-1">10—15 мкм</div>
-          </div>
-          <div class="text-center">
-            <div class="aspect-square bg-card rounded-full flex items-center justify-center mx-auto" style="max-width:120px">
-              <svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="14" fill="none" stroke="#0E0E10" stroke-width="1.5"/><circle cx="22" cy="22" r="2" fill="var(--brand)"/><path d="M14 14 L30 30 M30 14 L14 30" stroke="var(--brand)" stroke-width="1" opacity=".5"/></svg>
-            </div>
-            <div class="mono text-[10px] uppercase tracking-[.18em] text-mute mt-3">03 Испарение</div>
-            <div class="text-[12px] text-steel mt-1">−2—3 °C</div>
-          </div>
-          <div class="text-center">
-            <div class="aspect-square bg-card rounded-full flex items-center justify-center mx-auto" style="max-width:120px">
-              <svg width="44" height="44" viewBox="0 0 44 44"><path d="M8 30c0 4 4 6 8 6h12c4 0 8-2 8-6" fill="none" stroke="#0E0E10" stroke-width="1.5"/><path d="M14 30v-6M22 30v-10M30 30v-6" stroke="var(--brand)" stroke-width="1.5"/><circle cx="14" cy="20" r="1.5" fill="var(--brand)"/><circle cx="22" cy="14" r="1.5" fill="var(--brand)"/><circle cx="30" cy="20" r="1.5" fill="var(--brand)"/></svg>
-            </div>
-            <div class="mono text-[10px] uppercase tracking-[.18em] text-mute mt-3">04 RH 55—70%</div>
-            <div class="text-[12px] text-steel mt-1">контроль датчиками</div>
-          </div>
-        </div>
-        <div class="dot-rule"></div>
-        <div class="mt-8 grid grid-cols-2 gap-6">
-          <div>
-            <div class="mono text-[10px] uppercase tracking-[.18em] text-mute mb-1">Энергия на 1 л воды</div>
-            <div class="display num text-[28px]">~4 Вт·ч</div>
-            <p class="text-[12px] text-steel mt-1">Пар: 30—50 Вт·ч / л на тот же объём</p>
-          </div>
-          <div>
-            <div class="mono text-[10px] uppercase tracking-[.18em] text-mute mb-1">Бонус — охлаждение</div>
-            <div class="display num text-[28px]">−2…−4 °C</div>
-            <p class="text-[12px] text-steel mt-1">Адиабатический эффект испарения в цехе</p>
-          </div>
-        </div>
+    <div class="dz-grid">
+      <figure class="dz-photo">
+        <img src="assets/uvlag/schema.png" alt="Схема промышленной системы увлажнения с нумерацией узлов" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" />
+        <figcaption>Схема · промышленная система увлажнения · узлы 1—6</figcaption>
+      </figure>
+      <div class="dz-legend">
+        <div class="dz-label">Обозначение</div>
+        <ol>
+          <li><span class="n">1</span><span>Система фильтрации</span></li>
+          <li><span class="n">2</span><span>Установка высокого давления</span></li>
+          <li><span class="n">3</span><span>Шкаф управления</span></li>
+          <li><span class="n">4</span><span>Электромагнитный клапан</span></li>
+          <li><span class="n">5</span><span>Форсунки / трубы / арматура</span></li>
+          <li><span class="n">6</span><span>Датчик влажности / температуры</span></li>
+        </ol>
       </div>
-      <div class="lg:col-span-5 bg-ink text-white p-8 md:p-10 flex flex-col justify-between">
-        <div>
-          <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55 mb-4">Туман vs пар</div>
-          <h3 class="display text-[28px] tracking-tighter leading-[1.1]">Пар нагревает.<br/><span class="brand-text">Туман — охлаждает</span></h3>
-          <p class="text-[14px] text-white/70 mt-5 leading-[1.6]">
-            Паровое увлажнение тратит электричество на кипячение и греет помещение, увеличивая нагрузку на вентиляцию. Адиабатическая система отбирает тепло из воздуха при испарении — летом это уменьшает нагрузку на чиллеры.
-          </p>
-        </div>
-        <ul class="mt-8 space-y-3 text-[13px]">
-          <li class="flex items-start gap-3"><span class="brand-text mono">·</span><span class="text-white/85">В&nbsp;6—10 раз ниже энергопотребление</span></li>
-          <li class="flex items-start gap-3"><span class="brand-text mono">·</span><span class="text-white/85">Не требует подвода пара/тепла</span></li>
-          <li class="flex items-start gap-3"><span class="brand-text mono">·</span><span class="text-white/85">Не образует накипи на оборудовании в цехе</span></li>
-          <li class="flex items-start gap-3"><span class="brand-text mono">·</span><span class="text-white/85">Зональное управление через шкаф автоматики</span></li>
-        </ul>
-      </div>
+    </div>
+
+    <div class="dz-block">
+      <div class="dz-label">Как работает система</div>
+      <ol class="dz-notes dz-notes2">
+        <li><span class="n">1</span><span><b>Водоподготовка и фильтрация.</b> Работа начинается с подготовки воды (пункт 1): только подготовленная вода позволяет системе работать правильно, а сервис проходить реже — при плохой водоподготовке первыми выходят из строя форсунки.</span></li>
+        <li><span class="n">2</span><span><b>Установка высокого давления.</b> Сердце системы (пункт 2): нагнетает в трубопроводе 70—100 бар. Модель установки ВД подбирается индивидуально под каждый проект.</span></li>
+        <li><span class="n">3</span><span><b>Шкаф управления.</b> С него управляют всей системой (пункт 3): сенсорная панель программирует параметры увлажнения, календарный график, ручное включение зон и показывает аварийные и сервисные сообщения.</span></li>
+        <li><span class="n">4</span><span><b>Электромагнитные клапаны зон.</b> При зонировании ставятся короба с клапанами (пункт 4): каждая зона работает по своему графику и своей уставке влажности.</span></li>
+        <li><span class="n">5</span><span><b>Туманообразующие форсунки.</b> Вода под давлением поступает по трубопроводу к форсункам (пункт 5): выходное отверстие 0,1—1 мм, распыл уходит в воздух мелкодисперсным аэрозолем — туманом.</span></li>
+        <li><span class="n">6</span><span><b>Датчики влажности и температуры.</b> За микроклиматом следят датчики RH/T (пункт 6): их ставят вдали от источников тепла и холода, мониторинг системы — в режиме 24/7.</span></li>
+      </ol>
     </div>
   </div>
 </section>
 
 <!-- ===== INDUSTRIES ===== -->
-<section class="s bg-paper">
+<!-- ===== № 03 / ПРЕИМУЩЕСТВА ===== -->
+<section class="s bg-card border-y hairline">
   <div class="container-x">
-    <div class="grid-12 mb-12">
+    <div class="grid-12 mb-10">
       <div class="col-span-12 md:col-span-6">
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 03 / Отрасли и режимы</span>
+          <span class="label-eyebrow">№ 03 / Преимущества использования системы</span>
         </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Под каждый цех —<br/>свой режим RH</h2>
+        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Что даёт туман<br/>на производстве</h2>
       </div>
       <div class="col-span-12 md:col-span-5 md:col-start-8 self-end">
-        <p class="text-[17px] text-steel leading-[1.55] max-w-[520px]">
-          У каждого материала свой технологический оптимум влажности.
-          Подбираем целевое значение и плотность форсунок под конкретный процесс — а не «по среднему».
+        <p class="text-[16px] text-steel leading-[1.6]">
+          Пять эффектов, которые заказчик ощущает в первый же сезон работы системы.
         </p>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div class="ind-card p-7">
-        <div class="flex items-center justify-between mb-8">
-          <span class="mono text-[10px] uppercase tracking-[.2em] text-mute">01</span>
-          <span class="brand-bar w-4 h-[2px]"></span>
-        </div>
-        <h4 class="display text-[22px] tracking-tighter">Деревообработка</h4>
-        <div class="mt-4 grid grid-cols-2 gap-3 text-[13px]">
-          <div><div class="mono text-[10px] uppercase text-mute">Target RH</div><div class="display num text-[20px]">55—65%</div></div>
-          <div><div class="mono text-[10px] uppercase text-mute">Δ</div><div class="display num text-[20px]">±3%</div></div>
-        </div>
-        <p class="text-[13px] text-steel mt-4 leading-[1.6]">Сушильные камеры, столярные цеха, отделка. Стабильность размеров заготовки и качество лакокрасочного покрытия.</p>
+    <div class="adv-grid">
+      <div class="adv-card">
+        <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.6-3 7.6-7 9-4-1.4-7-4.4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div class="adv-title">Повышение качества продукции</div>
+        <p class="adv-text">Гигроскопичные материалы — дерево, бумага, текстиль — в сухом воздухе усыхают и деформируются, растёт брак. Стабильная RH держит геометрию и качество поверхности предсказуемыми.</p>
       </div>
-      <div class="ind-card p-7">
-        <div class="flex items-center justify-between mb-8">
-          <span class="mono text-[10px] uppercase tracking-[.2em] text-mute">02</span>
-          <span class="brand-bar w-4 h-[2px]"></span>
-        </div>
-        <h4 class="display text-[22px] tracking-tighter">Текстиль и лён</h4>
-        <div class="mt-4 grid grid-cols-2 gap-3 text-[13px]">
-          <div><div class="mono text-[10px] uppercase text-mute">Target RH</div><div class="display num text-[20px]">60—75%</div></div>
-          <div><div class="mono text-[10px] uppercase text-mute">Δ</div><div class="display num text-[20px]">±4%</div></div>
-        </div>
-        <p class="text-[13px] text-steel mt-4 leading-[1.6]">Прядильные и ткацкие цеха. Снижение обрывности нити, рост скорости станков, борьба со статикой и пухом.</p>
+      <div class="adv-card">
+        <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
+        <div class="adv-title">Экономия энергоресурсов</div>
+        <p class="adv-text">Система распыляет воду через форсунки без подачи сжатого воздуха: ни компрессоров, ни мощных вентиляторов. Энергопотребление кратно ниже паровых и пневматических аналогов.</p>
       </div>
-      <div class="ind-card p-7">
-        <div class="flex items-center justify-between mb-8">
-          <span class="mono text-[10px] uppercase tracking-[.2em] text-mute">03</span>
-          <span class="brand-bar w-4 h-[2px]"></span>
-        </div>
-        <h4 class="display text-[22px] tracking-tighter">Полиграфия, бумага</h4>
-        <div class="mt-4 grid grid-cols-2 gap-3 text-[13px]">
-          <div><div class="mono text-[10px] uppercase text-mute">Target RH</div><div class="display num text-[20px]">50—60%</div></div>
-          <div><div class="mono text-[10px] uppercase text-mute">Δ</div><div class="display num text-[20px]">±3%</div></div>
-        </div>
-        <p class="text-[13px] text-steel mt-4 leading-[1.6]">Печатные станки, упаковка, картон. Без коробления листа, без статики на ламинации, стабильное совмещение красок.</p>
+      <div class="adv-card">
+        <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 14V5a2 2 0 0 0-4 0v9a4 4 0 1 0 4 0z"/><path d="M12 9v5"/></svg></div>
+        <div class="adv-title">Улучшение условий труда</div>
+        <p class="adv-text">Увлажнение идёт вместе с охлаждением: в жару туман снижает температуру в цехе на 5—8 °C — соблюдать температурные нормы СанПиН становится проще.</p>
       </div>
-      <div class="ind-card p-7">
-        <div class="flex items-center justify-between mb-8">
-          <span class="mono text-[10px] uppercase tracking-[.2em] text-mute">04</span>
-          <span class="brand-bar w-4 h-[2px]"></span>
-        </div>
-        <h4 class="display text-[22px] tracking-tighter">Птицефабрики</h4>
-        <div class="mt-4 grid grid-cols-2 gap-3 text-[13px]">
-          <div><div class="mono text-[10px] uppercase text-mute">Target RH</div><div class="display num text-[20px]">60—70%</div></div>
-          <div><div class="mono text-[10px] uppercase text-mute">Δ</div><div class="display num text-[20px]">±5%</div></div>
-        </div>
-        <p class="text-[13px] text-steel mt-4 leading-[1.6]">Птичники и инкубатории. Рост сохранности поголовья, снижение пылеобразования в подстилке и нагрузки на вентиляцию.</p>
+      <div class="adv-card">
+        <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M18 16l.9 2.1L21 19l-2.1.9L18 22l-.9-2.1L15 19l2.1-.9L18 16z"/></svg></div>
+        <div class="adv-title">Снижение электростатики</div>
+        <p class="adv-text">Статика — признак сухого воздуха: простои оборудования, прилипание пыли, искрение. Поддержание RH снимает заряд с материалов и поверхностей.</p>
       </div>
-      <div class="ind-card p-7">
-        <div class="flex items-center justify-between mb-8">
-          <span class="mono text-[10px] uppercase tracking-[.2em] text-mute">05</span>
-          <span class="brand-bar w-4 h-[2px]"></span>
-        </div>
-        <h4 class="display text-[22px] tracking-tighter">Теплицы</h4>
-        <div class="mt-4 grid grid-cols-2 gap-3 text-[13px]">
-          <div><div class="mono text-[10px] uppercase text-mute">Target RH</div><div class="display num text-[20px]">70—85%</div></div>
-          <div><div class="mono text-[10px] uppercase text-mute">Δ</div><div class="display num text-[20px]">±5%</div></div>
-        </div>
-        <p class="text-[13px] text-steel mt-4 leading-[1.6]">Огурец, томат, зелень, рассада. Бонусом — снижение температуры под кровлей на 4—7 °C летом.</p>
-      </div>
-      <div class="ind-card p-7">
-        <div class="flex items-center justify-between mb-8">
-          <span class="mono text-[10px] uppercase tracking-[.2em] text-mute">06</span>
-          <span class="brand-bar w-4 h-[2px]"></span>
-        </div>
-        <h4 class="display text-[22px] tracking-tighter">Серверные и ЦОД</h4>
-        <div class="mt-4 grid grid-cols-2 gap-3 text-[13px]">
-          <div><div class="mono text-[10px] uppercase text-mute">Target RH</div><div class="display num text-[20px]">45—55%</div></div>
-          <div><div class="mono text-[10px] uppercase text-mute">Δ</div><div class="display num text-[20px]">±2%</div></div>
-        </div>
-        <p class="text-[13px] text-steel mt-4 leading-[1.6]">ASHRAE-стандарт для машинных залов. Защита от статики на платах, free-cooling эффект — снижение PUE.</p>
-      </div>
-      <div class="ind-card p-7">
-        <div class="flex items-center justify-between mb-8">
-          <span class="mono text-[10px] uppercase tracking-[.2em] text-mute">07</span>
-          <span class="brand-bar w-4 h-[2px]"></span>
-        </div>
-        <h4 class="display text-[22px] tracking-tighter">Музеи и архивы</h4>
-        <div class="mt-4 grid grid-cols-2 gap-3 text-[13px]">
-          <div><div class="mono text-[10px] uppercase text-mute">Target RH</div><div class="display num text-[20px]">45—55%</div></div>
-          <div><div class="mono text-[10px] uppercase text-mute">Δ</div><div class="display num text-[20px]">±2%</div></div>
-        </div>
-        <p class="text-[13px] text-steel mt-4 leading-[1.6]">Хранение и экспозиция. Точное удержание RH без аэрозоля на экспонатах — нормы для бумаги, дерева и текстиля.</p>
-      </div>
-      <div class="ind-card p-7">
-        <div class="flex items-center justify-between mb-8">
-          <span class="mono text-[10px] uppercase tracking-[.2em] text-mute">08</span>
-          <span class="brand-bar w-4 h-[2px]"></span>
-        </div>
-        <h4 class="display text-[22px] tracking-tighter">Пищепром</h4>
-        <div class="mt-4 grid grid-cols-2 gap-3 text-[13px]">
-          <div><div class="mono text-[10px] uppercase text-mute">Target RH</div><div class="display num text-[20px]">75—90%</div></div>
-          <div><div class="mono text-[10px] uppercase text-mute">Δ</div><div class="display num text-[20px]">±4%</div></div>
-        </div>
-        <p class="text-[13px] text-steel mt-4 leading-[1.6]">Камеры созревания сыра и мяса, овощные склады. Снижение усушки на 5—8% и сохранность товарного вида.</p>
+      <div class="adv-card">
+        <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h8"/></svg></div>
+        <div class="adv-title">Снижение запылённости на производстве</div>
+        <p class="adv-text">Мелкодисперсный аэрозоль связывает мелкую пыль в воздухе и осаждает её на поверхности: воздух чище, уборок меньше, условия труда лучше.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ===== SYSTEM COMPOSITION ===== -->
-<section class="s bg-card border-y hairline">
+<!-- ===== № 04 / ПРОЕКТЫ ===== -->
+<section id="cases" class="s bg-ink text-white">
   <div class="container-x">
-    <div class="grid-12 mb-14">
-      <div class="col-span-12 md:col-span-5">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 04 / Состав системы</span>
-        </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Что входит<br/>в систему</h2>
+    <div class="flex items-center gap-3 mb-4">
+      <span class="brand-bar w-6 h-[2px]"></span>
+      <span class="mono text-[11px] tracking-[.2em] uppercase text-white/60">№ 04 / Проекты</span>
+    </div>
+    <div class="grid-12 mb-10">
+      <div class="col-span-12 md:col-span-6">
+        <h2 class="display text-[40px] md:text-[56px] tracking-tighter text-white">Выполненные<br/>объекты</h2>
       </div>
-      <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
-        <p class="text-[17px] text-steel leading-[1.55] max-w-[520px]">
-          Поставляется как готовый модульный комплекс — без необходимости собирать узлы из разных каталогов. Все элементы согласованы по производительности и протоколам.
+      <div class="col-span-12 md:col-span-5 md:col-start-8 self-end">
+        <p class="text-[16px] text-white/70 leading-[1.6]">
+          Шесть показательных объектов увлажнения — от мебельной фабрики
+          до корпоративного ЦОД. Полный список — в разделе «Проекты».
         </p>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[rgba(14,14,16,0.18)] border hairline-strong">
-      <article class="bg-white p-6">
-        <div class="aspect-[5/4] mb-5 bg-card overflow-hidden"><img src="assets/index/pumps-workshop.png" class="w-full h-full object-cover"/></div>
-        <div class="mono text-[10px] uppercase tracking-[.18em] text-mute">01 / Насосная установка</div>
-        <h4 class="display text-[20px] tracking-tighter mt-1.5">VIRSTON Duplex / Basic</h4>
-        <p class="text-[13px] text-steel mt-2 leading-[1.55]">Speroni · Pratissoli. Двигатели Siemens / ABB. Резервируемая компоновка с автозапуском по аварии.</p>
-      </article>
-      <article class="bg-white p-6">
-        <div class="aspect-[5/4] mb-5 bg-card overflow-hidden"><img src="assets/ohlazhdenie/cabinet-control.jpg" class="w-full h-full object-cover"/></div>
-        <div class="mono text-[10px] uppercase tracking-[.18em] text-mute">02 / Шкаф автоматики</div>
-        <h4 class="display text-[20px] tracking-tighter mt-1.5">Сенсорная HMI · Modbus</h4>
-        <p class="text-[13px] text-steel mt-2 leading-[1.55]">Зональное управление, журнал событий, удалённая диагностика. Готов к интеграции в АСУ ТП цеха.</p>
-      </article>
-      <article class="bg-white p-6">
-        <div class="aspect-[5/4] mb-5 bg-card overflow-hidden"><img src="assets/pylepodavlenie/nozzle-virston.png" class="w-full h-full object-cover"/></div>
-        <div class="mono text-[10px] uppercase tracking-[.18em] text-mute">03 / Туманообразующие форсунки</div>
-        <h4 class="display text-[20px] tracking-tighter mt-1.5">70—100 бар · капля 10—15 мкм</h4>
-        <p class="text-[13px] text-steel mt-2 leading-[1.55]">Импульсные, с антикапельным клапаном. Латунный или керамический корпус. Самоочистка под давлением.</p>
-      </article>
-      <article class="bg-white p-6">
-        <div class="aspect-[5/4] mb-5 bg-card overflow-hidden"><img src="assets/pylepodavlenie/fittings.png" class="w-full h-full object-cover"/></div>
-        <div class="mono text-[10px] uppercase tracking-[.18em] text-mute">04 / Магистраль</div>
-        <h4 class="display text-[20px] tracking-tighter mt-1.5">Нержавейка / нейлон ВД</h4>
-        <p class="text-[13px] text-steel mt-2 leading-[1.55]">Прокладка скрытая или по конструкциям. Slip-lock или резьбовые фитинги. Зимний электрообогрев — опция.</p>
-      </article>
-      <article class="bg-white p-6">
-        <div class="aspect-[5/4] mb-5 bg-card overflow-hidden"><img src="assets/pylepodavlenie/datchiki.png" class="w-full h-full object-cover"/></div>
-        <div class="mono text-[10px] uppercase tracking-[.18em] text-mute">05 / Датчики RH/T</div>
-        <h4 class="display text-[20px] tracking-tighter mt-1.5">Прецизионные · ±2% RH</h4>
-        <p class="text-[13px] text-steel mt-2 leading-[1.55]">До 16 датчиков на объект, независимое управление зонами. Уставка, аларм и журнал — на сенсорной панели.</p>
-      </article>
-      <article class="bg-white p-6">
-        <div class="aspect-[5/4] mb-5 bg-card overflow-hidden"><img src="assets/uvlag/osmos.png" class="w-full h-full object-cover"/></div>
-        <div class="mono text-[10px] uppercase tracking-[.18em] text-mute">06 / Водоподготовка</div>
-        <h4 class="display text-[20px] tracking-tighter mt-1.5">Обратный осмос · УФ</h4>
-        <p class="text-[13px] text-steel mt-2 leading-[1.55]">Снижение жёсткости и солевого следа. Бактерицидная УФ-лампа. Защита форсунок и материала в цехе от налёта.</p>
-      </article>
+    <div class="prj-slider">
+      <div class="prj-viewport">
+        <div class="prj-track" id="prjTrack">
+          <article class="prj-card">
+            <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/uvlag/molodech.png" alt="Ткацкий цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
+            <div class="prj-body">
+              <div class="prj-top"><span class="loc">· Молодечно, BY</span><span class="tag">Деревообработка</span></div>
+              <div class="prj-name">«МолодечноМебель»</div>
+              <p class="prj-desc">Стационарная форсуночная система с зональным управлением. Удержание RH 58—62% в столярных и отделочных цехах круглый год.</p>
+            </div>
+          </article>
+          <article class="prj-card">
+            <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/uvlag/ptitsa.png" alt="Ткацкий цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
+            <div class="prj-body">
+              <div class="prj-top"><span class="loc">· Рязанская обл.</span><span class="tag">Птицефабрика</span></div>
+              <div class="prj-name">Окская птицефабрика</div>
+              <p class="prj-desc">RH 65% в птичниках. Снижение запылённости подстилки и нагрузки на вентиляцию, прирост сохранности поголовья.</p>
+            </div>
+          </article>
+          <article class="prj-card">
+            <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/uvlag/tkach.png" alt="Ткацкий цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
+            <div class="prj-body">
+              <div class="prj-top"><span class="loc">· Витебск, BY</span><span class="tag">Текстиль</span></div>
+              <div class="prj-name">Льнокомбинат</div>
+              <p class="prj-desc">Прядильно-ткацкое производство. RH 65—70%, снижение обрывности нити, контроль статики.</p>
+            </div>
+          </article>
+          <article class="prj-card">
+            <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/uvlag/print.png" alt="Ткацкий цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
+            <div class="prj-body">
+              <div class="prj-top"><span class="loc">· Москва</span><span class="tag">Полиграфия</span></div>
+              <div class="prj-name">Типография «Аякс»</div>
+              <p class="prj-desc">Печатный цех и упаковка. RH 55% круглый год, борьба со статикой на ламинации, стабильное совмещение красок.</p>
+            </div>
+          </article>
+          <article class="prj-card">
+            <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/uvlag/uvl-1.png" alt="Ткацкий цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
+            <div class="prj-body">
+              <div class="prj-top"><span class="loc">· Краснодарский край</span><span class="tag">Теплицы</span></div>
+              <div class="prj-name">Тепличный комплекс «Зелёная линия»</div>
+              <p class="prj-desc">RH 80% в зоне рассады, −5 °C под кровлей летом. Совмещённое увлажнение и охлаждение, экономия на чиллерах.</p>
+            </div>
+          </article>
+          <article class="prj-card">
+            <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/uvlag/chiller.png" alt="Ткацкий цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
+            <div class="prj-body">
+              <div class="prj-top"><span class="loc">· Минск, BY</span><span class="tag">ЦОД</span></div>
+              <div class="prj-name">Корпоративный ЦОД банка</div>
+              <p class="prj-desc">Зал на 120 стоек. ASHRAE-режим RH 45—55%, снижение PUE за счёт free-cooling эффекта.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="prj-nav">
+        <button type="button" id="prjPrev" class="prj-btn" aria-label="Предыдущий объект">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+        <div class="prj-dots" id="prjDots"></div>
+        <button type="button" id="prjNext" class="prj-btn" aria-label="Следующий объект">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+        <span class="prj-counter mono" id="prjCounter">01 / 06</span>
+      </div>
     </div>
   </div>
 </section>
@@ -638,125 +741,7 @@
 </section>
 
 <!-- ===== ANCHOR CASES ===== -->
-<section id="cases" class="s bg-paper">
-  <div class="container-x">
-    <div class="grid-12 mb-12">
-      <div class="col-span-12 md:col-span-5">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 06 / Якорные кейсы</span>
-        </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Где работает<br/>увлажнение<br/>VIRSTON</h2>
-      </div>
-      <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
-        <p class="text-[17px] text-steel leading-[1.55] max-w-[520px]">
-          Восемь отраслевых объектов — от мебельной фабрики до Окской птицефабрики и архивных хранилищ. Подборка ниже — самые показательные.
-        </p>
-      </div>
-    </div>
 
-    <!-- Featured -->
-    <a href="proekty.html" class="block bg-ink text-white relative overflow-hidden mb-6 photo-zoom">
-      <div class="grid grid-cols-12">
-        <div class="col-span-12 md:col-span-7 relative">
-          <div class="aspect-[16/10] md:aspect-auto md:h-[520px] overflow-hidden">
-            <img src="assets/index/molodech.png" class="w-full h-full object-cover"/>
-          </div>
-          <div class="absolute top-5 left-5 flex items-center gap-2">
-            <span class="brand-bar text-white px-2.5 py-1 mono text-[10px] tracking-[.18em] uppercase">Деревообработка · якорный</span>
-          </div>
-        </div>
-        <div class="col-span-12 md:col-span-5 p-8 md:p-12 flex flex-col justify-between">
-          <div>
-            <div class="mono text-[11px] tracking-[.2em] uppercase text-white/55 mb-6">«Молодечномебель» · Беларусь</div>
-            <h3 class="display text-[32px] md:text-[42px] tracking-tighter leading-[1.05]">Мебельная фабрика.<br/>RH 60% · 4 цеха · 24/7</h3>
-            <p class="text-[15px] text-white/70 mt-5 leading-[1.6]">
-              Стационарная форсуночная система с зональным управлением. Удержание RH 58—62% в столярных и отделочных цехах круглый год. Брак по короблению сократился, лак ложится ровно и сохнет предсказуемо.
-            </p>
-            <div class="grid grid-cols-3 gap-4 mt-8">
-              <div><div class="mono text-[10px] uppercase tracking-wider text-white/55">Зон</div><div class="display num text-[24px] mt-1">4</div></div>
-              <div><div class="mono text-[10px] uppercase tracking-wider text-white/55">RH</div><div class="display num text-[24px] mt-1">60% ±3</div></div>
-              <div><div class="mono text-[10px] uppercase tracking-wider text-white/55">Брак</div><div class="display num text-[24px] mt-1">−18%</div></div>
-            </div>
-          </div>
-          <div class="mt-10 flex items-center justify-between border-t border-white/15 pt-5">
-            <span class="text-white/55 text-[12px] mono">ДЕРЕВООБРАБОТКА · BY</span>
-            <span class="inline-flex items-center gap-2 text-[13px] font-semibold">Подробнее →</span>
-          </div>
-        </div>
-      </div>
-    </a>
-
-    <!-- Smaller cases -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <article class="bg-white border hairline group photo-zoom">
-        <div class="aspect-[4/3] overflow-hidden bg-card"><img src="assets/ohlazhdenie/ptitsa.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"/></div>
-        <div class="p-6">
-          <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3">
-            <span>· Окская обл.</span><span class="brand-text">Птицефабрика</span>
-          </div>
-          <h4 class="display text-[20px] tracking-tighter">Окская птицефабрика</h4>
-          <p class="text-[13px] text-steel mt-2 leading-[1.55]">RH 65% в птичниках. Снижение запылённости подстилки и нагрузки на вентиляцию. Прирост сохранности поголовья.</p>
-        </div>
-      </article>
-      <article class="bg-white border hairline group photo-zoom">
-        <div class="aspect-[4/3] overflow-hidden bg-card"><img src="assets/uvlag/tkach.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"/></div>
-        <div class="p-6">
-          <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3">
-            <span>· Витебск, BY</span><span class="brand-text">Текстиль</span>
-          </div>
-          <h4 class="display text-[20px] tracking-tighter">Льнокомбинат</h4>
-          <p class="text-[13px] text-steel mt-2 leading-[1.55]">Прядильно-ткацкое производство. RH 65—70%, снижение обрывности нити, контроль статики.</p>
-        </div>
-      </article>
-      <article class="bg-white border hairline group photo-zoom">
-        <div class="aspect-[4/3] overflow-hidden bg-card"><img src="assets/uvlag/print.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"/></div>
-        <div class="p-6">
-          <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3">
-            <span>· Москва</span><span class="brand-text">Полиграфия</span>
-          </div>
-          <h4 class="display text-[20px] tracking-tighter">Типография «Аякс»</h4>
-          <p class="text-[13px] text-steel mt-2 leading-[1.55]">Печатный цех и упаковка. RH 55% круглый год, борьба со статикой на ламинации, стабильное совмещение красок.</p>
-        </div>
-      </article>
-      <article class="bg-white border hairline group photo-zoom">
-        <div class="aspect-[4/3] overflow-hidden bg-card"><img src="assets/index/warehouse.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"/></div>
-        <div class="p-6">
-          <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3">
-            <span>· Краснодарский край</span><span class="brand-text">Теплицы</span>
-          </div>
-          <h4 class="display text-[20px] tracking-tighter">Тепличный комплекс «Зелёная линия»</h4>
-          <p class="text-[13px] text-steel mt-2 leading-[1.55]">RH 80% в зоне рассады, −5 °C под кровлей летом. Совмещённое увлажнение и охлаждение, экономия на чиллерах.</p>
-        </div>
-      </article>
-      <article class="bg-white border hairline group photo-zoom">
-        <div class="aspect-[4/3] overflow-hidden bg-card"><img src="assets/produktsiya-shkafy/black-cabinets.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"/></div>
-        <div class="p-6">
-          <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3">
-            <span>· Минск, BY</span><span class="brand-text">ЦОД</span>
-          </div>
-          <h4 class="display text-[20px] tracking-tighter">Корпоративный ЦОД банка</h4>
-          <p class="text-[13px] text-steel mt-2 leading-[1.55]">Зал на 120 стоек. ASHRAE-режим RH 45—55%, снижение PUE за счёт free-cooling эффекта.</p>
-        </div>
-      </article>
-      <article class="bg-white border hairline group photo-zoom">
-        <div class="aspect-[4/3] overflow-hidden bg-card"><img src="assets/uvlag/syry.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"/></div>
-        <div class="p-6">
-          <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3">
-            <span>· Калужская обл.</span><span class="brand-text">Пищепром</span>
-          </div>
-          <h4 class="display text-[20px] tracking-tighter">Сыродельный завод</h4>
-          <p class="text-[13px] text-steel mt-2 leading-[1.55]">Камеры созревания. RH 85% при 12 °C. Снижение усушки головок на 6%, ровная корка без трещин.</p>
-        </div>
-      </article>
-    </div>
-
-    <div class="mt-10 flex items-center justify-between border-t hairline pt-6">
-      <span class="text-steel text-[14px]">Показано 6 из 25+. Подберём релевантные кейсы по вашей отрасли.</span>
-      <a href="proekty.html" class="btn-secondary">Все проекты →</a>
-    </div>
-  </div>
-</section>
 
 <!-- ===== FAQ ===== -->
 <section class="s bg-card border-y hairline">
@@ -765,7 +750,7 @@
       <div class="lg:col-span-4">
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 07 / Частые вопросы</span>
+          <span class="label-eyebrow">№ 06 / Частые вопросы</span>
         </div>
         <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Что обычно<br/>спрашивают</h2>
       </div>
@@ -823,67 +808,69 @@
 </section>
 
 <!-- ===== FORM ===== -->
-<section id="form" class="s bg-ink text-white">
+<section id="form" class="s bg-paper">
   <div class="container-x">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
       <div class="lg:col-span-5">
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-white/55">№ 08 / Заявка</span>
+          <span class="label-eyebrow">№ 07 / Заявка на расчёт</span>
         </div>
-        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Расчёт системы<br/>увлажнения</h2>
-        <p class="text-[16px] text-white/70 mt-6 max-w-[440px] leading-[1.55]">
-          Опишите цех и материал — подберём целевую RH, плотность форсунок и предложим спецификацию с предварительной стоимостью в течение одного рабочего дня.
+        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Расчёт системы<br/>под вашу задачу</h2>
+        <p class="text-[16px] text-steel mt-6 max-w-[440px] leading-[1.55]">
+          Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня.
         </p>
-        <div class="mt-10 border-t border-white/15 pt-6">
-          <div class="mono text-[11px] tracking-[.2em] uppercase text-white/55 mb-3">Или напрямую</div>
-          <a href="tel:+74991100080" class="display text-[28px] tracking-tighter block">+7 (499) 110-00-80</a>
-          <a href="mailto:info@virston.ru" class="text-[14px] text-white/85 mt-2 inline-block underline underline-offset-4">info@virston.ru</a>
+
+        <div class="mt-10 border-t hairline pt-6" style="width: 600px">
+          <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">Или напрямую</div>
+          <a href="tel:+74991100080" class="display text-[28px] tracking-tighter block" style="font-size: 28px; width: 327px">+7 (499) 110-00-80</a>
+          <a href="tel:+79253010555" class="display mt-3 text-[28px] tracking-tighter block text-steel">+7 (925) 301-05-55</a>
+          <a href="mailto:info@virston.ru" class="text-[14px] text-ink mt-2 inline-block underline underline-offset-4">info@virston.ru</a>
         </div>
       </div>
+
       <div class="lg:col-span-7">
-        <form id="quickForm" class="bg-white text-ink p-8 border-l-4" style="border-left-color:var(--brand)">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <form class="bg-white border hairline-strong p-8 border-l-4" style="border-left-color:var(--brand)" id="contactForm">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 field">
             <div class="md:col-span-2">
-              <label class="block mono text-[11px] uppercase tracking-wider text-mute mb-2">Тип цеха / процесса</label>
-              <select class="w-full p-3.5 border hairline-strong bg-white text-[15px]">
-                <option>Деревообработка / отделка</option>
-                <option>Текстиль, лён, бумага</option>
-                <option>Полиграфия, упаковка</option>
-                <option>Птицефабрика / теплица</option>
-                <option>ЦОД, серверная, музей</option>
-                <option>Пищепром (камеры созревания, склады)</option>
-                <option>Другое — опишу ниже</option>
+              <label>Тип системы</label>
+              <select name="task">
+                <option value="Пылеподавление">Пылеподавление</option>
+                <option value="Увлажнение" selected>Увлажнение</option>
+                <option value="Охлаждение">Охлаждение</option>
+                <option value="Дезбарьер">Дезбарьер</option>
+                <option value="Сервис/ТО">Сервис / ТО</option>
+                <option value="Другое">Другое / не уверен</option>
               </select>
             </div>
             <div class="md:col-span-2">
-              <label class="block mono text-[11px] uppercase tracking-wider text-mute mb-2">Описание объекта</label>
-              <textarea rows="3" class="w-full p-3.5 border hairline-strong text-[15px]" placeholder="Столярный цех 1800 м², h=6м, нужна RH ≈ 60% круглый год. Есть приточная вентиляция."></textarea>
+              <label>Опишите объект и задачу</label>
+              <textarea rows="4" name="message" placeholder="Тип объекта, площадь, регион, сроки."></textarea>
             </div>
             <div>
-              <label class="block mono text-[11px] uppercase tracking-wider text-mute mb-2">Имя</label>
-              <input type="text" class="w-full p-3.5 border hairline-strong text-[15px]" placeholder="Иван Петров" />
+              <label>Имя и должность</label>
+              <input type="text" name="name" placeholder="Иван Петров, главный инженер" />
             </div>
             <div>
-              <label class="block mono text-[11px] uppercase tracking-wider text-mute mb-2">Компания</label>
-              <input type="text" class="w-full p-3.5 border hairline-strong text-[15px]" placeholder="ООО «…»" />
+              <label>Компания</label>
+              <input type="text" name="company" placeholder="ООО «…»" />
             </div>
             <div>
-              <label class="block mono text-[11px] uppercase tracking-wider text-mute mb-2">Телефон *</label>
-              <input type="tel" class="w-full p-3.5 border hairline-strong text-[15px]" placeholder="+7 (___) ___-__-__" required />
+              <label>Телефон *</label>
+              <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required />
             </div>
             <div>
-              <label class="block mono text-[11px] uppercase tracking-wider text-mute mb-2">E-mail</label>
-              <input type="email" class="w-full p-3.5 border hairline-strong text-[15px]" placeholder="i.petrov@company.ru" />
+              <label>E-mail</label>
+              <input type="email" name="email" placeholder="i.petrov@company.ru" />
             </div>
           </div>
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-7 pt-6 border-t hairline">
-            <p class="text-[12px] text-mute leading-[1.55] max-w-[420px]">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных.</p>
+            <p class="text-[12px] text-mute leading-[1.55] max-w-[440px]">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных. ООО «Инновации и Технологии» — резидент РФ.</p>
             <button type="submit" class="btn-primary self-start md:self-auto">Отправить заявку →</button>
           </div>
           <div id="thanks" class="hidden mt-5 p-4 bg-ink text-white">
             <div class="display text-[18px] tracking-tighter">Принято. Спасибо.</div>
-            <p class="text-[13px] text-white/70 mt-1">Связь в течение рабочего дня.</p>
+            <p class="text-[13px] text-white/70 mt-1">Связь в течение рабочего дня. Если задача срочная — позвоните +7 (499) 110-00-80.</p>
           </div>
         </form>
       </div>
@@ -993,6 +980,48 @@
   });
 })();
 </script>
-  <script src="assets/shared/hero-fit.js" defer></script>
-</body>
+  <script src="assets/shared/topbar.js" defer></script>
+<script>
+(function () {
+  var track = document.getElementById('prjTrack');
+  if (!track) return;
+  var cards = track.children;
+  var dots = document.getElementById('prjDots');
+  var counter = document.getElementById('prjCounter');
+  var idx = 0;
+  function perView() {
+    var w = window.innerWidth;
+    return w >= 1100 ? 3 : (w >= 760 ? 2 : 1);
+  }
+  function maxIdx() { return Math.max(0, cards.length - perView()); }
+  function buildDots() {
+    dots.innerHTML = '';
+    for (var i = 0; i <= maxIdx(); i++) {
+      var s = document.createElement('span');
+      s.className = 'prj-dot';
+      s.setAttribute('data-i', i);
+      dots.appendChild(s);
+    }
+  }
+  function go(i) {
+    idx = Math.min(Math.max(0, i), maxIdx());
+    var off = cards[idx].offsetLeft - cards[0].offsetLeft;
+    track.style.transform = 'translateX(-' + off + 'px)';
+    var ds = dots.children;
+    for (var k = 0; k < ds.length; k++) ds[k].classList.toggle('on', k === idx);
+    if (counter) {
+      counter.textContent = ('0' + (idx + 1)).slice(-2) + ' / ' + ('0' + (maxIdx() + 1)).slice(-2);
+    }
+  }
+  document.getElementById('prjPrev').addEventListener('click', function () { go(idx - 1); });
+  document.getElementById('prjNext').addEventListener('click', function () { go(idx + 1); });
+  dots.addEventListener('click', function (e) {
+    var d = e.target && e.target.closest ? e.target.closest('.prj-dot') : null;
+    if (d) go(+d.getAttribute('data-i'));
+  });
+  window.addEventListener('resize', function () { buildDots(); go(idx); });
+  buildDots();
+  go(0);
+})();
+</script></body>
 </html>

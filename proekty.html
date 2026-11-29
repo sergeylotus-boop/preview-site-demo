@@ -128,8 +128,118 @@
     text-align:center; border-bottom:none !important;
   }
   .mob-menu-overlay .mob-cta:hover { background:#B81C3F !important; }
+  /* ── VIRSTON · hero proekty: первый экран в высоту viewport, без кейс-карточки ── */
+  :root { --above-h: 113px; } /* шапка 72px + светлая строка крошек ~41px */
+  html { scroll-padding-top: calc(var(--above-h) + 16px); }
+  html, body { overflow-x: clip; }
+  body { margin: 0; }
+  * { scrollbar-width: thin; scrollbar-color: #E62B53 #F2F1EC; }
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track { background: #F2F1EC; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#E62B53,#B81C3F); border: 3px solid #F2F1EC; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg,#FF4F74,#0E0E10); }
+  ::-webkit-scrollbar-corner { background: #F2F1EC; }
+  .hero-line { display: block; }
+  .hero-fit { display:flex; flex-direction:column; align-items:stretch; margin-top:0; width:100%; max-width:100%;
+    min-height:calc(100vh - var(--above-h)); min-height:calc(100svh - var(--above-h)); }
+  .hero-fit > * { width:100%; }
+  .hero-fit .hero-crumbs { display:none; }
+  .hero-fit .container-x { width:100%; max-width:1440px; margin-left:auto; margin-right:auto; }
+  .hero-top, .hero-body { max-width:1440px; }
+  .hero-shadow { background: linear-gradient(90deg, rgba(14,14,16,.88) 0%, rgba(14,14,16,.66) 38%, rgba(14,14,16,.22) 70%, rgba(14,14,16,.06) 100%); }
+  .hero-grain { background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size: 3px 3px; mix-blend-mode: overlay; }
+  .hero-bgimg { object-position:68% 50%; transform-origin:62% 38%; animation: heroDrift 26s ease-in-out infinite alternate; }
+  @keyframes heroDrift { from { transform: scale(1); } to { transform: scale(1.06); } }
+  .hero-top { padding-top:clamp(8px,1.4vh,20px); padding-bottom:clamp(4px,.9vh,10px); }
+  .hero-badges { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end; margin-left:auto; }
+  .hero-badges span { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.16em;
+    text-transform:uppercase; padding:4px 9px; border:1px solid rgba(255,255,255,.25); color:rgba(255,255,255,.75); }
+  .hero-badges .p0 { border-color:#E62B53; color:#FF4F74; background:rgba(230,43,83,.14); }
+
+  .hero-body { flex:1 1 auto; display:grid; grid-template-columns:minmax(0,1fr) auto;
+    gap:clamp(24px,3vw,56px); align-content:center; align-items:center; text-align:left;
+    padding-top:clamp(12px,2.6vh,46px); padding-bottom:clamp(12px,2.6vh,46px); }
+  .hero-body > * { margin-left:0; margin-right:0; }
+  .hero-copy { max-width:760px; }
+  .hero-eyebrow { margin-bottom:clamp(10px,1.8vh,26px); }
+  .hero-title { font-size:clamp(32px,calc(5vh + 1.2vw),76px); line-height:1.04; }
+  .hero-lead { max-width:640px; margin-top:clamp(12px,2.2vh,30px);
+    font-size:clamp(14px,calc(1.05vh + .6vw),18px); }
+  .hero-actions { margin-top:clamp(14px,2.4vh,34px); }
+
+  .hero-scroll { display:inline-flex; flex-direction:column; align-items:center; gap:12px;
+    align-self:end; justify-self:end; text-decoration:none; padding:6px 4px; }
+  .hero-scroll .hs-label { writing-mode:vertical-rl; text-orientation:mixed;
+    font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.22em; text-transform:uppercase;
+    color:rgba(255,255,255,.5); transition:color .2s; }
+  .hero-scroll .hs-line { position:relative; width:1px; height:clamp(48px,9vh,96px); overflow:hidden;
+    background:linear-gradient(180deg, rgba(255,255,255,.35), rgba(230,43,83,.9)); }
+  .hero-scroll .hs-line i { position:absolute; left:-1px; top:0; width:3px; height:14px; border-radius:2px;
+    background:#FF4F74; box-shadow:0 0 10px rgba(255,79,116,.9);
+    animation:hsRun 2.4s cubic-bezier(.4,0,.2,1) infinite; }
+  @keyframes hsRun { 0% { transform:translateY(-16px); opacity:0; } 25% { opacity:1; } 100% { transform:translateY(96px); opacity:0; } }
+  .hero-scroll .hs-arrow { font-size:16px; line-height:1; color:rgba(255,255,255,.6); transition:transform .2s, color .2s; }
+  .hero-scroll:hover .hs-label { color:#fff; }
+  .hero-scroll:hover .hs-arrow { color:#FF4F74; transform:translateY(4px); }
+  .hero-scroll:focus-visible { outline:2px solid #FF4F74; outline-offset:4px; }
+
+  .hero-metrics-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .hero-metric { padding-top:clamp(9px,1.7vh,26px); padding-bottom:clamp(9px,1.7vh,26px);
+    padding-left:clamp(12px,1.2vw,22px); padding-right:clamp(12px,1.2vw,22px);
+    border-top:1px solid rgba(255,255,255,.10); border-left:1px solid rgba(255,255,255,.10); }
+  .hero-metric:nth-child(odd) { border-left:0; }
+  .hero-metric:nth-child(-n+2) { border-top:0; }
+  .hero-metric:first-child { padding-left:0; }
+  .hero-metric .metric-l { font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.06em;
+    text-transform:uppercase; color:rgba(255,255,255,.55); }
+  .hero-metric .metric-num { font-size:clamp(26px,calc(3vh + .6vw),50px); }
+  .hero-metric .metric-cap { font-size:11.5px; color:rgba(255,255,255,.6); margin-top:4px; }
+
+  .hero-fit .rise { animation:heroRise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-fit .d1 { animation-delay:.05s; } .hero-fit .d2 { animation-delay:.12s; }
+  .hero-fit .d3 { animation-delay:.2s; }  .hero-fit .d4 { animation-delay:.28s; }
+  .hero-fit .d5 { animation-delay:.36s; } .hero-fit .d6 { animation-delay:.44s; }
+  @keyframes heroRise { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+
+  @media (min-width:768px) {
+    .hero-metrics-grid { grid-template-columns:repeat(5,minmax(0,1fr)); }
+    .hero-metric { border-top:0; }
+    .hero-metric:nth-child(odd) { border-left:1px solid rgba(255,255,255,.10); }
+    .hero-metric:first-child { border-left:0; padding-left:0; }
+    .hero-metric .metric-l { white-space:nowrap; }
+  }
+  @media (max-width:1099px) {
+    .hero-body { grid-template-columns:minmax(0,1fr); }
+    .hero-scroll { display:none; }
+  }
+  @media (min-width:768px) and (max-height:660px) {
+    .hero-top { padding-top:6px; padding-bottom:3px; }
+    .hero-body { padding-top:10px; padding-bottom:10px; gap:24px; }
+    .hero-eyebrow { margin-bottom:8px; }
+    .hero-title { font-size:clamp(26px,calc(3.8vh + .9vw),48px); }
+    .hero-lead { margin-top:10px; font-size:14px; }
+    .hero-actions { margin-top:12px; }
+    .hero-metric { padding-top:8px; padding-bottom:8px; }
+    .hero-metric .metric-num { font-size:26px; }
+    .hero-scroll .hs-line { height:48px; }
+  }
+  @media (max-width:767px) {
+    .hero-fit { min-height:0; }
+    .hero-body { padding-top:40px; padding-bottom:48px; align-content:start; }
+    .hero-title { font-size:clamp(26px,7vw,40px); }
+    .hero-lead { font-size:15px; }
+    .hero-line { white-space:normal; }
+    .hero-badges { justify-content:flex-start; }
+    .hero-metric .metric-num { font-size:26px; }
+  }
+  @media (max-height:560px) { .hero-fit { min-height:0; } }
+  @media (prefers-reduced-motion:reduce) {
+    .hero-bgimg { animation:none; }
+    .hero-fit .rise { animation:none; }
+    .hero-scroll .hs-line i { animation:none; opacity:1; transform:translateY(40px); }
+  }
 </style>
-  <link rel="stylesheet" href="assets/shared/hero-fit.css" />
+  <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
 
@@ -192,95 +302,158 @@
   </div>
 </div>
 
-<!-- ===== HERO ===== -->
-<section class="relative bg-ink overflow-hidden" style="height:700px;">
+<!-- ===== HERO · ПРОЕКТЫ ===== -->
+<section class="hero-fit relative bg-ink text-white overflow-hidden">
   <div class="absolute inset-0">
-    <img src="assets/index/spray-mine.png" class="w-full h-full object-cover" style="opacity:0.5;" alt="VIRSTON" />
-    <div class="absolute inset-0" style="background:linear-gradient(to right,rgba(14,14,16,0.55) 35%,rgba(14,14,16,0.12)) 35%,rgba(14,14,16,0.20))"></div>
+    <img src="assets/index/spray-mine.png" alt="" class="hero-bgimg absolute inset-0 w-full h-full object-cover" />
+    <div class="absolute inset-0 hero-shadow"></div>
+    <div class="absolute inset-0 hero-grain"></div>
   </div>
-  <div class="relative z-10 flex flex-col justify-end" style="height:100%;">
-  <div class="container-x pb-10 md:pb-12">
-    <div class="grid-12 items-end">
-      <div class="col-span-12 md:col-span-8">
-        <div class="flex items-center gap-3 mb-7">
-          <span class="brand-bar w-9 h-[3px]"></span>
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-white/60">Index · 2008—2026 · 120+ объектов</span>
-        </div>
-        <h1 class="display text-[40px] sm:text-[52px] md:text-[62px] lg:text-[68px] text-white">
-          Проекты<br/>VIRSTON.<br/><span class="brand-text">Реальные объекты</span>
-        </h1>
-      </div>
-      <div class="col-span-12 md:col-span-4 self-end">
-        <p class="text-[17px] text-white/75 leading-[1.55] max-w-[420px]">
-          120+ реализованных систем в России, Беларуси и Казахстане. Промышленные предприятия, КПП, цементные заводы, металлургия, агро- и пищевой сектор. Подборка ниже фильтруется по направлению и стране.
-        </p>
-      </div>
+
+  <div class="hero-top relative container-x flex items-center justify-between gap-4 flex-wrap text-white/70 mono text-[11px] tracking-[.2em] uppercase">
+    <span class="rise d1">Index · 2008—2026 · 120+ объектов</span>
+    <div class="hero-badges rise d1">
+      <span class="p0">RU · BY · KZ</span>
     </div>
   </div>
 
-  </div>
-</section>
-
-<!-- KPI by category -->
-  <div class="border-y border-white/10 bg-ink">
-    <div class="container-x grid grid-cols-2 md:grid-cols-5 divide-x divide-white/10">
-      <div class="py-6 md:py-8 px-4">
-        <div class="mono text-[10px] uppercase tracking-[.2em] text-white/50">Пылеподавление</div>
-        <div class="display num text-white text-[36px] md:text-[44px] mt-1">35<span class="brand-text text-[18px] align-top ml-1">+</span></div>
+  <div class="hero-body relative container-x">
+    <div class="hero-copy">
+      <div class="hero-eyebrow flex items-center gap-3 rise d2">
+        <span class="brand-bar w-9 h-[3px]"></span>
+        <span class="mono text-[11px] tracking-[.2em] uppercase text-white/85">Реализованные объекты · с 2008</span>
       </div>
-      <div class="py-6 md:py-8 px-4">
-        <div class="mono text-[10px] uppercase tracking-[.2em] text-white/50">Увлажнение</div>
-        <div class="display num text-white text-[36px] md:text-[44px] mt-1">30<span class="brand-text text-[18px] align-top ml-1">+</span></div>
-      </div>
-      <div class="py-6 md:py-8 px-4">
-        <div class="mono text-[10px] uppercase tracking-[.2em] text-white/50">Охлаждение</div>
-        <div class="display num text-white text-[36px] md:text-[44px] mt-1">25<span class="brand-text text-[18px] align-top ml-1">+</span></div>
-      </div>
-      <div class="py-6 md:py-8 px-4">
-        <div class="mono text-[10px] uppercase tracking-[.2em] text-white/50">Дезбарьеры</div>
-        <div class="display num text-white text-[36px] md:text-[44px] mt-1">22<span class="brand-text text-[18px] align-top ml-1">+</span></div>
-      </div>
-      <div class="py-6 md:py-8 px-4">
-        <div class="mono text-[10px] uppercase tracking-[.2em] text-white/50">Прочее</div>
-        <div class="display num text-white text-[36px] md:text-[44px] mt-1">8<span class="brand-text text-[18px] align-top ml-1">+</span></div>
+      <h1 class="hero-title display text-white rise d2">
+        <span class="hero-line">Проекты</span>
+        <span class="hero-line">VIRSTON.</span>
+        <span class="hero-line" style="color: rgb(224, 92, 120)">Реальные объекты</span>
+      </h1>
+      <p class="hero-lead text-white/80 leading-[1.55] rise d3">
+        120+ реализованных систем в России, Беларуси и Казахстане. Промышленные предприятия,
+        КПП, цементные заводы, металлургия, агро- и пищевой сектор.
+        Подборка ниже фильтруется по направлению и стране.
+      </p>
+      <div class="hero-actions flex flex-wrap items-center gap-3 rise d4">
+        <a href="index.html#form" class="btn-primary !text-[14px]">
+          Получить расчёт
+          <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
+        </a>
+        <a href="#projects" class="btn-on-dark">Смотреть подборку →</a>
       </div>
     </div>
 
-<!-- ===== FEATURED CASE ===== -->
-<section class="pb-12 pt-12 bg-paper">
-  <div class="container-x">
-    <a href="#" class="block bg-ink text-white relative overflow-hidden photo-zoom">
-      <div class="grid grid-cols-12">
-        <div class="col-span-12 md:col-span-7">
-          <div class="aspect-[16/10] md:aspect-auto md:h-[520px] overflow-hidden">
-            <img src="assets/index/spray-mine.png" class="w-full h-full object-cover" alt="ММК Магнитогорск" />
-          </div>
-          <div class="absolute top-5 left-5 flex items-center gap-2">
-            <span class="brand-bar text-white px-2.5 py-1 mono text-[10px] tracking-[.18em] uppercase">2022 · Якорный кейс</span>
-          </div>
-        </div>
-        <div class="col-span-12 md:col-span-5 p-8 md:p-12 flex flex-col justify-between">
-          <div>
-            <div class="mono text-[11px] tracking-[.2em] uppercase text-white/55 mb-6">ММК · Магнитогорск</div>
-            <h3 class="display text-[32px] md:text-[42px] tracking-tighter leading-[1.05]">Металлургический комбинат.<br/>Пылеподавление на участках передела</h3>
-            <p class="text-[15px] text-white/70 mt-5 leading-[1.6]">
-              Системы пушек VIRSTON S60 на участках перегрузки сырья и в зонах выхода металлургической пыли. Старт нового отраслевого направления компании.
-            </p>
-            <div class="grid grid-cols-3 gap-4 mt-8">
-              <div><div class="mono text-[10px] uppercase tracking-wider text-white/55">Снижение PM10</div><div class="display num text-[24px] mt-1">~85%</div></div>
-              <div><div class="mono text-[10px] uppercase tracking-wider text-white/55">Пушки</div><div class="display num text-[24px] mt-1">S60</div></div>
-              <div><div class="mono text-[10px] uppercase tracking-wider text-white/55">Зоны</div><div class="display num text-[24px] mt-1">3</div></div>
-            </div>
-          </div>
-          <div class="mt-10 flex items-center justify-between border-t border-white/15 pt-5">
-            <span class="text-white/55 text-[12px] mono">МЕТАЛЛУРГИЯ · РОССИЯ</span>
-            <span class="inline-flex items-center gap-2 text-[13px] font-semibold">Открыть кейс →</span>
-          </div>
-        </div>
-      </div>
+    <a href="#projects" class="hero-scroll rise d5" aria-label="Перейти к подборке проектов">
+      <span class="hs-label">Подборка · 25 проектов</span>
+      <span class="hs-line"><i></i></span>
+      <span class="hs-arrow">↓</span>
     </a>
   </div>
+
+  <div class="relative border-t border-white/15 bg-ink/85 backdrop-blur-sm rise d6">
+    <div class="container-x hero-metrics-grid">
+      <div class="hero-metric">
+        <div class="metric-l">[01] Пылеподавление</div>
+        <div class="metric-num display num mt-1 leading-none">35<span class="brand-text text-[20px] align-top ml-1">+</span></div>
+        <div class="metric-cap">объектов направления</div>
+      </div>
+      <div class="hero-metric">
+        <div class="metric-l">[02] Увлажнение</div>
+        <div class="metric-num display num mt-1 leading-none">30<span class="brand-text text-[20px] align-top ml-1">+</span></div>
+        <div class="metric-cap">цехов и производств</div>
+      </div>
+      <div class="hero-metric">
+        <div class="metric-l">[03] Охлаждение</div>
+        <div class="metric-num display num mt-1 leading-none">25<span class="brand-text text-[20px] align-top ml-1">+</span></div>
+        <div class="metric-cap">промышленности и HoReCa</div>
+      </div>
+      <div class="hero-metric">
+        <div class="metric-l">[04] Дезбарьеры</div>
+        <div class="metric-num display num mt-1 leading-none">22<span class="brand-text text-[20px] align-top ml-1">+</span></div>
+        <div class="metric-cap">КПП и санзоны</div>
+      </div>
+      <div class="hero-metric">
+        <div class="metric-l">[05] Прочее</div>
+        <div class="metric-num display num mt-1 leading-none">8<span class="brand-text text-[20px] align-top ml-1">+</span></div>
+        <div class="metric-cap">в каталоге 25 из 120+</div>
+      </div>
+    </div>
+  </div>
 </section>
+
+<script>
+(function () {
+  function findToolbar() {
+    var direct = document.getElementById('projects');
+    if (direct) return direct;
+    var nodes = document.querySelectorAll('button, a');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.closest && el.closest('.hero-fit')) continue;
+      var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!/^Пылеподавление/.test(t)) continue;
+      var p = el.parentElement, hop = 0;
+      while (p && hop++ < 5) {
+        if (p.querySelectorAll('button').length >= 4) {
+          if (!p.id) p.id = 'projects';
+          return p;
+        }
+        p = p.parentElement;
+      }
+    }
+    return null;
+  }
+  var links = document.querySelectorAll('.hero-fit a[href="#projects"]');
+  Array.prototype.forEach.call(links, function (link) {
+    link.addEventListener('click', function (e) {
+      var target = findToolbar();
+      if (!target) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var offset = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tb-total')) || 113;
+      var y = target.getBoundingClientRect().top + (window.pageYOffset || 0) - offset - 16;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      if (history.replaceState) history.replaceState(null, '', '#projects');
+    });
+  });
+})();
+
+<script>
+(function () {
+  function findToolbar() {
+    var direct = document.getElementById('projects');
+    if (direct) return direct;
+    var nodes = document.querySelectorAll('button, a');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.closest && el.closest('.hero-fit')) continue;
+      var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!/^Пылеподавление/.test(t)) continue;
+      var p = el.parentElement, hop = 0;
+      while (p && hop++ < 5) {
+        if (p.querySelectorAll('button').length >= 4) {
+          if (!p.id) p.id = 'projects';
+          return p;
+        }
+        p = p.parentElement;
+      }
+    }
+    return null;
+  }
+  var link = document.getElementById('heroToProjects');
+  if (!link) return;
+  link.addEventListener('click', function (e) {
+    var target = findToolbar();
+    if (!target) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var offset = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tb-total')) || 113;
+    var y = target.getBoundingClientRect().top + (window.pageYOffset || 0) - offset - 16;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', '#projects');
+  });
+})();
+</script>
+
 
 <!-- ===== FILTERS + GRID ===== -->
 <section class="s pt-0 bg-paper">
@@ -738,6 +911,6 @@
   });
 })();
 </script>
-  <script src="assets/shared/hero-fit.js" defer></script>
+  <script src="assets/shared/topbar.js" defer></script>
 </body>
 </html>

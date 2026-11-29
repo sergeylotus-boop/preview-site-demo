@@ -135,8 +135,196 @@
     text-align:center; border-bottom:none !important;
   }
   .mob-menu-overlay .mob-cta:hover { background:#B81C3F !important; }
-</style>
-  <link rel="stylesheet" href="assets/shared/hero-fit.css" />
+  /* ── VIRSTON · hero dezbariers: один путь крошек, метрики целиком в экране ── */
+  :root { --above-h: 113px; } /* шапка 72px + светлая строка крошек ~41px */
+  html { scroll-padding-top: calc(var(--above-h) + 14px); }
+  html, body { overflow-x: hidden; }
+  body { margin: 0; }
+  * { scrollbar-width: thin; scrollbar-color: #E62B53 #F2F1EC; }
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track { background: #F2F1EC; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#E62B53,#B81C3F); border: 3px solid #F2F1EC; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg,#FF4F74,#0E0E10); }
+  ::-webkit-scrollbar-corner { background: #F2F1EC; }
+  .hero-line { display: block; }
+  .hero-fit { display:flex; flex-direction:column; align-items:stretch; margin-top:0; width:100%; max-width:100%;
+    min-height:calc(100vh - var(--above-h)); min-height:calc(100svh - var(--above-h)); }
+  .hero-fit > * { width:100%; }
+  .hero-fit .hero-crumbs { display:none; } /* страховка от дубля крошек внутри hero */
+  .hero-fit .container-x { width:100%; max-width:1440px; margin-left:auto; margin-right:auto; }
+  .hero-top, .hero-body { max-width:1440px; }
+  .hero-shadow { background: linear-gradient(90deg, rgba(14,14,16,.82) 0%, rgba(14,14,16,.6) 42%, rgba(14,14,16,.25) 78%, rgba(14,14,16,.1) 100%); }
+  .hero-grain { background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size: 3px 3px; mix-blend-mode: overlay; }
+  .hero-bgimg { transform-origin: 62% 38%; animation: heroDrift 26s ease-in-out infinite alternate; }
+  @keyframes heroDrift { from { transform: scale(1); } to { transform: scale(1.06); } }
+  .hero-top { padding-top:clamp(8px,1.4vh,20px); padding-bottom:clamp(4px,.9vh,10px); }
+  .hero-badges { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end; margin-left:auto; }
+  .hero-badges span { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.16em;
+    text-transform:uppercase; padding:4px 9px; border:1px solid rgba(255,255,255,.25); color:rgba(255,255,255,.75); }
+  .hero-badges .p0 { border-color:#E62B53; color:#FF4F74; background:rgba(230,43,83,.14); }
+  .hero-body { flex:1 1 auto; display:grid; grid-template-columns:minmax(0,7fr) minmax(0,4fr);
+    gap:clamp(20px,3vw,52px); align-content:center; align-items:center; text-align:left;
+    padding-top:clamp(12px,2.6vh,46px); padding-bottom:clamp(12px,2.6vh,46px); }
+  .hero-body > * { margin-left:0; margin-right:0; }
+  .hero-eyebrow { margin-bottom:clamp(10px,1.8vh,26px); }
+  .hero-title { font-size:clamp(30px,calc(4.4vh + 1vw),64px); line-height:1.05; }
+  .hero-lead { margin-top:clamp(12px,2.2vh,30px); font-size:clamp(14px,calc(1.05vh + .55vw),17px); }
+  .hero-actions { margin-top:clamp(14px,2.4vh,34px); }
+  .hero-app { border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.05); max-width:100%;
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    padding:clamp(14px,2.2vh,26px) clamp(14px,1.6vw,24px); }
+  .hero-app .app-label { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em;
+    text-transform:uppercase; color:rgba(255,255,255,.55); margin-bottom:clamp(6px,1.2vh,14px); }
+  .hero-app ol { list-style:none; margin:0; padding:0; }
+  .hero-app li { display:grid; grid-template-columns:30px 1fr; gap:10px; align-items:baseline;
+    padding-top:clamp(6px,1.1vh,12px); padding-bottom:clamp(6px,1.1vh,12px);
+    border-top:1px solid rgba(255,255,255,.1);
+    font-size:clamp(12px,calc(1.05vh + .4vw),14px); color:rgba(255,255,255,.85);
+    transition:background .15s, transform .15s; }
+  .hero-app li:first-child { border-top:0; }
+  .hero-app li:hover { background:rgba(255,255,255,.06); transform:translateX(3px); }
+  .hero-app li .n { font-family:'JetBrains Mono',monospace; font-size:11px; color:#FF4F74; }
+  .hero-metric { padding-top:clamp(9px,1.7vh,26px); padding-bottom:clamp(9px,1.7vh,26px); }
+  .hero-metric .metric-num { font-size:clamp(28px,calc(3.2vh + .6vw),54px); }
+  .hero-fit .rise { animation:heroRise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-fit .d1 { animation-delay:.05s; } .hero-fit .d2 { animation-delay:.12s; }
+  .hero-fit .d3 { animation-delay:.2s; }  .hero-fit .d4 { animation-delay:.28s; }
+  .hero-fit .d5 { animation-delay:.36s; } .hero-fit .d6 { animation-delay:.44s; }
+  @keyframes heroRise { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+  @media (min-width:768px) and (max-height:660px) {
+    .hero-top { padding-top:6px; padding-bottom:3px; }
+    .hero-body { padding-top:10px; padding-bottom:10px; gap:24px; }
+    .hero-eyebrow { margin-bottom:8px; }
+    .hero-title { font-size:clamp(26px,calc(3.6vh + .8vw),44px); }
+    .hero-lead { margin-top:10px; font-size:14px; }
+    .hero-actions { margin-top:12px; }
+    .hero-app { padding:12px 14px; }
+    .hero-app li { padding-top:5px; padding-bottom:5px; }
+    .hero-metric { padding-top:8px; padding-bottom:8px; }
+    .hero-metric .metric-num { font-size:28px; }
+  }
+  @media (max-width:767px) {
+    .hero-fit { min-height:0; }
+    .hero-body { grid-template-columns:1fr; padding-top:40px; padding-bottom:48px; align-content:start; }
+    .hero-title { font-size:clamp(28px,7.6vw,40px); }
+    .hero-lead { font-size:15px; }
+    .hero-line { white-space:normal; }
+    .hero-badges { justify-content:flex-start; }
+  }
+  @media (max-height:560px) { .hero-fit { min-height:0; } }
+  @media (prefers-reduced-motion:reduce) { .hero-bgimg { animation:none; } .hero-fit .rise { animation:none; } }
+  /* ── № 02 Принцип работы: схема с обозначениями ── */
+  .dz-grid { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+    gap:clamp(20px,2.4vw,36px); align-items:start; }
+  .dz-photo { margin:0; background:#fff; border:1px solid rgba(14,14,16,.1); padding:10px; }
+  .dz-photo img { width:100%; height:auto; display:block; }
+  .dz-photo figcaption { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.18em;
+    text-transform:uppercase; color:#8C8D92; padding:10px 6px 4px; }
+  .dz-legend { background:#fff; border:1px solid rgba(14,14,16,.1); padding:clamp(18px,2.2vw,28px); }
+  .dz-label { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em;
+    text-transform:uppercase; color:#E62B53; margin-bottom:14px; }
+  .dz-legend ol { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
+  .dz-legend li { display:grid; grid-template-columns:26px 1fr; gap:10px; align-items:baseline;
+    font-size:14px; font-weight:600; color:#0E0E10; }
+  .dz-legend li .n, .dz-notes li .n { font-family:'JetBrains Mono',monospace; font-size:11px; color:#E62B53; }
+  .dz-two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:clamp(24px,3vw,44px); margin-top:clamp(28px,5vh,56px); }
+  .dz-notes { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
+  .dz-notes li { display:grid; grid-template-columns:26px 1fr; gap:10px;
+    font-size:14px; color:#5B5C61; line-height:1.6; }
+  .dz-notes b { color:#0E0E10; font-weight:600; }
+  .dz-steps { list-style:none; margin:0; padding:0; }
+  .dz-steps li { position:relative; padding:0 0 22px 46px; }
+  .dz-steps li::before { content:attr(data-n); position:absolute; left:0; top:0; width:32px; height:32px;
+    border:1px solid rgba(230,43,83,.5); color:#E62B53;
+    font-family:'JetBrains Mono',monospace; font-size:12px;
+    display:flex; align-items:center; justify-content:center; }
+  .dz-steps li::after { content:''; position:absolute; left:16px; top:36px; bottom:6px; width:1px;
+    background:rgba(14,14,16,.15); }
+  .dz-steps li:last-child { padding-bottom:0; }
+  .dz-steps li:last-child::after { display:none; }
+  .dz-steps b { display:block; font-family:'Manrope',sans-serif; font-weight:700; font-size:16px;
+    letter-spacing:-.01em; color:#0E0E10; margin-bottom:4px; }
+  .dz-steps li > span { font-size:14px; color:#5B5C61; line-height:1.6; }
+  @media (max-width:1023px) { .dz-grid, .dz-two { grid-template-columns:1fr; } }  /* ── № 03 Проекты: слайдер объектов + панель КПП ── */
+  .prj-slider { margin-top:clamp(20px,3vh,36px); }
+  .prj-viewport { overflow:hidden; }
+  .prj-track { display:flex; gap:24px; transition:transform .5s cubic-bezier(.2,.7,.2,1); }
+  .prj-card { flex:0 0 calc((100% - 48px)/3); background:#fff; border:1px solid rgba(14,14,16,.1);
+    display:flex; flex-direction:column; }
+  .prj-photo { position:relative; aspect-ratio:539/337; overflow:hidden;
+    background:repeating-linear-gradient(135deg,#ECEAE3 0 18px,#E4E2DA 18px 36px); }
+  .prj-photo img { width:100%; height:100%; object-fit:cover; }
+  .prj-photo.no-img::after { content:'Фото · объект'; position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font:500 12px 'JetBrains Mono',monospace; letter-spacing:.12em; text-transform:uppercase; color:#5B5C61; }
+  .prj-body { padding:16px 18px 18px; }
+  .prj-top { display:flex; justify-content:space-between; gap:10px;
+    font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.16em;
+    text-transform:uppercase; margin-bottom:8px; }
+  .prj-top .loc { color:#8C8D92; }
+  .prj-top .tag { color:#E62B53; }
+  .prj-name { font-family:'Manrope',sans-serif; font-weight:700; font-size:19px;
+    letter-spacing:-.02em; color:#0E0E10; }
+  .prj-desc { font-size:13px; color:#5B5C61; line-height:1.55; margin-top:6px; }
+  .prj-nav { display:flex; align-items:center; gap:14px; margin-top:18px; }
+  .prj-btn { width:40px; height:40px; border:1px solid rgba(255,255,255,.3); background:none;
+    color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer;
+    transition:background .15s, border-color .15s; }
+  .prj-btn:hover { background:#E62B53; border-color:#E62B53; }
+  .prj-dots { display:flex; gap:6px; align-items:center; }
+  .prj-dot { width:8px; height:2px; background:rgba(255,255,255,.3); cursor:pointer; transition:.2s; }
+  .prj-dot.on { width:24px; background:#E62B53; }
+  .prj-counter { font-size:11px; letter-spacing:.2em; color:rgba(255,255,255,.5); margin-left:auto; }
+  .kpp-panel { display:grid; grid-template-columns:minmax(0,58fr) minmax(0,42fr);
+    background:#15151A; border:1px solid rgba(255,255,255,.12);
+    margin-top:clamp(28px,5vh,56px); }
+  .kpp-photo { position:relative; min-height:340px; overflow:hidden;
+    background:repeating-linear-gradient(135deg,#1a1a1f 0 18px,#15151a 18px 36px); }
+  .kpp-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .kpp-photo.no-img::after { content:'Фото · КПП Хоргос'; position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font:500 12px 'JetBrains Mono',monospace; letter-spacing:.12em; text-transform:uppercase;
+    color:rgba(255,255,255,.5); }
+  .kpp-badge { position:absolute; top:14px; left:14px; z-index:2; background:#E62B53; color:#fff;
+    font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.16em;
+    text-transform:uppercase; padding:6px 10px; }
+  .kpp-side { padding:clamp(20px,2.6vw,36px); display:flex; flex-direction:column; }
+  .kpp-code { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.18em;
+    text-transform:uppercase; color:rgba(255,255,255,.55); }
+  .kpp-text { font-size:14px; line-height:1.6; color:rgba(255,255,255,.8); margin-top:14px; }
+  .kpp-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;
+    margin-top:auto; padding-top:26px; }
+  .kpp-stats .l { font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.14em;
+    text-transform:uppercase; color:rgba(255,255,255,.5); }
+  .kpp-stats .v { font-size:clamp(20px,2vw,28px); margin-top:4px; color:#fff; }
+  .kpp-foot { display:flex; align-items:center; justify-content:space-between; gap:12px;
+    border-top:1px solid rgba(255,255,255,.14); margin-top:22px; padding-top:14px;
+    font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.16em;
+    text-transform:uppercase; color:rgba(255,255,255,.55); }
+  .kpp-foot a { color:#fff; font-weight:700; text-decoration:none; letter-spacing:0;
+    text-transform:none; font-size:13px; }
+  .kpp-foot a:hover { color:#FF4F74; }
+  @media (max-width:1099px) { .prj-card { flex-basis:calc((100% - 24px)/2); } }
+  @media (max-width:759px) {
+    .prj-card { flex-basis:100%; }
+    .kpp-panel { grid-template-columns:1fr; }
+    .kpp-photo { min-height:260px; }
+  }    /* ── Единая форма: поля в прямоугольниках, как на главной ── */
+  #form label { display:block; font-family:'JetBrains Mono',monospace; font-size:11px;
+    letter-spacing:.14em; text-transform:uppercase; color:#5B5C61; margin:0 0 8px; }
+  #form input, #form select, #form textarea { display:block; width:100%;
+    background:#F8F8F6; border:1px solid rgba(14,14,16,.16); border-radius:0;
+    padding:15px 16px; font-family:'Inter',sans-serif; font-size:15px; color:#0E0E10;
+    outline:none; transition:border-color .15s, background .15s; }
+  #form input::placeholder, #form textarea::placeholder { color:#9A9B9F; }
+  #form input:focus, #form select:focus, #form textarea:focus { border-color:#E62B53; background:#fff; }
+  #form textarea { min-height:120px; resize:vertical; }
+  #form select { appearance:none; -webkit-appearance:none; cursor:pointer; padding-right:44px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230E0E10' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 16px center; }
+  #form select option { color:#0E0E10; background:#fff; }</style>
+  <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
 
@@ -202,75 +390,77 @@
   </div>
 </div>
 
-<!-- ===== HERO ===== -->
-<section class="relative bg-ink text-white overflow-hidden">
+<!-- ===== HERO · ДЕЗБАРЬЕРЫ ===== -->
+<section class="hero-fit relative bg-ink text-white overflow-hidden">
   <div class="absolute inset-0">
-    <img src="assets/index/dezbarrier.png" alt="" class="w-full h-full object-cover object-center" style="opacity:0.4;" onerror="this.style.display='none'" />
-    
+    <img src="assets/index/dezbarrier.png" alt="" class="hero-bgimg absolute inset-0 w-full h-full object-cover object-center" />
+    <div class="absolute inset-0 hero-shadow"></div>
+    <div class="absolute inset-0 hero-grain"></div>
   </div>
 
-  <div class="relative container-x pt-8 pb-3 flex items-center justify-between text-white/70 mono text-[11px] tracking-[.2em] uppercase">
-    <span>RU / 04 ⟶ ДЕЗБАРЬЕРЫ</span>
-    <span class="hidden md:inline">P1 · СОБСТВЕННОЕ ПРОИЗВОДСТВО</span>
-  </div>
-
-  <div class="relative container-x pt-16 pb-24 md:pt-24 md:pb-36">
-    <div class="grid-12 items-end">
-      <div class="col-span-12 md:col-span-8">
-        <div class="flex items-center gap-3 mb-7">
-          <span class="brand-bar w-9 h-[3px]"></span>
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-white/85">Биобезопасность · с 2015</span>
-        </div>
-        <h1 class="display text-white text-[52px] sm:text-[72px] md:text-[100px] lg:text-[116px]" style="font-size: 76px">
-          Дезбарьеры<br/>и системы<br/><span class="brand-text">дезинфекции</span>
-        </h1>
-        <p class="mt-8 max-w-[600px] text-[17px] text-white/80 leading-[1.55]">
-          Арочные порталы для обработки автотранспорта на въезде в санитарные зоны. Эффективность 99,9%, цикл 8–15 секунд, работа на скоростях до 20 км/ч без остановки потока.
-        </p>
-        <div class="mt-10 flex flex-wrap items-center gap-3">
-          <a href="index.html#form" class="btn-primary !text-[14px]">
-            Запросить расчёт
-            <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
-          </a>
-          <a href="#cases" class="btn-on-dark">Хоргос · 5 порталов</a>
-        </div>
-      </div>
-      <div class="col-span-12 md:col-span-4 hidden md:block">
-        <div class="border border-white/15 bg-white/[.04] backdrop-blur-sm p-6">
-          <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55 mb-4">Применимость</div>
-          <ul class="text-[13px] space-y-3 text-white/80">
-            <li class="flex items-start gap-3"><span class="brand-text mono text-[11px] mt-0.5">01</span> Свинокомплексы, птицефабрики</li>
-            <li class="flex items-start gap-3"><span class="brand-text mono text-[11px] mt-0.5">02</span> Пищепром, мясопереработка</li>
-            <li class="flex items-start gap-3"><span class="brand-text mono text-[11px] mt-0.5">03</span> Молочные комплексы, КРС</li>
-            <li class="flex items-start gap-3"><span class="brand-text mono text-[11px] mt-0.5">04</span> Карантинные зоны, КПП</li>
-            <li class="flex items-start gap-3"><span class="brand-text mono text-[11px] mt-0.5">05</span> Биолаборатории, фарма</li>
-          </ul>
-        </div>
-      </div>
+  <div class="hero-top relative container-x flex items-center justify-between gap-4 flex-wrap text-white/70 mono text-[11px] tracking-[.2em] uppercase">
+    <span class="rise d1">RU / 03 ⟶ ДЕЗБАРЬЕРЫ</span>
+    <div class="hero-badges rise d1">
+      <span class="p0">P1 · собственное производство</span>
     </div>
   </div>
 
-  <!-- KPI strip -->
-  <div class="relative border-t border-white/15 bg-ink/85 backdrop-blur-sm">
-    <div class="container-x grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
-      <div class="py-5 md:py-7 pr-6">
+  <div class="hero-body relative container-x">
+    <div>
+      <div class="hero-eyebrow flex items-center gap-3 rise d2">
+        <span class="brand-bar w-9 h-[3px]"></span>
+        <span class="mono text-[11px] tracking-[.2em] uppercase text-white/85">Биобезопасность · с 2015</span>
+      </div>
+      <h1 class="hero-title display text-white rise d2">
+        <span class="hero-line">Дезбарьеры</span>
+        <span class="hero-line">и системы</span>
+        <span class="hero-line" style="color: rgb(224, 92, 120)">дезинфекции</span>
+      </h1>
+      <p class="hero-lead max-w-[560px] text-white/80 leading-[1.55] rise d3">
+        Арочные порталы для обработки автотранспорта на въезде в санитарные зоны.
+        Эффективность 99,9%, цикл 8–15 секунд, работа на скоростях до 20 км/ч без остановки потока.
+      </p>
+      <div class="hero-actions flex flex-wrap items-center gap-3 rise d4">
+        <a href="index.html#form" class="btn-primary !text-[14px]">
+          Запросить расчёт
+          <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
+        </a>
+        <a href="proekty.html?dir=dezbariers" class="btn-on-dark">Решения</a>
+      </div>
+    </div>
+
+    <aside class="hero-app rise d5">
+      <div class="app-label">Применимость</div>
+      <ol>
+        <li><span class="n">01</span><span>Свинокомплексы, птицефабрики</span></li>
+        <li><span class="n">02</span><span>Пищепром, мясопереработка</span></li>
+        <li><span class="n">03</span><span>Молочные комплексы, КРС</span></li>
+        <li><span class="n">04</span><span>Карантинные зоны, КПП</span></li>
+        <li><span class="n">05</span><span>Биолаборатории, фарма</span></li>
+      </ol>
+    </aside>
+  </div>
+
+  <div class="relative border-t border-white/15 bg-ink/85 backdrop-blur-sm rise d6">
+    <div class="container-x grid grid-cols-2 md:grid-cols-4">
+      <div class="hero-metric pr-6 border-r border-white/10">
         <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[01] Эффективность</div>
-        <div class="display num text-[44px] md:text-[56px] mt-1 leading-none">99,9<span class="brand-text text-[22px] align-top ml-1">%</span></div>
+        <div class="metric-num display num mt-1 leading-none">99,9<span class="text-[18px] text-white/65 ml-2">%</span></div>
         <div class="text-[12px] text-white/65 mt-1">обработки поверхностей</div>
       </div>
-      <div class="py-5 md:py-7 px-6">
+      <div class="hero-metric px-6 md:border-r border-white/10">
         <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[02] Цикл</div>
-        <div class="display num text-[44px] md:text-[56px] mt-1 leading-none">8—15<span class="text-[20px] text-white/65 ml-2">сек</span></div>
+        <div class="metric-num display num mt-1 leading-none">8—15<span class="text-[18px] text-white/65 ml-2">сек</span></div>
         <div class="text-[12px] text-white/65 mt-1">на единицу транспорта</div>
       </div>
-      <div class="py-5 md:py-7 px-6">
+      <div class="hero-metric px-6 md:border-r border-white/10">
         <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[03] Скорость потока</div>
-        <div class="display num text-[44px] md:text-[56px] mt-1 leading-none">до 20<span class="text-[20px] text-white/65 ml-2">км/ч</span></div>
+        <div class="metric-num display num mt-1 leading-none"><span class="text-[18px] text-white/65 mr-2">до</span>20<span class="text-[18px] text-white/65 ml-2">км/ч</span></div>
         <div class="text-[12px] text-white/65 mt-1">без остановки</div>
       </div>
-      <div class="py-5 md:py-7 px-6">
+      <div class="hero-metric px-6 border-t border-white/10 md:border-t-0">
         <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[04] Габарит</div>
-        <div class="display num text-[44px] md:text-[56px] mt-1 leading-none">до 4.5<span class="text-[20px] text-white/65 ml-2">м</span></div>
+        <div class="metric-num display num mt-1 leading-none"><span class="text-[18px] text-white/65 mr-2">до</span>4.5<span class="text-[18px] text-white/65 ml-2">м</span></div>
         <div class="text-[12px] text-white/65 mt-1">высота арки</div>
       </div>
     </div>
@@ -325,315 +515,176 @@
 </section>
 
 <!-- ===== HOW IT WORKS ===== -->
-<section class="s bg-card border-y hairline">
+<!-- ===== № 02 / ПРИНЦИП РАБОТЫ ===== -->
+<section id="principle" class="s bg-paper">
   <div class="container-x">
-    <div class="grid-12 mb-14">
-      <div class="col-span-12 md:col-span-5">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 02 / Принцип работы</span>
-        </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Аэрозольное<br/>облако.<br/>360°</h2>
+    <div class="flex items-center gap-3 mb-4">
+      <span class="brand-bar w-6 h-[2px]"></span>
+      <span class="label-eyebrow">№ 02 / Принцип работы</span>
+    </div>
+    <div class="grid-12 mb-10">
+      <div class="col-span-12 md:col-span-6">
+        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Как устроен<br/>и работает дезбарьер</h2>
       </div>
-      <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
-        <p class="text-[17px] text-steel leading-[1.55] max-w-[540px]">
-          Дезраствор подаётся под давлением 70 бар через распределённые форсунки. Облако смачивает все поверхности транспорта — крышу, борта, днище, колёса и колёсные арки.
+      <div class="col-span-12 md:col-span-5 md:col-start-8 self-end">
+        <p class="text-[16px] text-steel leading-[1.6]">
+          Девять узлов на схеме слева — от водоподготовки до арки с форсунками.
+          Ниже — за что отвечает каждый узел и как проходит цикл обработки транспорта.
         </p>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div class="lg:col-span-7 bg-white border hairline-strong p-8 md:p-10">
-        <!-- Schematic arch -->
-        <div class="relative aspect-[16/9] bg-card overflow-hidden">
-          <svg viewBox="0 0 800 450" class="w-full h-full">
-            <!-- ground -->
-            <line x1="0" y1="380" x2="800" y2="380" stroke="#0E0E10" stroke-width="2"/>
-            <line x1="0" y1="395" x2="800" y2="395" stroke="#0E0E10" stroke-width="1" stroke-dasharray="4 6"/>
-            <!-- arch pillars + top -->
-            <rect x="120" y="120" width="20" height="260" fill="#0E0E10"/>
-            <rect x="660" y="120" width="20" height="260" fill="#0E0E10"/>
-            <rect x="120" y="120" width="560" height="22" fill="#0E0E10"/>
-            <!-- forsunki dots -->
-            <g fill="var(--brand)">
-              <circle cx="200" cy="142" r="4"/><circle cx="280" cy="142" r="4"/>
-              <circle cx="360" cy="142" r="4"/><circle cx="440" cy="142" r="4"/>
-              <circle cx="520" cy="142" r="4"/><circle cx="600" cy="142" r="4"/>
-              <circle cx="142" cy="200" r="4"/><circle cx="142" cy="270" r="4"/><circle cx="142" cy="340" r="4"/>
-              <circle cx="658" cy="200" r="4"/><circle cx="658" cy="270" r="4"/><circle cx="658" cy="340" r="4"/>
-            </g>
-            <!-- spray cones -->
-            <g class="arch-anim">
-              <path d="M200 146 L180 380 L220 380 Z" fill="var(--brand)" opacity=".18"/>
-              <path d="M280 146 L260 380 L300 380 Z" fill="var(--brand)" opacity=".18"/>
-              <path d="M360 146 L340 380 L380 380 Z" fill="var(--brand)" opacity=".18"/>
-              <path d="M440 146 L420 380 L460 380 Z" fill="var(--brand)" opacity=".18"/>
-              <path d="M520 146 L500 380 L540 380 Z" fill="var(--brand)" opacity=".18"/>
-              <path d="M600 146 L580 380 L620 380 Z" fill="var(--brand)" opacity=".18"/>
-              <path d="M146 200 L380 220 L380 260 L146 240 Z" fill="var(--brand)" opacity=".18"/>
-              <path d="M654 200 L420 220 L420 260 L654 240 Z" fill="var(--brand)" opacity=".18"/>
-            </g>
-            <!-- truck silhouette -->
-            <g fill="#0E0E10">
-              <rect x="340" y="270" width="200" height="80" rx="3"/>
-              <rect x="280" y="290" width="60" height="60" rx="3"/>
-              <circle cx="320" cy="368" r="14"/>
-              <circle cx="510" cy="368" r="14"/>
-            </g>
-            <!-- ground dust spray -->
-            <g class="arch-anim">
-              <ellipse cx="300" cy="380" rx="60" ry="6" fill="var(--brand)" opacity=".25"/>
-              <ellipse cx="510" cy="380" rx="60" ry="6" fill="var(--brand)" opacity=".25"/>
-            </g>
-            <!-- labels -->
-            <text x="50" y="135" font-family="JetBrains Mono" font-size="11" fill="#5B5C61" letter-spacing="1.5">КРЫША</text>
-            <text x="50" y="210" font-family="JetBrains Mono" font-size="11" fill="#5B5C61" letter-spacing="1.5">БОРТА</text>
-            <text x="50" y="345" font-family="JetBrains Mono" font-size="11" fill="#5B5C61" letter-spacing="1.5">КОЛЁСА</text>
-            <text x="700" y="430" font-family="JetBrains Mono" font-size="11" fill="#5B5C61" letter-spacing="1.5">ДНИЩЕ</text>
-          </svg>
-        </div>
-        <div class="dot-rule my-8"></div>
-        <div class="grid grid-cols-4 gap-4">
-          <div><div class="mono text-[10px] uppercase tracking-[.18em] text-mute">Давление</div><div class="display num text-[24px] mt-1">70 бар</div></div>
-          <div><div class="mono text-[10px] uppercase tracking-[.18em] text-mute">Форсунок</div><div class="display num text-[24px] mt-1">24—48</div></div>
-          <div><div class="mono text-[10px] uppercase tracking-[.18em] text-mute">Капля</div><div class="display num text-[24px] mt-1">30—80 мкм</div></div>
-          <div><div class="mono text-[10px] uppercase tracking-[.18em] text-mute">Расход</div><div class="display num text-[24px] mt-1">~5 л/цикл</div></div>
-        </div>
+    <div class="dz-grid">
+      <figure class="dz-photo">
+        <img src="assets/dezbariers/dezb-rabota.png" alt="Схема дезбарьера VIRSTON с нумерацией узлов" loading="lazy" />
+        <figcaption>Схема · дезбарьер VIRSTON · нумерация узлов 1—9</figcaption>
+      </figure>
+      <div class="dz-legend">
+        <div class="dz-label">Обозначение</div>
+        <ol>
+          <li><span class="n">1</span><span>Фильтрация и дозирование</span></li>
+          <li><span class="n">2</span><span>Установка высокого давления</span></li>
+          <li><span class="n">3</span><span>Шкаф управления (основной)</span></li>
+          <li><span class="n">4</span><span>Пульт управления (дополнительный)</span></li>
+          <li><span class="n">5</span><span>Компрессор</span></li>
+          <li><span class="n">6</span><span>Датчик движения</span></li>
+          <li><span class="n">7</span><span>Пистолет для мойки (ВД)</span></li>
+          <li><span class="n">8</span><span>Арочный каркас</span></li>
+          <li><span class="n">9</span><span>Помост</span></li>
+        </ol>
       </div>
-      <div class="lg:col-span-5 bg-ink text-white p-8 md:p-10 flex flex-col justify-between">
-        <div>
-          <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55 mb-4">5 шагов цикла</div>
-          <ol class="space-y-5">
-            <li class="flex gap-4">
-              <span class="display num text-[24px] brand-text shrink-0">01</span>
-              <div><div class="text-white font-medium text-[15px]">Датчик движения</div><p class="text-[13px] text-white/70 leading-[1.55] mt-0.5">Транспорт пересекает фотобарьер на въезде в арку</p></div>
-            </li>
-            <li class="flex gap-4">
-              <span class="display num text-[24px] brand-text shrink-0">02</span>
-              <div><div class="text-white font-medium text-[15px]">Включение насоса</div><p class="text-[13px] text-white/70 leading-[1.55] mt-0.5">Подача давления 70 бар, открытие электромагнитных клапанов</p></div>
-            </li>
-            <li class="flex gap-4">
-              <span class="display num text-[24px] brand-text shrink-0">03</span>
-              <div><div class="text-white font-medium text-[15px]">Распыл 360°</div><p class="text-[13px] text-white/70 leading-[1.55] mt-0.5">Облако в течение 8—15 сек, охват всех поверхностей</p></div>
-            </li>
-            <li class="flex gap-4">
-              <span class="display num text-[24px] brand-text shrink-0">04</span>
-              <div><div class="text-white font-medium text-[15px]">Выдержка</div><p class="text-[13px] text-white/70 leading-[1.55] mt-0.5">Контактное время дезраствора — по нормативу производителя</p></div>
-            </li>
-            <li class="flex gap-4">
-              <span class="display num text-[24px] brand-text shrink-0">05</span>
-              <div><div class="text-white font-medium text-[15px]">Журнал событий</div><p class="text-[13px] text-white/70 leading-[1.55] mt-0.5">Лог в шкафу управления: время, объект, расход, № цикла</p></div>
-            </li>
-          </ol>
-        </div>
+    </div>
+
+    <div class="dz-two">
+      <div>
+        <div class="dz-label">Из чего состоит дезбарьер</div>
+        <ol class="dz-notes">
+          <li><span class="n">1</span><span><b>Водоподготовка и дозирование.</b> Для долгой работы насосной установки обязательна система фильтрации (пункт 1): подготовленная вода — меньше накипи и реже сервис. Дозирующий насос держит постоянную концентрацию дезраствора.</span></li>
+          <li><span class="n">2</span><span><b>Установка высокого давления.</b> Сердце комплекса (пункт 2): нагнетает в магистрали около 100 бар и питает и арку барьера, и пистолет мойки.</span></li>
+          <li><span class="n">3</span><span><b>Шкаф управления.</b> С него управляют барьером (пункт 3). Собирается на производстве под опции заказчика: подогрев трубы, продувка, обработка в две стороны, дозирование.</span></li>
+          <li><span class="n">4</span><span><b>Дополнительный пульт.</b> Выносной пульт управления (пункт 4) ставится в удобном месте для оперативной работы с барьером — без похода к шкафу.</span></li>
+          <li><span class="n">5</span><span><b>Компрессор.</b> В «зимнем» исполнении комплекс комплектуется компрессором (пункт 5): он опорожняет трубопровод после каждого проезда, чтобы вода не замерзала.</span></li>
+          <li><span class="n">6</span><span><b>Датчик движения.</b> Регистрирует появление транспорта (пункт 6) и автоматически запускает цикл обработки.</span></li>
+          <li><span class="n">7</span><span><b>Пистолет мойки ВД.</b> Перед дезинфекцией транспорт обычно моют: пистолет с копьём (пункт 7) сбивает грязь с колёс и кузова.</span></li>
+          <li><span class="n">8</span><span><b>Арочный каркас.</b> Несущая конструкция (пункт 8): на ней закреплён трубопровод с форсунками над проездом.</span></li>
+          <li><span class="n">9</span><span><b>Помост.</b> Защищает нижнюю ветвь трубопровода (пункт 9) и позволяет обрабатывать шасси, включая ходовую часть колёс.</span></li>
+        </ol>
+      </div>
+      <div>
+        <div class="dz-label">Работа дезбарьера</div>
+        <ol class="dz-steps">
+          <li data-n="01"><b>Подъезд</b><span>Водитель подъезжает к пункту пропуска. Датчик движения фиксирует транспорт, загорается сигнальная лампа — цикл запущен.</span></li>
+          <li data-n="02"><b>Обработка</b><span>Очищенная вода смешивается с концентратом и поступает в насосную установку. Та нагнетает давление, и форсунки распыляют мелкодисперсный аэрозоль на шасси и кузов.</span></li>
+          <li data-n="03"><b>Остановка</b><span>Датчик видит, что транспорт покинул линию, и с выдержкой времени останавливает насос. Барьер снова в дежурном режиме.</span></li>
+        </ol>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ===== CONFIGURATIONS ===== -->
-<section class="s bg-paper">
-  <div class="container-x">
-    <div class="grid-12 mb-12">
-      <div class="col-span-12 md:col-span-5">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 03 / Конфигурации</span>
-        </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">От 1 портала<br/>до КПП на 5&nbsp;арок</h2>
-      </div>
-      <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
-        <p class="text-[17px] text-steel leading-[1.55] max-w-[520px]">
-          Базовые исполнения подходят для 80% объектов. Под крупные КПП и сложные грузовые потоки — собираем мульти-портальные системы с раздельным управлением.
-        </p>
-      </div>
-    </div>
 
-    <div class="space-y-4">
-      <div class="config-row is-active grid grid-cols-12 gap-6 p-6 md:p-8 items-center">
-        <div class="col-span-12 md:col-span-2">
-          <div class="mono text-[10px] uppercase tracking-[.2em] text-mute">A · базовый</div>
-          <div class="display text-[28px] tracking-tighter mt-2">DB-Light</div>
-        </div>
-        <div class="col-span-12 md:col-span-3 text-[14px] text-steel">
-          Одна арка для лёгкого транспорта. Сезонное и круглогодичное исполнения.
-        </div>
-        <div class="col-span-6 md:col-span-2">
-          <div class="mono text-[10px] uppercase tracking-wider text-mute">Габарит</div>
-          <div class="display num text-[20px] mt-1">3.5 × 4.0 м</div>
-        </div>
-        <div class="col-span-6 md:col-span-2">
-          <div class="mono text-[10px] uppercase tracking-wider text-mute">Объект</div>
-          <div class="display num text-[20px] mt-1">фермы, СТО</div>
-        </div>
-        <div class="col-span-12 md:col-span-3 text-right">
-          <a href="index.html#form" class="btn-secondary !text-[13px]">Запросить →</a>
-        </div>
-      </div>
-
-      <div class="config-row grid grid-cols-12 gap-6 p-6 md:p-8 items-center">
-        <div class="col-span-12 md:col-span-2">
-          <div class="mono text-[10px] uppercase tracking-[.2em] text-mute">B · средний</div>
-          <div class="display text-[28px] tracking-tighter mt-2">DB-Pro</div>
-        </div>
-        <div class="col-span-12 md:col-span-3 text-[14px] text-steel">
-          Усиленная арка для грузовых тягачей и КРС-перевозок. Греющий кабель, продувка.
-        </div>
-        <div class="col-span-6 md:col-span-2">
-          <div class="mono text-[10px] uppercase tracking-wider text-mute">Габарит</div>
-          <div class="display num text-[20px] mt-1">4.2 × 4.5 м</div>
-        </div>
-        <div class="col-span-6 md:col-span-2">
-          <div class="mono text-[10px] uppercase tracking-wider text-mute">Объект</div>
-          <div class="display num text-[20px] mt-1">свинокомплексы</div>
-        </div>
-        <div class="col-span-12 md:col-span-3 text-right">
-          <a href="index.html#form" class="btn-secondary !text-[13px]">Запросить →</a>
-        </div>
-      </div>
-
-      <div class="config-row grid grid-cols-12 gap-6 p-6 md:p-8 items-center">
-        <div class="col-span-12 md:col-span-2">
-          <div class="mono text-[10px] uppercase tracking-[.2em] text-mute">C · промышленный</div>
-          <div class="display text-[28px] tracking-tighter mt-2">DB-Industrial</div>
-        </div>
-        <div class="col-span-12 md:col-span-3 text-[14px] text-steel">
-          Парные/тройные арки, форсунки колёсного контура, дозирование, интеграция в SCADA.
-        </div>
-        <div class="col-span-6 md:col-span-2">
-          <div class="mono text-[10px] uppercase tracking-wider text-mute">Габарит</div>
-          <div class="display num text-[20px] mt-1">4.5 × 5.0 м</div>
-        </div>
-        <div class="col-span-6 md:col-span-2">
-          <div class="mono text-[10px] uppercase tracking-wider text-mute">Объект</div>
-          <div class="display num text-[20px] mt-1">мясокомбинаты</div>
-        </div>
-        <div class="col-span-12 md:col-span-3 text-right">
-          <a href="index.html#form" class="btn-secondary !text-[13px]">Запросить →</a>
-        </div>
-      </div>
-
-      <div class="config-row grid grid-cols-12 gap-6 p-6 md:p-8 items-center bg-ink text-white border-ink">
-        <div class="col-span-12 md:col-span-2">
-          <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">D · КПП / погранпереход</div>
-          <div class="display text-[28px] tracking-tighter mt-2 text-white">DB-Border ×5</div>
-        </div>
-        <div class="col-span-12 md:col-span-3 text-[14px] text-white/75">
-          Мульти-портальные системы. Раздельное управление линиями, ASUTP-режим, контроль фургонов и легкового потока.
-        </div>
-        <div class="col-span-6 md:col-span-2">
-          <div class="mono text-[10px] uppercase tracking-wider text-white/55">Объекты</div>
-          <div class="display num text-[20px] mt-1 text-white">КПП «Хоргос»</div>
-        </div>
-        <div class="col-span-6 md:col-span-2">
-          <div class="mono text-[10px] uppercase tracking-wider text-white/55">Поток</div>
-          <div class="display num text-[20px] mt-1 text-white">24/7 · 365</div>
-        </div>
-        <div class="col-span-12 md:col-span-3 text-right">
-          <a href="#cases" class="btn-on-dark !text-[13px]">Кейс «Хоргос»</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ===== ANCHOR CASE — KHORGOS ===== -->
-<section id="cases" class="s bg-ink text-white relative overflow-hidden">
-  <div class="absolute top-0 right-0 brand-bar w-[200px] h-[6px]"></div>
+<!-- ===== № 03 / ПРОЕКТЫ ===== -->
+<section id="cases" class="s bg-ink text-white">
   <div class="container-x">
-    <div class="grid-12 mb-12">
+    <div class="flex items-center gap-3 mb-4">
+      <span class="brand-bar w-6 h-[2px]"></span>
+      <span class="mono text-[11px] tracking-[.2em] uppercase text-white/60">№ 03 / Проекты</span>
+    </div>
+    <div class="grid-12 mb-10">
       <div class="col-span-12 md:col-span-6">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-white/55">№ 04 / Якорный кейс</span>
-        </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter text-white">КПП «Нур Жолы»<br/>— «Хоргос»</h2>
+        <h2 class="display text-[40px] md:text-[56px] tracking-tighter text-white">Выполненные<br/>объекты</h2>
       </div>
       <div class="col-span-12 md:col-span-5 md:col-start-8 self-end">
-        <p class="text-[17px] text-white/70 leading-[1.55] max-w-[460px]">
-          5-портальная система дезинфекции на крупнейшем сухопутном КПП Казахстан—Китай. Знаковый объект 2018&nbsp;года, утвердивший VIRSTON как поставщика критической инфраструктуры.
+        <p class="text-[16px] text-white/70 leading-[1.6]">
+          Дезбарьеры и портальные системы на свиноводческих, птицеводческих, мясных и хлебопекарных
+          предприятиях и на погранпереходах. Четыре объекта в слайдере, знаковый — ниже.
         </p>
       </div>
     </div>
 
-    <div class="grid grid-cols-12 border border-white/15">
-      <div class="col-span-12 md:col-span-7 relative">
-        <div class="aspect-[16/10] md:aspect-auto md:h-[520px] overflow-hidden">
-          <img src="assets/dezbariers/kazah.png" class="w-full h-full object-cover" onerror="this.style.display='none'" />
-        </div>
-        <div class="absolute top-5 left-5 flex items-center gap-2">
-          <span class="brand-bar text-white px-2.5 py-1 mono text-[10px] tracking-[.18em] uppercase">2018 · Знаковый объект</span>
+    <div class="prj-slider">
+      <div class="prj-viewport">
+        <div class="prj-track" id="prjTrack">
+          <article class="prj-card">
+            <div class="prj-photo"><img src="assets/dezbariers/case-bauer.png" alt="Парный портал дезбарьера AO BAUER TECHNICS" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
+            <div class="prj-body">
+              <div class="prj-top"><span class="loc">· Минская обл.</span><span class="tag">Свиноводство</span></div>
+              <div class="prj-name">AO «BAUER TECHNICS A.S»</div>
+              <p class="prj-desc">Парный портал DB-Pro на въезде в санитарную зону. Греющий кабель магистрали, журнал событий в АРМ.</p>
+            </div>
+          </article>
+          <article class="prj-card">
+            <div class="prj-photo"><img src="assets/dezbariers/case-okskaya.png" alt="Промышленный дезбарьер DB-Industrial на Окской птицефабрике" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
+            <div class="prj-body">
+              <div class="prj-top"><span class="loc">· Подмосковье</span><span class="tag">Птицеводство</span></div>
+              <div class="prj-name">Окская птицефабрика</div>
+              <p class="prj-desc">Промышленная DB-Industrial, интеграция в АСУ предприятия. Замена устаревших систем низкого давления.</p>
+            </div>
+          </article>
+          <article class="prj-card">
+            <div class="prj-photo"><img src="assets/dezbariers/case-cherkizovo.png" alt="Тройная арка дезбарьера на мясокомбинате Черкизово" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
+            <div class="prj-body">
+              <div class="prj-top"><span class="loc">· Тамбовская обл.</span><span class="tag">Мясокомбинат</span></div>
+              <div class="prj-name">Черкизово</div>
+              <p class="prj-desc">Тройная арка на въезде в производственный кластер. Раздельное управление линиями для сырья и готовой продукции.</p>
+            </div>
+          </article>
+          <article class="prj-card">
+            <div class="prj-photo"><img src="assets/dezbariers/case-kolos.png" alt="Арочный дезбарьер на въезде в комбинат хлебопродуктов" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
+            <div class="prj-body">
+              <div class="prj-top"><span class="loc">· Липецкая обл.</span><span class="tag">Хлебокомбинат</span></div>
+              <div class="prj-name">ОАО «Колос», Елецкий КХП</div>
+              <p class="prj-desc">Дезинфекция транспорта на въезде в комбинат хлебопродуктов. Арочный портал с дозирующим узлом.</p>
+            </div>
+          </article>
         </div>
       </div>
-      <div class="col-span-12 md:col-span-5 p-8 md:p-12 flex flex-col justify-between">
-        <div>
-          <div class="mono text-[11px] tracking-[.2em] uppercase text-white/55 mb-6">МКПП «Нур Жолы» / Khorgos · KZ</div>
-          <p class="text-[15px] text-white/80 leading-[1.65]">
-            Проектирование и монтаж 5-портальной системы дезинфекции транспорта. Раздельные линии для лёгкого и грузового потоков, контроль фургонов, режим круглосуточной работы при перепадах −30…+40°C.
-          </p>
-          <div class="grid grid-cols-3 gap-4 mt-8">
-            <div><div class="mono text-[10px] uppercase tracking-wider text-white/55">Порталов</div><div class="display num text-[26px] mt-1">5</div></div>
-            <div><div class="mono text-[10px] uppercase tracking-wider text-white/55">Режим</div><div class="display num text-[26px] mt-1">24/7</div></div>
-            <div><div class="mono text-[10px] uppercase tracking-wider text-white/55">Транзит</div><div class="display num text-[26px] mt-1">CN ↔ KZ</div></div>
-          </div>
-        </div>
-        <div class="mt-10 flex items-center justify-between border-t border-white/15 pt-5">
-          <span class="text-white/55 text-[12px] mono">ПОГРАНПЕРЕХОД · КАЗАХСТАН</span>
-          <a href="proekty.html" class="inline-flex items-center gap-2 text-[13px] font-semibold">Все проекты →</a>
-        </div>
+      <div class="prj-nav">
+        <button type="button" id="prjPrev" class="prj-btn" aria-label="Предыдущий объект">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+        <div class="prj-dots" id="prjDots"></div>
+        <button type="button" id="prjNext" class="prj-btn" aria-label="Следующий объект">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+        <span class="prj-counter mono" id="prjCounter">01 / 04</span>
       </div>
     </div>
 
-    <!-- Other cases -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
-      <article class="bg-white text-ink border border-white photo-zoom group">
-        <div class="aspect-[4/3] overflow-hidden bg-card">
-          <img src="assets/dezbariers/BAUER.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" onerror="this.style.display='none'"/>
+    <div class="kpp-panel">
+      <div class="kpp-photo">
+        <span class="kpp-badge">2018 · Знаковый объект</span>
+        <img src="assets/dezbariers/kpp-horgos.png" alt="МКПП Нур Жолы — Хоргос, 5-портальная система дезинфекции" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" />
+      </div>
+      <div class="kpp-side">
+        <div class="kpp-code">МКПП «Нур Жолы» / Khorgos · KZ</div>
+        <p class="kpp-text">
+          Проектирование и монтаж 5-портальной системы дезинфекции транспорта. Раздельные линии
+          для лёгкого и грузового потоков, контроль фургонов, режим круглосуточной работы
+          при перепадах −30…+40°C.
+        </p>
+        <div class="kpp-stats">
+          <div><div class="l">Порталов</div><div class="v display num">5</div></div>
+          <div><div class="l">Режим</div><div class="v display num">24/7</div></div>
+          <div><div class="l">Транзит</div><div class="v display num">CN ↔ KZ</div></div>
         </div>
-        <div class="p-6">
-          <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3">
-            <span>· Минская обл.</span><span class="brand-text">Свиноводство</span>
-          </div>
-          <h4 class="display text-[20px] tracking-tighter">AO «BAUER TECHNICS A.S»</h4>
-          <p class="text-[13px] text-steel mt-2 leading-[1.55]">Парный портал DB-Pro на въезде в санитарную зону. Греющий кабель магистрали, журнал событий в АРМ.</p>
+        <div class="kpp-foot">
+          <span>Погранпереход · Казахстан</span>
+          <a href="proekty.html">Все проекты →</a>
         </div>
-      </article>
-      <article class="bg-white text-ink border border-white photo-zoom group">
-        <div class="aspect-[4/3] overflow-hidden bg-card">
-          <img src="assets/dezbariers/okskaja.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" onerror="this.style.display='none'"/>
-        </div>
-        <div class="p-6">
-          <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3">
-            <span>· Подмосковье</span><span class="brand-text">Птицеводство</span>
-          </div>
-          <h4 class="display text-[20px] tracking-tighter">Окская птицефабрика</h4>
-          <p class="text-[13px] text-steel mt-2 leading-[1.55]">Промышленная DB-Industrial, интеграция в АСУ предприятия. Замена устаревших систем низкого давления.</p>
-        </div>
-      </article>
-      <article class="bg-white text-ink border border-white photo-zoom group">
-        <div class="aspect-[4/3] overflow-hidden bg-card">
-          <img src="assets/dezbariers/cherkiz.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" onerror="this.style.display='none'"/>
-        </div>
-        <div class="p-6">
-          <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3">
-            <span>· Тамбовская обл.</span><span class="brand-text">Мясокомбинат</span>
-          </div>
-          <h4 class="display text-[20px] tracking-tighter">Черкизово</h4>
-          <p class="text-[13px] text-steel mt-2 leading-[1.55]">Тройная арка на въезде в производственный кластер. Раздельное управление линиями для сырья и готовой продукции.</p>
-        </div>
-      </article>
+      </div>
     </div>
   </div>
-</section>
-
-<!-- ===== VIDEO: KHORGOS BORDER CROSSING ===== -->
-<section class="s bg-card border-y hairline">
+</section><section class="s bg-paper border-y hairline">
   <div class="container-x">
     <div class="grid-12 mb-10">
       <div class="col-span-12 md:col-span-5">
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 05 / Видео с объекта</span>
+          <span class="label-eyebrow">Видео с объекта</span>
         </div>
         <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Погранпереход<br/><a href="https://yandex.ru/maps/org/avtomobilny_punkt_propuska_nur_zholy/19308897895/" target="_blank" rel="noopener" class="hover:brand-text">«Нур Жолы»</a><br/>— Хоргос</h2>
       </div>
@@ -659,6 +710,9 @@
   </div>
 </section>
 
+<!-- ===== VIDEO: KHORGOS BORDER CROSSING ===== -->
+
+
 <!-- ===== SPEC TABLE ===== -->
 <section class="s bg-paper">
   <div class="container-x">
@@ -666,7 +720,7 @@
       <div class="col-span-12 md:col-span-5">
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 06 / Технические параметры</span>
+          <span class="label-eyebrow">№ 04 / Расчёт системы дезинфекции</span>
         </div>
         <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Что внутри.<br/>Чистые цифры</h2>
       </div>
@@ -710,7 +764,7 @@
       <div class="lg:col-span-4">
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 07 / Частые вопросы</span>
+          <span class="label-eyebrow">№ 05 / Частые вопросы</span>
         </div>
         <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Что обычно<br/>спрашивают</h2>
       </div>
@@ -768,72 +822,69 @@
 </section>
 
 <!-- ===== FORM ===== -->
-<section id="form" class="s bg-ink text-white">
+<section id="form" class="s bg-paper">
   <div class="container-x">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
       <div class="lg:col-span-5">
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-white/55">№ 08 / Заявка</span>
+          <span class="label-eyebrow">№ 06 / Заявка на расчёт</span>
         </div>
-        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Расчёт системы<br/>дезинфекции</h2>
-        <p class="text-[16px] text-white/70 mt-6 max-w-[440px] leading-[1.55]">
-          Опишите объект — выезд на обследование, ТЗ и предварительный расчёт бесплатно. Готовое предложение в течение одного рабочего дня.
+        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Расчёт системы<br/>под вашу задачу</h2>
+        <p class="text-[16px] text-steel mt-6 max-w-[440px] leading-[1.55]">
+          Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня.
         </p>
-        <div class="mt-10 border-t border-white/15 pt-6">
-          <div class="mono text-[11px] tracking-[.2em] uppercase text-white/55 mb-3">Или напрямую</div>
-          <a href="tel:+74991100080" class="display text-[28px] tracking-tighter block">+7 (499) 110-00-80</a>
-          <a href="mailto:info@virston.ru" class="text-[14px] text-white/85 mt-2 inline-block underline underline-offset-4">info@virston.ru</a>
+
+        <div class="mt-10 border-t hairline pt-6" style="width: 600px">
+          <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">Или напрямую</div>
+          <a href="tel:+74991100080" class="display text-[28px] tracking-tighter block" style="font-size: 28px; width: 327px">+7 (499) 110-00-80</a>
+          <a href="tel:+79253010555" class="display mt-3 text-[28px] tracking-tighter block text-steel">+7 (925) 301-05-55</a>
+          <a href="mailto:info@virston.ru" class="text-[14px] text-ink mt-2 inline-block underline underline-offset-4">info@virston.ru</a>
         </div>
       </div>
+
       <div class="lg:col-span-7">
-        <form class="bg-white text-ink p-8 border-l-4" style="border-left-color: var(--brand)" id="quickForm">
+        <form class="bg-white border hairline-strong p-8 border-l-4" style="border-left-color:var(--brand)" id="contactForm">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5 field">
             <div class="md:col-span-2">
-              <label>Тип объекта</label>
-              <select name="object">
-                <option>Свинокомплекс / птицефабрика</option>
-                <option>Мясокомбинат / пищепром</option>
-                <option>Молочный комплекс / КРС</option>
-                <option>КПП / погранпереход / карантин</option>
-                <option>Не уверен — поможете определить</option>
-              </select>
-            </div>
-            <div>
-              <label>Конфигурация</label>
-              <select name="cfg">
-                <option>DB-Light · базовый</option>
-                <option>DB-Pro · средний</option>
-                <option>DB-Industrial · промышленный</option>
-                <option>DB-Border · мульти-портальный</option>
-              </select>
-            </div>
-            <div>
-              <label>Кол-во арок</label>
-              <select name="qty">
-                <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+              <label>Тип системы</label>
+              <select name="task">
+                <option value="Пылеподавление">Пылеподавление</option>
+                <option value="Увлажнение">Увлажнение</option>
+                <option value="Охлаждение">Охлаждение</option>
+                <option value="Дезбарьер" selected>Дезбарьер</option>
+                <option value="Сервис/ТО">Сервис / ТО</option>
+                <option value="Другое">Другое / не уверен</option>
               </select>
             </div>
             <div class="md:col-span-2">
-              <label>Краткое описание</label>
-              <textarea rows="3" placeholder="Свинокомплекс на 50 тыс. голов, один въезд для грузового транспорта. Нужен зимний режим."></textarea>
+              <label>Опишите объект и задачу</label>
+              <textarea rows="4" name="message" placeholder="Тип объекта, площадь, регион, сроки."></textarea>
             </div>
             <div>
-              <label>Имя</label>
-              <input type="text" placeholder="Иван Петров" />
+              <label>Имя и должность</label>
+              <input type="text" name="name" placeholder="Иван Петров, главный инженер" />
+            </div>
+            <div>
+              <label>Компания</label>
+              <input type="text" name="company" placeholder="ООО «…»" />
             </div>
             <div>
               <label>Телефон *</label>
-              <input type="tel" placeholder="+7 (___) ___-__-__" required />
+              <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required />
+            </div>
+            <div>
+              <label>E-mail</label>
+              <input type="email" name="email" placeholder="i.petrov@company.ru" />
             </div>
           </div>
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-7 pt-6 border-t hairline">
-            <p class="text-[12px] text-mute leading-[1.55] max-w-[420px]">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных.</p>
+            <p class="text-[12px] text-mute leading-[1.55] max-w-[440px]">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных. ООО «Инновации и Технологии» — резидент РФ.</p>
             <button type="submit" class="btn-primary self-start md:self-auto">Отправить заявку →</button>
           </div>
           <div id="thanks" class="hidden mt-5 p-4 bg-ink text-white">
             <div class="display text-[18px] tracking-tighter">Принято. Спасибо.</div>
-            <p class="text-[13px] text-white/70 mt-1">Связь в течение рабочего дня.</p>
+            <p class="text-[13px] text-white/70 mt-1">Связь в течение рабочего дня. Если задача срочная — позвоните +7 (499) 110-00-80.</p>
           </div>
         </form>
       </div>
@@ -951,6 +1002,48 @@
   });
 })();
 </script>
-  <script src="assets/shared/hero-fit.js" defer></script>
-</body>
+  <script src="assets/shared/topbar.js" defer></script>
+<script>
+(function () {
+  var track = document.getElementById('prjTrack');
+  if (!track) return;
+  var cards = track.children;
+  var dots = document.getElementById('prjDots');
+  var counter = document.getElementById('prjCounter');
+  var idx = 0;
+  function perView() {
+    var w = window.innerWidth;
+    return w >= 1100 ? 3 : (w >= 760 ? 2 : 1);
+  }
+  function maxIdx() { return Math.max(0, cards.length - perView()); }
+  function buildDots() {
+    dots.innerHTML = '';
+    for (var i = 0; i <= maxIdx(); i++) {
+      var s = document.createElement('span');
+      s.className = 'prj-dot';
+      s.setAttribute('data-i', i);
+      dots.appendChild(s);
+    }
+  }
+  function go(i) {
+    idx = Math.min(Math.max(0, i), maxIdx());
+    var off = cards[idx].offsetLeft - cards[0].offsetLeft;
+    track.style.transform = 'translateX(-' + off + 'px)';
+    var ds = dots.children;
+    for (var k = 0; k < ds.length; k++) ds[k].classList.toggle('on', k === idx);
+    if (counter) {
+      counter.textContent = ('0' + (idx + 1)).slice(-2) + ' / ' + ('0' + (maxIdx() + 1)).slice(-2);
+    }
+  }
+  document.getElementById('prjPrev').addEventListener('click', function () { go(idx - 1); });
+  document.getElementById('prjNext').addEventListener('click', function () { go(idx + 1); });
+  dots.addEventListener('click', function (e) {
+    var d = e.target && e.target.closest ? e.target.closest('.prj-dot') : null;
+    if (d) go(+d.getAttribute('data-i'));
+  });
+  window.addEventListener('resize', function () { buildDots(); go(idx); });
+  buildDots();
+  go(0);
+})();
+</script></body>
 </html>

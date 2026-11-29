@@ -137,8 +137,142 @@
     text-align:center; border-bottom:none !important;
   }
   .mob-menu-overlay .mob-cta:hover { background:#B81C3F !important; }
+  /* ── VIRSTON · hero o-kompanii: первый экран в высоту viewport, без правого блока ── */
+  :root { --above-h: 113px; } /* шапка 72px + светлая строка крошек ~41px */
+  html { scroll-padding-top: calc(var(--above-h) + 16px); }
+  html, body { overflow-x: clip; }
+  body { margin: 0; }
+  * { scrollbar-width: thin; scrollbar-color: #E62B53 #F2F1EC; }
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track { background: #F2F1EC; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#E62B53,#B81C3F); border: 3px solid #F2F1EC; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg,#FF4F74,#0E0E10); }
+  ::-webkit-scrollbar-corner { background: #F2F1EC; }
+  .hero-line { display: block; }
+  .hero-fit { display:flex; flex-direction:column; align-items:stretch; margin-top:0; width:100%; max-width:100%;
+    min-height:calc(100vh - var(--above-h)); min-height:calc(100svh - var(--above-h)); }
+  .hero-fit > * { width:100%; }
+  .hero-fit .hero-crumbs { display:none; }
+  .hero-fit .container-x { width:100%; max-width:1440px; margin-left:auto; margin-right:auto; }
+  .hero-top, .hero-body { max-width:1440px; }
+  .hero-shadow { background: linear-gradient(90deg, rgba(14,14,16,.88) 0%, rgba(14,14,16,.66) 38%, rgba(14,14,16,.24) 70%, rgba(14,14,16,.08) 100%); }
+  .hero-grain { background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size: 3px 3px; mix-blend-mode: overlay; }
+  .hero-bgimg { object-position:55% 50%; transform-origin:62% 38%; animation: heroDrift 26s ease-in-out infinite alternate; }
+  @keyframes heroDrift { from { transform: scale(1); } to { transform: scale(1.06); } }
+  .hero-top { padding-top:clamp(8px,1.4vh,20px); padding-bottom:clamp(4px,.9vh,10px); }
+  .hero-badges { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end; margin-left:auto; }
+  .hero-badges span { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.16em;
+    text-transform:uppercase; padding:4px 9px; border:1px solid rgba(255,255,255,.25); color:rgba(255,255,255,.75); }
+  .hero-badges .p0 { border-color:#E62B53; color:#FF4F74; background:rgba(230,43,83,.14); }
+
+  .hero-body { flex:1 1 auto; display:grid; grid-template-columns:minmax(0,1fr) auto;
+    gap:clamp(24px,3vw,56px); align-content:center; align-items:center; text-align:left;
+    padding-top:clamp(12px,2.6vh,46px); padding-bottom:clamp(12px,2.6vh,46px); }
+  .hero-body > * { margin-left:0; margin-right:0; }
+  .hero-copy { max-width:900px; }
+  .hero-eyebrow { margin-bottom:clamp(10px,1.8vh,26px); }
+  .hero-title { font-size:clamp(34px,calc(6vh + 1.6vw),104px); line-height:1.03; }
+  .hero-fact { display:flex; align-items:center; gap:12px; margin-top:clamp(14px,2.6vh,34px);
+    font-family:'JetBrains Mono',monospace; font-size:clamp(10px,calc(.9vh + .35vw),12px);
+    letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.62); }
+  .hero-fact .bar { width:26px; height:2px; background:#E62B53; flex-shrink:0; }
+
+  .hero-scroll { display:inline-flex; flex-direction:column; align-items:center; gap:12px;
+    align-self:end; justify-self:end; text-decoration:none; padding:6px 4px; }
+  .hero-scroll .hs-label { writing-mode:vertical-rl; text-orientation:mixed;
+    font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.22em; text-transform:uppercase;
+    color:rgba(255,255,255,.5); transition:color .2s; }
+  .hero-scroll .hs-line { position:relative; width:1px; height:clamp(48px,9vh,96px); overflow:hidden;
+    background:linear-gradient(180deg, rgba(255,255,255,.35), rgba(230,43,83,.9)); }
+  .hero-scroll .hs-line i { position:absolute; left:-1px; top:0; width:3px; height:14px; border-radius:2px;
+    background:#FF4F74; box-shadow:0 0 10px rgba(255,79,116,.9);
+    animation:hsRun 2.4s cubic-bezier(.4,0,.2,1) infinite; }
+  @keyframes hsRun { 0% { transform:translateY(-16px); opacity:0; } 25% { opacity:1; } 100% { transform:translateY(96px); opacity:0; } }
+  .hero-scroll .hs-arrow { font-size:16px; line-height:1; color:rgba(255,255,255,.6); transition:transform .2s, color .2s; }
+  .hero-scroll:hover .hs-label { color:#fff; }
+  .hero-scroll:hover .hs-arrow { color:#FF4F74; transform:translateY(4px); }
+  .hero-scroll:focus-visible { outline:2px solid #FF4F74; outline-offset:4px; }
+
+  .hero-metrics-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .hero-metric { padding-top:clamp(9px,1.7vh,26px); padding-bottom:clamp(9px,1.7vh,26px);
+    padding-left:clamp(12px,1.2vw,22px); padding-right:clamp(12px,1.2vw,22px);
+    border-top:1px solid rgba(255,255,255,.10); border-left:1px solid rgba(255,255,255,.10); }
+  .hero-metric:nth-child(odd) { border-left:0; padding-left:0; }
+  .hero-metric:nth-child(-n+2) { border-top:0; }
+  .hero-metric .metric-l { font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.06em;
+    text-transform:uppercase; color:rgba(255,255,255,.55); }
+  .hero-metric .metric-num { font-size:clamp(26px,calc(3vh + .6vw),50px); }
+  .hero-metric .metric-cap { font-size:11.5px; color:rgba(255,255,255,.6); margin-top:4px; }
+  @media (min-width:768px) {
+    .hero-metrics-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .hero-metric { border-left:1px solid rgba(255,255,255,.10); padding-left:clamp(12px,1.2vw,22px); }
+    .hero-metric:nth-child(-n+2) { border-top:1px solid rgba(255,255,255,.10); }
+    .hero-metric:nth-child(3n+1) { border-left:0; padding-left:0; }
+    .hero-metric:nth-child(-n+3) { border-top:0; }
+  }
+  @media (min-width:1280px) {
+    .hero-metrics-grid { grid-template-columns:repeat(6,minmax(0,1fr)); }
+    .hero-metric { border-top:0; border-left:1px solid rgba(255,255,255,.10); padding-left:clamp(10px,1vw,18px); }
+    .hero-metric:nth-child(3n+1) { border-left:1px solid rgba(255,255,255,.10); padding-left:clamp(10px,1vw,18px); }
+    .hero-metric:first-child { border-left:0; padding-left:0; }
+    .hero-metric .metric-l { white-space:nowrap; }
+  }
+
+  .hero-fit .rise { animation:heroRise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-fit .d1 { animation-delay:.05s; } .hero-fit .d2 { animation-delay:.12s; }
+  .hero-fit .d3 { animation-delay:.2s; }  .hero-fit .d4 { animation-delay:.28s; }
+  .hero-fit .d5 { animation-delay:.36s; } .hero-fit .d6 { animation-delay:.44s; }
+  @keyframes heroRise { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+
+  @media (max-width:1099px) {
+    .hero-body { grid-template-columns:minmax(0,1fr); }
+    .hero-scroll { display:none; }
+  }
+  @media (min-width:768px) and (max-height:660px) {
+    .hero-top { padding-top:6px; padding-bottom:3px; }
+    .hero-body { padding-top:10px; padding-bottom:10px; gap:24px; }
+    .hero-eyebrow { margin-bottom:8px; }
+    .hero-title { font-size:clamp(28px,calc(4.4vh + 1.1vw),56px); }
+    .hero-fact { margin-top:10px; font-size:10px; }
+    .hero-metric { padding-top:8px; padding-bottom:8px; }
+    .hero-metric .metric-num { font-size:26px; }
+    .hero-scroll .hs-line { height:48px; }
+  }
+  @media (max-width:767px) {
+    .hero-fit { min-height:0; }
+    .hero-body { padding-top:40px; padding-bottom:48px; align-content:start; }
+    .hero-title { font-size:clamp(30px,8.4vw,46px); }
+    .hero-line { white-space:normal; }
+    .hero-badges { justify-content:flex-start; }
+    .hero-metric .metric-num { font-size:26px; }
+  }
+  @media (max-height:560px) { .hero-fit { min-height:0; } }
+  @media (prefers-reduced-motion:reduce) {
+    .hero-bgimg { animation:none; }
+    .hero-fit .rise { animation:none; }
+    .hero-scroll .hs-line i { animation:none; opacity:1; transform:translateY(40px); }
+  }
+  /* ── fix: равномерные вертикальные разделители и отступы метрик ── */
+  @media (min-width:768px) and (max-width:1279px) {
+    .hero-metrics-grid .hero-metric:nth-child(odd) {
+      border-left:1px solid rgba(255,255,255,.10);
+      padding-left:clamp(12px,1.2vw,22px);
+    }
+    .hero-metrics-grid .hero-metric:nth-child(3n+1) { border-left:0; padding-left:0; }
+    .hero-metrics-grid .hero-metric:nth-child(-n+2) { border-top:1px solid rgba(255,255,255,.10); }
+    .hero-metrics-grid .hero-metric:nth-child(-n+3) { border-top:0; }
+  }
+  @media (min-width:1280px) {
+    .hero-metrics-grid .hero-metric { border-top:0; }
+    .hero-metrics-grid .hero-metric:nth-child(odd) { border-left:1px solid rgba(255,255,255,.10); }
+    .hero-metrics-grid .hero-metric:nth-child(n+2) {
+      border-left:1px solid rgba(255,255,255,.10);
+      padding-left:clamp(10px,1vw,18px);
+    }
+    .hero-metrics-grid .hero-metric:first-child { border-left:0; padding-left:0; }
+  }
 </style>
-  <link rel="stylesheet" href="assets/shared/hero-fit.css" />
+  <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
 
@@ -202,67 +336,76 @@
   </div>
 </div>
 
-<!-- ===== HERO ===== -->
-<section class="relative bg-ink overflow-hidden" style="height: 700px;">
+<!-- ===== HERO · О КОМПАНИИ ===== -->
+<section class="hero-fit relative bg-ink text-white overflow-hidden">
   <div class="absolute inset-0">
-    <img src="assets/index/pumps-workshop.png" class="w-full h-full object-cover" style="opacity:0.58;" alt="VIRSTON производство" />
+    <img src="assets/index/pumps-workshop.png" alt="" class="hero-bgimg absolute inset-0 w-full h-full object-cover" />
     <div class="absolute inset-0 hero-shadow"></div>
     <div class="absolute inset-0 hero-grain"></div>
   </div>
-  <div class="relative z-10 flex flex-col justify-end" style="height:100%;">
-  <div class="container-x pb-10 md:pb-12">
-    <div class="grid-12 items-end">
-      <div class="col-span-12 md:col-span-8">
-        <div class="flex items-center gap-3 mb-5">
-          <span class="brand-bar w-9 h-[3px]"></span>
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-white/60">О компании · Profile / 2008—2026</span>
-        </div>
-        <h1 class="display text-[32px] sm:text-[44px] md:text-[56px] lg:text-[68px] text-white">
-          Производитель<br/>систем высокого<br/><span class="brand-text">давления</span>
-        </h1>
-      </div>
-      <div class="col-span-12 md:col-span-4 self-end">
-        <p class="text-[17px] text-white/75 leading-[1.55] max-w-[420px]">
-          Проектируем, производим и вводим в эксплуатацию системы увлажнения, охлаждения, дезинфекции и пылеподавления. Полный цикл — от технического задания до гарантийного обслуживания. Работаем с 2008&nbsp;года.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a href="#timeline" class="btn-secondary" style="border-color:rgba(255,255,255,.3);color:white;">Хронология ↓</a>
-          <a href="o-kompanii.html#requisites" class="btn-secondary" style="border-color:rgba(255,255,255,.3);color:white;">Реквизиты ↓</a>
-        </div>
-      </div>
+
+  <div class="hero-top relative container-x flex items-center justify-between gap-4 flex-wrap text-white/70 mono text-[11px] tracking-[.2em] uppercase">
+    <span class="rise d1">RU / 00 ⟶ О компании</span>
+    <div class="hero-badges rise d1">
+      <span class="p0">ГК VIRSTON · 4 офиса</span>
     </div>
   </div>
 
-  </div><!-- /relative z-10 -->
-</section>
+  <div class="hero-body relative container-x">
+    <div class="hero-copy">
+      <div class="hero-eyebrow flex items-center gap-3 rise d2">
+        <span class="brand-bar w-9 h-[3px]"></span>
+        <span class="mono text-[11px] tracking-[.2em] uppercase text-white/85">О компании · Profile / 2008—2026</span>
+      </div>
+      <h1 class="hero-title display text-white rise d2">
+        <span class="hero-line">Производитель</span>
+        <span class="hero-line">систем высокого</span>
+        <span class="hero-line" style="color: rgb(224, 92, 120)">давления</span>
+      </h1>
+      <div class="hero-fact rise d3">
+        <span class="bar"></span>
+        <span>ООО «Инновации и Технологии» · производство Минск · офисы RU · BY · KZ</span>
+      </div>
+    </div>
 
-<!-- ===== METRICS ===== -->
-<section class="bg-ink text-white">
-  <div class="container-x">
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 divide-x divide-white/10 border-y border-white/10">
-      <div class="py-8 px-5">
-        <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[01] Лет на рынке</div>
-        <div class="display num text-[44px] md:text-[56px] mt-2 leading-none" style="color:white;">17<span class="brand-text text-[22px] align-top ml-1">+</span></div>
+    <a href="#timeline" class="hero-scroll rise d4" aria-label="Перейти к хронологии компании">
+      <span class="hs-label">Хронология · с 2008</span>
+      <span class="hs-line"><i></i></span>
+      <span class="hs-arrow">↓</span>
+    </a>
+  </div>
+
+  <div class="relative border-t border-white/15 bg-ink/85 backdrop-blur-sm rise d5">
+    <div class="container-x hero-metrics-grid">
+      <div class="hero-metric">
+        <div class="metric-l">[01] Лет на рынке</div>
+        <div class="metric-num display num mt-1 leading-none">17<span class="brand-text text-[20px] align-top ml-1">+</span></div>
+        <div class="metric-cap">с 2008 года</div>
       </div>
-      <div class="py-8 px-5">
-        <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[02] Объектов</div>
-        <div class="display num text-[44px] md:text-[56px] mt-2 leading-none" style="color:white;">120<span class="brand-text text-[22px] align-top ml-1">+</span></div>
+      <div class="hero-metric">
+        <div class="metric-l">[02] Объектов</div>
+        <div class="metric-num display num mt-1 leading-none">120<span class="brand-text text-[20px] align-top ml-1">+</span></div>
+        <div class="metric-cap">в трёх странах</div>
       </div>
-      <div class="py-8 px-5">
-        <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[03] Стран</div>
-        <div class="display num text-[44px] md:text-[56px] mt-2 leading-none" style="color:white;">3</div>
+      <div class="hero-metric">
+        <div class="metric-l">[03] Стран</div>
+        <div class="metric-num display num mt-1 leading-none">3</div>
+        <div class="metric-cap">RU · BY · KZ</div>
       </div>
-      <div class="py-8 px-5">
-        <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[04] В штате</div>
-        <div class="display num text-[44px] md:text-[56px] mt-2 leading-none" style="color:white;">30<span class="brand-text text-[22px] align-top ml-1">+</span></div>
+      <div class="hero-metric">
+        <div class="metric-l">[04] В штате</div>
+        <div class="metric-num display num mt-1 leading-none">30<span class="brand-text text-[20px] align-top ml-1">+</span></div>
+        <div class="metric-cap">инженеры и монтажники</div>
       </div>
-      <div class="py-8 px-5">
-        <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[05] Направлений</div>
-        <div class="display num text-[44px] md:text-[56px] mt-2 leading-none" style="color:white;">5</div>
+      <div class="hero-metric">
+        <div class="metric-l">[05] Направлений</div>
+        <div class="metric-num display num mt-1 leading-none">5</div>
+        <div class="metric-cap">готовых решений</div>
       </div>
-      <div class="py-8 px-5">
-        <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[06] Гарантия</div>
-        <div class="display num text-[44px] md:text-[56px] mt-2 leading-none" style="color:white;">18<span class="text-[18px] text-white/65 ml-2">мес.</span></div>
+      <div class="hero-metric">
+        <div class="metric-l">[06] Гарантия</div>
+        <div class="metric-num display num mt-1 leading-none">18<span class="text-[16px] text-white/65 ml-2">мес.</span></div>
+        <div class="metric-cap">на оборудование TM VIRSTON</div>
       </div>
     </div>
   </div>
@@ -842,6 +985,6 @@
   });
 })();
 </script>
-  <script src="assets/shared/hero-fit.js" defer></script>
+  <script src="assets/shared/topbar.js" defer></script>
 </body>
 </html>
