@@ -329,7 +329,20 @@
   .prod-name { font-family:'Manrope',sans-serif; font-weight:700; letter-spacing:-.02em; font-size:19px; color:#0E0E10; }
   .prod-desc { font-size:13px; color:#5B5C61; line-height:1.55; margin-top:6px; }
   .prod-btn { margin-top:auto; padding-top:14px; }
-  @media (max-width:899px) { .sol2-grid, .prod-grid { grid-template-columns:1fr; } }</style>
+  @media (max-width:899px) { .sol2-grid, .prod-grid { grid-template-columns:1fr; } }  /* ── Единая форма: поля в прямоугольниках, как на главной ── */
+  #form label { display:block; font-family:'JetBrains Mono',monospace; font-size:11px;
+    letter-spacing:.14em; text-transform:uppercase; color:#5B5C61; margin:0 0 8px; }
+  #form input, #form select, #form textarea { display:block; width:100%;
+    background:#F8F8F6; border:1px solid rgba(14,14,16,.16); border-radius:0;
+    padding:15px 16px; font-family:'Inter',sans-serif; font-size:15px; color:#0E0E10;
+    outline:none; transition:border-color .15s, background .15s; }
+  #form input::placeholder, #form textarea::placeholder { color:#9A9B9F; }
+  #form input:focus, #form select:focus, #form textarea:focus { border-color:#E62B53; background:#fff; }
+  #form textarea { min-height:120px; resize:vertical; }
+  #form select { appearance:none; -webkit-appearance:none; cursor:pointer; padding-right:44px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230E0E10' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 16px center; }
+  #form select option { color:#0E0E10; background:#fff; }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -479,7 +492,7 @@
   <div class="container-x">
     <div class="flex items-center gap-3 mb-4">
       <span class="brand-bar w-6 h-[2px]"></span>
-      <span class="label-eyebrow">№ 01 / Способы решения пылеподавления</span>
+      <span class="label-eyebrow">№ 02 / Два типа систем пылеподавления</span>
     </div>
 
     <div class="sol2-grid">
@@ -490,7 +503,7 @@
           <p class="sol2-text">Дальнобойная аэрозольная струя 20—80 м закрывает открытые площадки без монтажа магистралей: угольные склады, карьеры, отсыпка, ГОК. Мобильность — пушка на шасси, прицепе или автомобиле переходит с точки на точку за минуты. Мощность — кольцо из 30 форсунок и поворот 340° держат купол тумана над источником пыли при ветре до 15 м/с.</p>
           <div class="sol2-btn">
             <button type="button" class="btn-primary sol2-toggle" data-panel="rev-cannons" aria-expanded="false" aria-controls="rev-cannons">
-              Смотреть
+              Подробнее
               <svg class="chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
             </button>
           </div>
@@ -504,7 +517,7 @@
           <p class="sol2-text">Локальное подавление пыли прямо в источнике: форсуночные контуры над конвейерами, в точках пересыпа, над бункерами и вагоноопрокидывателями. Исполнение любой формы — магистраль повторяет геометрию укрытий и конструкций. Опции: зимний электрообогрев, дозирование ПАВ, водоподготовка, управление по датчикам запылённости и интеграция в АСУ ТП.</p>
           <div class="sol2-btn">
             <button type="button" class="btn-primary sol2-toggle" data-panel="rev-nozzles" aria-expanded="false" aria-controls="rev-nozzles">
-              Смотреть
+              Подробнее
               <svg class="chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
             </button>
           </div>
@@ -517,7 +530,7 @@
       <div class="rev-inner">
         <div class="rev-head">
           <div>
-            <div class="flex items-center gap-3 mb-3"><span class="brand-bar w-6 h-[2px]"></span><span class="label-eyebrow">№ 02 / Модельный ряд пушек VIRSTON</span></div>
+            <div class="flex items-center gap-3 mb-3"><span class="brand-bar w-6 h-[2px]"></span><span class="label-eyebrow">№ 03 / Модельный ряд пушек VIRSTON</span></div>
             <h3 class="display text-[30px] md:text-[40px] tracking-tighter">Шесть исполнений —<br/>под любую площадку</h3>
           </div>
           <button type="button" class="rev-collapse" data-panel="rev-cannons">Свернуть ↑</button>
@@ -528,7 +541,7 @@
             <div class="prod-body">
               <div class="prod-name">Virston S20</div>
               <p class="prod-desc">Пушка пылеподавления с дальностью до 20 м на колёсном шасси. Поворот 340°, питание 220 В — для локальных зон: малые склады, стройплощадки, галереи конвейеров.</p>
-              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Подробнее →</a></div>
             </div>
           </div>
           <div class="prod-card">
@@ -536,7 +549,7 @@
             <div class="prod-body">
               <div class="prod-name">Virston S30</div>
               <p class="prod-desc">Пушка пылеподавления с дальностью до 30 м на колёсном шасси. Режим осцилляции, наклон ±45° — оптимум для узлов перегрузки и складов сыпучих материалов.</p>
-              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Подробнее →</a></div>
             </div>
           </div>
           <div class="prod-card">
@@ -544,7 +557,7 @@
             <div class="prod-body">
               <div class="prod-name">Virston T60</div>
               <p class="prod-desc">Дальнобойная пушка до 60 м на стационарной раме или мачте. Кольцо распыла из 30 форсунок, мотор-редуктор поворота, автоматика по датчикам PM и ветра.</p>
-              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Подробнее →</a></div>
             </div>
           </div>
           <div class="prod-card">
@@ -552,7 +565,7 @@
             <div class="prod-body">
               <div class="prod-name">Virston T80</div>
               <p class="prod-desc">Флагманская пушка до 80 м для крупных открытых складов и карьеров. Усиленный насосный модуль, ветрозащитный алгоритм, исполнение до −25 °C.</p>
-              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Подробнее →</a></div>
             </div>
           </div>
           <div class="prod-card">
@@ -560,7 +573,7 @@
             <div class="prod-body">
               <div class="prod-name">На прицепе</div>
               <p class="prod-desc">Пушка монтируется на прицепное шасси для мобильного использования: переброска между площадками без демонтажа, работа от ДГУ или сети.</p>
-              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Подробнее →</a></div>
             </div>
           </div>
           <div class="prod-card">
@@ -568,7 +581,7 @@
             <div class="prod-body">
               <div class="prod-name">На МАЗе</div>
               <p class="prod-desc">Пушка монтируется на грузовике для мобильного использования: пылеподавление по маршруту движения, на отсыпке и технологических дорогах карьера.</p>
-              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Подробнее →</a></div>
             </div>
           </div>
         </div>
@@ -580,7 +593,7 @@
       <div class="rev-inner">
         <div class="rev-head">
           <div>
-            <div class="flex items-center gap-3 mb-3"><span class="brand-bar w-6 h-[2px]"></span><span class="label-eyebrow">№ 03 / Форсуночные системы — точки применения</span></div>
+            <div class="flex items-center gap-3 mb-3"><span class="brand-bar w-6 h-[2px]"></span><span class="label-eyebrow">№ 04 / Форсуночные системы — точки применения</span></div>
             <h3 class="display text-[30px] md:text-[40px] tracking-tighter">Шесть типовых узлов —<br/>пыль осаждается в источнике</h3>
           </div>
           <button type="button" class="rev-collapse" data-panel="rev-nozzles">Свернуть ↑</button>
@@ -591,7 +604,7 @@
             <div class="prod-body">
               <div class="prod-name">Дробильно-сортировочные комбинаты</div>
               <p class="prod-desc">Форсуночные контуры над дробилками и грохотами: туман 10—40 мкм связывает пыль в источнике, не снижая видимость и не переувлажняя продукт.</p>
-              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Подробнее →</a></div>
             </div>
           </div>
           <div class="prod-card">
@@ -599,7 +612,7 @@
             <div class="prod-body">
               <div class="prod-name">Стакер</div>
               <p class="prod-desc">Купол аэрозоля над точкой падения материала в зоне выгрузки стакера-ретривера. Автоматический пуск по датчику движения ленты.</p>
-              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Подробнее →</a></div>
             </div>
           </div>
           <div class="prod-card">
@@ -607,7 +620,7 @@
             <div class="prod-body">
               <div class="prod-name">Вагоноопрокидыватели</div>
               <p class="prod-desc">Импульсная завеса над приёмным бункером в момент опрокидывания вагона: защита персонала и оборудования зала, снижение запылённости до норматива.</p>
-              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Подробнее →</a></div>
             </div>
           </div>
           <div class="prod-card">
@@ -615,7 +628,7 @@
             <div class="prod-body">
               <div class="prod-name">Пылеподавление на судопогрузочных машинах</div>
               <p class="prod-desc">Контур по стреле и точке пересыпа судопогрузочной машины. Нержавеющая магистраль в морском исполнении, устойчивая работа при ветре до 15 м/с.</p>
-              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Подробнее →</a></div>
             </div>
           </div>
           <div class="prod-card">
@@ -623,7 +636,7 @@
             <div class="prod-body">
               <div class="prod-name">Транспортировочные ленты и точки пересыпа</div>
               <p class="prod-desc">Локальные форсуночные кольца в точках пересыпа и на укрытиях конвейеров: пыль осаждается до выхода в галерею, без луж на ленте и роликах.</p>
-              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Подробнее →</a></div>
             </div>
           </div>
           <div class="prod-card">
@@ -631,7 +644,7 @@
             <div class="prod-body">
               <div class="prod-name">Цеха и производственные помещения</div>
               <p class="prod-desc">Туманообразующие линии под перекрытием цеха: зонирование по электромагнитным клапанам, управление по датчикам PM2.5/PM10, без осадка на оборудовании.</p>
-              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Смотреть →</a></div>
+              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Подробнее →</a></div>
             </div>
           </div>
         </div>
@@ -677,86 +690,7 @@
 </script>
 
 <!-- ===== PRINCIPLE ===== -->
-<section class="s bg-card border-y hairline">
-  <div class="container-x">
-    <div class="grid-12 mb-14">
-      <div class="col-span-12 md:col-span-5">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 02 / Принцип работы</span>
-        </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Аэрозольная<br/>агломерация</h2>
-      </div>
-      <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
-        <p class="text-[17px] text-steel leading-[1.55] max-w-[540px]">
-          Капля аэрозоля размером, сопоставимым с пылевой частицей, при столкновении связывает её и осаждает на поверхность. Не «промывка» воздуха, а физика поверхностного натяжения.
-        </p>
-      </div>
-    </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div class="lg:col-span-7 bg-white border hairline-strong p-8 md:p-10 relative">
-        <div class="grid grid-cols-4 gap-4 mb-8">
-          <div class="text-center">
-            <div class="aspect-square bg-card rounded-full flex items-center justify-center mx-auto" style="max-width:120px">
-              <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="3" fill="#0E0E10"/><circle cx="10" cy="14" r="2" fill="#0E0E10"/><circle cx="28" cy="10" r="2" fill="#0E0E10"/><circle cx="32" cy="24" r="2" fill="#0E0E10"/><circle cx="14" cy="30" r="2" fill="#0E0E10"/><circle cx="6" cy="22" r="1.5" fill="#0E0E10"/></svg>
-            </div>
-            <div class="mono text-[10px] uppercase tracking-[.18em] text-mute mt-3">01 Пыль</div>
-            <div class="text-[12px] text-steel mt-1">5—50 мкм</div>
-          </div>
-          <div class="text-center">
-            <div class="aspect-square bg-card rounded-full flex items-center justify-center mx-auto" style="max-width:120px">
-              <svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="4" fill="none" stroke="var(--brand)" stroke-width="1.4"/><circle cx="12" cy="14" r="3" fill="none" stroke="var(--brand)" stroke-width="1.4"/><circle cx="32" cy="12" r="3" fill="none" stroke="var(--brand)" stroke-width="1.4"/><circle cx="34" cy="28" r="3.5" fill="none" stroke="var(--brand)" stroke-width="1.4"/><circle cx="14" cy="32" r="3" fill="none" stroke="var(--brand)" stroke-width="1.4"/></svg>
-            </div>
-            <div class="mono text-[10px] uppercase tracking-[.18em] text-mute mt-3">02 Аэрозоль</div>
-            <div class="text-[12px] text-steel mt-1">10—50 мкм · 70—100 бар</div>
-          </div>
-          <div class="text-center">
-            <div class="aspect-square bg-card rounded-full flex items-center justify-center mx-auto" style="max-width:120px">
-              <svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="5" fill="var(--brand)" opacity=".25"/><circle cx="22" cy="22" r="2.5" fill="#0E0E10"/><circle cx="14" cy="14" r="3.5" fill="var(--brand)" opacity=".25"/><circle cx="14" cy="14" r="2" fill="#0E0E10"/><circle cx="32" cy="14" r="3.5" fill="var(--brand)" opacity=".25"/><circle cx="32" cy="14" r="2" fill="#0E0E10"/><circle cx="32" cy="30" r="4" fill="var(--brand)" opacity=".25"/><circle cx="32" cy="30" r="2.2" fill="#0E0E10"/></svg>
-            </div>
-            <div class="mono text-[10px] uppercase tracking-[.18em] text-mute mt-3">03 Слипание</div>
-            <div class="text-[12px] text-steel mt-1">когезия, адгезия</div>
-          </div>
-          <div class="text-center">
-            <div class="aspect-square bg-card rounded-full flex items-center justify-center mx-auto" style="max-width:120px">
-              <svg width="44" height="44" viewBox="0 0 44 44"><line x1="6" y1="36" x2="38" y2="36" stroke="#0E0E10" stroke-width="1.5"/><circle cx="14" cy="33" r="2.4" fill="#0E0E10"/><circle cx="22" cy="33" r="3" fill="#0E0E10"/><circle cx="32" cy="34" r="2" fill="#0E0E10"/><path d="M22 12v14M18 18l4 8 4-8" stroke="var(--brand)" stroke-width="1.4" fill="none"/></svg>
-            </div>
-            <div class="mono text-[10px] uppercase tracking-[.18em] text-mute mt-3">04 Осаждение</div>
-            <div class="text-[12px] text-steel mt-1">на поверхность</div>
-          </div>
-        </div>
-        <div class="dot-rule"></div>
-        <div class="mt-8 grid grid-cols-2 gap-6">
-          <div>
-            <div class="mono text-[10px] uppercase tracking-[.18em] text-mute mb-1">Капля</div>
-            <div class="display num text-[28px]">10—50 мкм</div>
-            <p class="text-[12px] text-steel mt-1">Сопоставимо с пылевой частицей — это критично</p>
-          </div>
-          <div>
-            <div class="mono text-[10px] uppercase tracking-[.18em] text-mute mb-1">Расход воды</div>
-            <div class="display num text-[28px]">от 0.1 л/м³</div>
-            <p class="text-[12px] text-steel mt-1">В 5—10 раз ниже, чем у систем низкого давления</p>
-          </div>
-        </div>
-      </div>
-      <div class="lg:col-span-5 bg-ink text-white p-8 md:p-10 flex flex-col justify-between">
-        <div>
-          <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55 mb-4">Почему высокое давление</div>
-          <h3 class="display text-[28px] tracking-tighter leading-[1.1]">Низкое давление поливает.<br/><span class="brand-text">Высокое — связывает</span></h3>
-          <p class="text-[14px] text-white/70 mt-5 leading-[1.6]">
-            На 2—5 бар капли крупные (200—500 мкм) — они проходят мимо пыли и оседают на полу. На 70—100 бар капли соразмерны частицам — каждое столкновение фиксирует пылинку.
-          </p>
-        </div>
-        <ul class="mt-8 space-y-3 text-[13px]">
-          <li class="flex items-start gap-3"><span class="brand-text mono">·</span><span class="text-white/85">Влажность не растёт — капли испаряются после связывания</span></li>
-          <li class="flex items-start gap-3"><span class="brand-text mono">·</span><span class="text-white/85">Без луж и подтёков на полу цеха</span></li>
-          <li class="flex items-start gap-3"><span class="brand-text mono">·</span><span class="text-white/85">Эффективность не зависит от RH в помещении</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ===== TWO TYPES ===== -->
 
@@ -786,7 +720,7 @@
     </div>
 
     <div class="bg-white border hairline-strong p-2 md:p-3">
-      <div class="aspect-video w-full overflow-hidden">
+      <div class="aspect-video w-full overflow-hidden" style="width:50%;max-width:100%;margin:0 auto;">
         <iframe
           class="w-full h-full"
           src="https://vkvideo.ru/video_ext.php?oid=-239616698&id=456239017&hd=2"
@@ -849,29 +783,8 @@
 
     <!-- Материалы и проектирование -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-      <div>
-        <h3 class="display text-[24px] tracking-tighter mb-4">Материалы и конструкции</h3>
-        <p class="text-[15px] text-steel leading-[1.65] mb-4">Проектируем конструкции на основе полимерных и металлических сеток, а также стальных перфорированных профилированных панелей. Возможно создание комбинированных систем под специфику объекта.</p>
-        <div class="space-y-3 mt-6">
-          <div class="flex items-start gap-3">
-            <span class="brand-bar w-[3px] h-5 mt-0.5 flex-shrink-0"></span>
-            <span class="text-[14px] text-ink">Полимерные и металлические сетки</span>
-          </div>
-          <div class="flex items-start gap-3">
-            <span class="brand-bar w-[3px] h-5 mt-0.5 flex-shrink-0"></span>
-            <span class="text-[14px] text-ink">Стальные перфорированные профилированные панели</span>
-          </div>
-          <div class="flex items-start gap-3">
-            <span class="brand-bar w-[3px] h-5 mt-0.5 flex-shrink-0"></span>
-            <span class="text-[14px] text-ink">Комбинированные системы под специфику объекта</span>
-          </div>
-        </div>
-      </div>
-      <div>
-        <h3 class="display text-[24px] tracking-tighter mb-4">Индивидуальное проектирование</h3>
-        <p class="text-[15px] text-steel leading-[1.65] mb-4">Эффективность экрана зависит от высоты, формы листа, типа перфорации и процента ветронепроницаемости. Оптимальный результат — комбинирование панелей разной плотности по периметру.</p>
-        <p class="text-[15px] text-steel leading-[1.65]">Для каждого объекта разрабатывается индивидуальный проект с применением математического моделирования воздушных потоков. Это позволяет рассчитать точную экономическую эффективность и гарантировать соблюдение экологических норм.</p>
-      </div>
+      
+      
     </div>
 
     <!-- CTA -->
@@ -924,252 +837,78 @@
 </section>
 
 <!-- ===== ANCHOR CASES ===== -->
-<section id="cases" class="s bg-paper">
-  <div class="container-x">
-    <div class="grid-12 mb-12">
-      <div class="col-span-12 md:col-span-5">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 05 / Якорные кейсы</span>
-        </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Где работает<br/>пылеподавление<br/>VIRSTON</h2>
-      </div>
-      <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
-        <p class="text-[17px] text-steel leading-[1.55] max-w-[520px]">
-          От Магнитогорского металлургического комбината до угольного терминала ОТЭКО на Тамани. 35+ объектов в России и Беларуси. Подборка ниже — самые показательные.
-        </p>
-      </div>
-    </div>
 
-    <!-- Featured case -->
-    <a href="#" class="block bg-ink text-white relative overflow-hidden mb-6 photo-zoom">
-      <div class="grid grid-cols-12">
-        <div class="col-span-12 md:col-span-7 relative">
-          <div class="aspect-[16/10] md:aspect-auto md:h-[520px] overflow-hidden">
-            <img src="assets/pylepodavlenie/cannon-1.png" class="w-full h-full object-cover"/>
-          </div>
-          <div class="absolute top-5 left-5 flex items-center gap-2">
-            <span class="brand-bar text-white px-2.5 py-1 mono text-[10px] tracking-[.18em] uppercase">2022 · Якорный кейс</span>
-          </div>
-        </div>
-        <div class="col-span-12 md:col-span-5 p-8 md:p-12 flex flex-col justify-between">
-          <div>
-            <div class="mono text-[11px] tracking-[.2em] uppercase text-white/55 mb-6">ММК · Магнитогорск</div>
-            <h3 class="display text-[32px] md:text-[42px] tracking-tighter leading-[1.05]">Металлургический комбинат.<br/>Пушки на участках передела</h3>
-            <p class="text-[15px] text-white/70 mt-5 leading-[1.6]">
-              Системы пушек VIRSTON на участках перегрузки сырья и в зонах выхода металлургической пыли. Запуск в 2022 — открытие нового отраслевого направления компании.
-            </p>
-            <div class="grid grid-cols-3 gap-4 mt-8">
-              <div><div class="mono text-[10px] uppercase tracking-wider text-white/55">Снижение PM10</div><div class="display num text-[24px] mt-1">~85%</div></div>
-              <div><div class="mono text-[10px] uppercase tracking-wider text-white/55">Пушки</div><div class="display num text-[24px] mt-1">S60</div></div>
-              <div><div class="mono text-[10px] uppercase tracking-wider text-white/55">Зоны</div><div class="display num text-[24px] mt-1">3</div></div>
-            </div>
-          </div>
-          <div class="mt-10 flex items-center justify-between border-t border-white/15 pt-5">
-            <span class="text-white/55 text-[12px] mono">МЕТАЛЛУРГИЯ · РОССИЯ</span>
-            <span class="inline-flex items-center gap-2 text-[13px] font-semibold">Подробнее →</span>
-          </div>
-        </div>
-      </div>
-    </a>
-
-    <!-- Smaller cases grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <article class="bg-white border hairline group photo-zoom">
-        <div class="aspect-[4/3] overflow-hidden"><img src="assets/index/cannon-spray-1.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"/></div>
-        <div class="p-6">
-          <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3">
-            <span>2023 · Тамань</span><span class="brand-text">Сера, перегрузка</span>
-          </div>
-          <h4 class="display text-[20px] tracking-tighter">ОТЭКО-Портсервис</h4>
-          <p class="text-[13px] text-steel mt-2 leading-[1.55]">Стационарные и мобильные пушки S60 на участках перегрузки серы. Контроль концентрации частиц в воздухе.</p>
-        </div>
-      </article>
-      <article class="bg-white border hairline group photo-zoom">
-        <div class="aspect-[4/3] overflow-hidden"><img src="assets/pylepodavlenie/dust-nozzle.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"/></div>
-        <div class="p-6">
-          <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3">
-            <span>· Курская обл.</span><span class="brand-text">ГОК</span>
-          </div>
-          <h4 class="display text-[20px] tracking-tighter">Михайловский ГОК · Металлоинвест</h4>
-          <p class="text-[13px] text-steel mt-2 leading-[1.55]">Две очереди системы пылеподавления на узлах дробления и сортировки руды.</p>
-        </div>
-      </article>
-      <article class="bg-white border hairline group photo-zoom">
-        <div class="aspect-[4/3] overflow-hidden"><img src="assets/produktsiya-pushki/cannon-t60.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"/></div>
-        <div class="p-6">
-          <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3">
-            <span>· Краснодарский край</span><span class="brand-text">Цемент</span>
-          </div>
-          <h4 class="display text-[20px] tracking-tighter">Аккерман Цемент · Верхнебаканский</h4>
-          <p class="text-[13px] text-steel mt-2 leading-[1.55]">Пушки T60 на узлах перегрузки клинкера. Зимнее исполнение, ПАВ-дозатор.</p>
-        </div>
-      </article>
-      <article class="bg-white border hairline group photo-zoom">
-        <div class="aspect-[4/3] overflow-hidden"><img src="assets/pylepodavlenie/skdr.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"/></div>
-        <div class="p-6">
-          <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3">
-            <span>· Газимуро-Заводский район</span><span class="brand-text">Порт</span>
-          </div>
-          <h4 class="display text-[20px] tracking-tighter">СКДР Култуминский ГОК</h4>
-          <p class="text-[13px] text-steel mt-2 leading-[1.55]">Запуск системы пылеподавления для 2-х конвейерных эстакад.</p>
-        </div>
-      </article>
-      <article class="bg-white border hairline group photo-zoom">
-        <div class="aspect-[4/3] overflow-hidden"><img src="assets/index/molodech.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"/></div>
-        <div class="p-6">
-          <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3">
-            <span>· Молодечно, BY</span><span class="brand-text">Деревообработка</span>
-          </div>
-          <h4 class="display text-[20px] tracking-tighter">«Молодечномебель»</h4>
-          <p class="text-[13px] text-steel mt-2 leading-[1.55]">Форсуночная система над участками шлифовки. Снижение древесной пыли — критично для класса пожара.</p>
-        </div>
-      </article>
-      <article class="bg-white border hairline group photo-zoom">
-        <div class="aspect-[4/3] overflow-hidden"><img src="assets/pylepodavlenie/kazah.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"/></div>
-        <div class="p-6">
-          <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3">
-            <span>· Казахстан</span><span class="brand-text">Золотодобыча</span>
-          </div>
-          <h4 class="display text-[20px] tracking-tighter">АК «Алтыналмас»</h4>
-          <p class="text-[13px] text-steel mt-2 leading-[1.55]">Пушки T60 на участках открытых работ карьера. Удалённое управление, интеграция в АСУ.</p>
-        </div>
-      </article>
-    </div>
-
-    <div class="mt-10 flex items-center justify-between border-t hairline pt-6">
-      <span class="text-steel text-[14px]">Показано 6 из 35+. Подберём релевантные кейсы по вашей отрасли.</span>
-      <a href="index.html#projects" class="btn-secondary">Все проекты →</a>
-    </div>
-  </div>
-</section>
 
 <!-- ===== DOCS ===== -->
 
 
 <!-- ===== FAQ ===== -->
-<section class="s bg-paper">
-  <div class="container-x">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-      <div class="lg:col-span-4">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 06 / Частые вопросы</span>
-        </div>
-        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Что обычно<br/>спрашивают</h2>
-      </div>
-      <div class="lg:col-span-8">
-        <div class="border-t hairline-strong">
-          <details class="group border-b hairline-strong" open>
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Сколько воды потребляет система?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              Зависит от типа: форсуночная система в цехе — от 0,1 до 0,5 л/мин на форсунку, обычно 5—50 л/мин на зону. Пушка S60 при максимальной нагрузке — около 60 л/мин. Расход в 5—10 раз ниже, чем у систем низкого давления, благодаря размеру капли.
-            </p>
-          </details>
-          <details class="group border-b hairline-strong">
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Появятся ли лужи и подтёки в цехе?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              Нет. Капля 10—40 мкм при правильно подобранной системе после связывания с пылью испаряется или осаждается на конструкции вместе с частицей. Влажность в помещении не выходит за расчётные пределы — это контролируется датчиками RH.
-            </p>
-          </details>
-          <details class="group border-b hairline-strong">
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Можно ли работать зимой на открытой площадке?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              Да. Зимнее исполнение включает греющий кабель магистрали, продувочный компрессор и автоматический сброс воды при минусовой температуре. Пушки работают до −25°C; при необходимости — комплектация утеплённым контейнером ёмкости.
-            </p>
-          </details>
-          <details class="group border-b hairline-strong">
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Как интегрируется в существующую АСУ ТП?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              Шкаф управления VIRSTON поддерживает Modbus RTU и Modbus TCP «из коробки». При необходимости — добавляем шлюз для Profibus, OPC UA или интеграцию по сухим контактам. На объекте Volkswagen и ОТЭКО система выведена в существующую SCADA.
-            </p>
-          </details>
-          <details class="group border-b hairline-strong">
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Сколько занимает монтаж и пусконаладка?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              Стационарная пушка — 1—3 дня (при готовом фундаменте). Форсуночная система в цехе площадью до 2000 м² — 1—2 недели вместе с пусконаладкой и обучением персонала. Сроки фиксируются в договоре.
-            </p>
-          </details>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- ===== FORM ===== -->
-<section id="form" class="s bg-ink text-white">
+<section id="form" class="s bg-paper">
   <div class="container-x">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
       <div class="lg:col-span-5">
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-white/55">№ 08 / Заявка</span>
+          <span class="label-eyebrow">№ 05 / Заявка на расчёт</span>
         </div>
-        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Расчёт системы<br/>пылеподавления</h2>
-        <p class="text-[16px] text-white/70 mt-6 max-w-[440px] leading-[1.55]">
-          Опишите объект — выезд на обследование, ТЗ и предварительный расчёт бесплатно. Готовое предложение в течение одного рабочего дня.
+        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Расчёт системы<br/>под вашу задачу</h2>
+        <p class="text-[16px] text-steel mt-6 max-w-[440px] leading-[1.55]">
+          Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня.
         </p>
-        <div class="mt-10 border-t border-white/15 pt-6">
-          <div class="mono text-[11px] tracking-[.2em] uppercase text-white/55 mb-3">Или напрямую</div>
-          <a href="tel:+74991100080" class="display text-[28px] tracking-tighter block">+7 (499) 110-00-80</a>
-          <a href="mailto:info@virston.ru" class="text-[14px] text-white/85 mt-2 inline-block underline underline-offset-4">info@virston.ru</a>
+
+        <div class="mt-10 border-t hairline pt-6" style="width: 600px">
+          <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">Или напрямую</div>
+          <a href="tel:+74991100080" class="display text-[28px] tracking-tighter block" style="font-size: 28px; width: 327px">+7 (499) 110-00-80</a>
+          <a href="tel:+79253010555" class="display mt-3 text-[28px] tracking-tighter block text-steel">+7 (925) 301-05-55</a>
+          <a href="mailto:info@virston.ru" class="text-[14px] text-ink mt-2 inline-block underline underline-offset-4">info@virston.ru</a>
         </div>
       </div>
+
       <div class="lg:col-span-7">
-        <form class="bg-white text-ink p-8 border-l-4" style="border-left-color: var(--brand)" id="quickForm">
+        <form class="bg-white border hairline-strong p-8 border-l-4" style="border-left-color:var(--brand)" id="contactForm">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5 field">
             <div class="md:col-span-2">
-              <label>Тип объекта</label>
-              <select name="object">
-                <option>Открытая площадка (склад, карьер, отсыпка)</option>
-                <option>Цех / производственное помещение</option>
-                <option>Конвейер · вагоноопрокидыватель · перегрузка</option>
-                <option>Не уверен — поможете определить</option>
+              <label>Тип системы</label>
+              <select name="task">
+                <option value="Пылеподавление" selected>Пылеподавление</option>
+                <option value="Увлажнение">Увлажнение</option>
+                <option value="Охлаждение">Охлаждение</option>
+                <option value="Дезбарьер">Дезбарьер</option>
+                <option value="Сервис/ТО">Сервис / ТО</option>
+                <option value="Другое">Другое / не уверен</option>
               </select>
             </div>
             <div class="md:col-span-2">
-              <label>Краткое описание</label>
-              <textarea rows="3" placeholder="Угольный склад ~3 га, открытая площадка, ветер до 12 м/с. Нужны мобильные пушки."></textarea>
+              <label>Опишите объект и задачу</label>
+              <textarea rows="4" name="message" placeholder="Тип объекта, площадь, регион, сроки."></textarea>
             </div>
             <div>
-              <label>Имя</label>
-              <input type="text" placeholder="Иван Петров" />
+              <label>Имя и должность</label>
+              <input type="text" name="name" placeholder="Иван Петров, главный инженер" />
             </div>
             <div>
               <label>Компания</label>
-              <input type="text" placeholder="ООО «…»" />
+              <input type="text" name="company" placeholder="ООО «…»" />
             </div>
             <div>
               <label>Телефон *</label>
-              <input type="tel" placeholder="+7 (___) ___-__-__" required />
+              <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required />
             </div>
             <div>
               <label>E-mail</label>
-              <input type="email" placeholder="i.petrov@company.ru" />
+              <input type="email" name="email" placeholder="i.petrov@company.ru" />
             </div>
           </div>
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-7 pt-6 border-t hairline">
-            <p class="text-[12px] text-mute leading-[1.55] max-w-[420px]">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных.</p>
+            <p class="text-[12px] text-mute leading-[1.55] max-w-[440px]">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных. ООО «Инновации и Технологии» — резидент РФ.</p>
             <button type="submit" class="btn-primary self-start md:self-auto">Отправить заявку →</button>
           </div>
           <div id="thanks" class="hidden mt-5 p-4 bg-ink text-white">
             <div class="display text-[18px] tracking-tighter">Принято. Спасибо.</div>
-            <p class="text-[13px] text-white/70 mt-1">Связь в течение рабочего дня.</p>
+            <p class="text-[13px] text-white/70 mt-1">Связь в течение рабочего дня. Если задача срочная — позвоните +7 (499) 110-00-80.</p>
           </div>
         </form>
       </div>
