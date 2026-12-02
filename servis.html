@@ -251,7 +251,19 @@
     .hero-fit .rise { animation:none; }
     .hero-scroll .hs-line i { animation:none; opacity:1; transform:translateY(40px); }
   }
-</style>
+  /* ── Сервис: соло-hero и карточки правил ── */
+  .hero-body.hero-solo { grid-template-columns:minmax(0,1fr); }
+  .hero-solo .hero-copy { max-width:900px; }
+  .srv-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:clamp(16px,1.6vw,24px); margin-top:clamp(24px,4vh,44px); }
+  .srv-card { background:#fff; border:1px solid rgba(14,14,16,.1);
+    padding:clamp(16px,1.8vw,26px); display:flex; flex-direction:column; gap:10px; }
+  .srv-card .n { font-family:'JetBrains Mono',monospace; font-size:11px; color:#E62B53; }
+  .srv-card .t { font-family:'Manrope',sans-serif; font-weight:700; font-size:17px;
+    letter-spacing:-.01em; color:#0E0E10; }
+  .srv-card p { font-size:13px; color:#5B5C61; line-height:1.55; margin:0; }
+  @media (max-width:1023px) { .srv-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:639px) { .srv-grid { grid-template-columns:1fr; } }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -317,7 +329,108 @@
 </div>
 
 <!-- ===== HERO · СЕРВИС ===== -->
-<footer class="bg-ink text-white border-t border-white/10">
+<!-- ===== HERO · СЕРВИС ===== -->
+<section class="hero-fit relative bg-ink text-white overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="assets/index/cannon-spray-2.png" alt="" class="hero-bgimg absolute inset-0 w-full h-full object-cover" />
+    <div class="absolute inset-0 hero-shadow"></div>
+    <div class="absolute inset-0 hero-grain"></div>
+  </div>
+
+  <div class="hero-top relative container-x flex items-center justify-between gap-4 flex-wrap text-white/70 mono text-[11px] tracking-[.2em] uppercase">
+    <span class="rise d1">RU / 07 ⟶ СЕРВИС И ГАРАНТИЯ</span>
+    <div class="hero-badges rise d1">
+      <span>Гарантия · ТО · Ремонт</span>
+    </div>
+  </div>
+
+  <div class="hero-body hero-solo relative container-x">
+    <div class="hero-copy">
+      <div class="hero-eyebrow flex items-center gap-3 rise d2">
+        <span class="brand-bar w-9 h-[3px]"></span>
+        <span class="mono text-[11px] tracking-[.2em] uppercase text-white/85">Служба сервиса · 24/7 · с 2008</span>
+      </div>
+      <h1 class="hero-title display text-white rise d2">
+        <span class="hero-line">Сервис и постгарантийное</span>
+        <span class="hero-line">обслуживание оборудования</span>
+        <span class="hero-line" style="color: rgb(224, 92, 120)">ТМ ВИРСТОН</span>
+      </h1>
+      <div class="hero-fact rise d3">
+        <span class="bar"></span>
+        <span>18 мес. гарантия · оригинальные запчасти · выезд по RU · BY · KZ</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative border-t border-white/15 bg-ink/85 backdrop-blur-sm rise d4">
+    <div class="container-x hero-metrics-grid">
+      <div class="hero-metric">
+        <div class="metric-l">[01] Сервис · 24/7</div>
+        <div class="metric-num is-text display num mt-1 leading-none"><a class="metric-link" href="tel:+79253010555">+7 (925) 301-05-55</a></div>
+        <div class="metric-cap">аварии и ремонт</div>
+      </div>
+      <div class="hero-metric">
+        <div class="metric-l">[02] Плановое ТО</div>
+        <div class="metric-num is-text display num mt-1 leading-none"><a class="metric-link" href="tel:+74991100080">+7 (499) 110-00-80</a></div>
+        <div class="metric-cap">запись на обслуживание</div>
+      </div>
+      <div class="hero-metric">
+        <div class="metric-l">[03] Гарантия</div>
+        <div class="metric-num display num mt-1 leading-none">18<span class="text-[16px] text-white/65 ml-2">мес.</span></div>
+        <div class="metric-cap">на оборудование TM VIRSTON</div>
+      </div>
+      <div class="hero-metric">
+        <div class="metric-l">[04] Email сервиса</div>
+        <div class="metric-num is-text display num mt-1 leading-none"><a class="metric-link" href="mailto:info@virston.ru">info@virston.ru</a></div>
+        <div class="metric-cap">запчасти и диагностика</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== № 01 / ПРАВИЛА ЭКСПЛУАТАЦИИ ===== -->
+<section id="rules" class="s bg-paper">
+  <div class="container-x">
+    <div class="flex items-center gap-3 mb-4">
+      <span class="brand-bar w-6 h-[2px]"></span>
+      <span class="label-eyebrow">№ 01 / Правила эксплуатации</span>
+    </div>
+    <div class="grid-12 mb-10">
+      <div class="col-span-12 md:col-span-6">
+        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Как продлить<br/>ресурс оборудования</h2>
+      </div>
+      <div class="col-span-12 md:col-span-5 md:col-start-8 self-end">
+        <p class="text-[16px] text-steel leading-[1.6]">
+          Большинство аварийных обращений — следствие нарушения базовых регламентов.
+          Четыре правила, которые предотвращают 80% внеплановых остановок.
+        </p>
+      </div>
+    </div>
+
+    <div class="srv-grid">
+      <div class="srv-card">
+        <div class="n">01</div>
+        <div class="t">Качество воды</div>
+        <p>Жёсткость выше 7 мг·экв/л ускоряет отложение известкового налёта на форсунках и внутренних поверхностях насоса. Система фильтрации — обязательная часть комплекса, не опция.</p>
+      </div>
+      <div class="srv-card">
+        <div class="n">02</div>
+        <div class="t">Сезонная консервация</div>
+        <p>При остановке системы на зиму обязательна продувка трубопровода компрессором. Замерзание воды в трубах и форсунках — самая частая причина механических повреждений.</p>
+      </div>
+      <div class="srv-card">
+        <div class="n">03</div>
+        <div class="t">Замена форсунок</div>
+        <p>Форсунка — расходный элемент с нормативным ресурсом. Засорённая или изношенная форсунка нарушает равномерность распыла и создаёт избыточную нагрузку на насос.</p>
+      </div>
+      <div class="srv-card">
+        <div class="n">04</div>
+        <div class="t">Контроль давления</div>
+        <p>Отклонение рабочего давления от номинала — первый признак неисправности: засор фильтра, износ плунжеров или нарушение уплотнений. Не игнорируйте манометр на шкафу управления.</p>
+      </div>
+    </div>
+  </div>
+</section><footer class="bg-ink text-white border-t border-white/10">
   <div class="container-x py-20">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
       <div class="md:col-span-4">
