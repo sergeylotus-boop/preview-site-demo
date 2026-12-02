@@ -263,7 +263,14 @@
     letter-spacing:-.01em; color:#0E0E10; }
   .srv-card p { font-size:13px; color:#5B5C61; line-height:1.55; margin:0; }
   @media (max-width:1023px) { .srv-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  @media (max-width:639px) { .srv-grid { grid-template-columns:1fr; } }</style>
+  @media (max-width:639px) { .srv-grid { grid-template-columns:1fr; } }  /* ── Заголовок hero: размер точно как на главной ── */
+  .hero-fit .hero-title { font-size:clamp(30px,calc(4.4vh + 1vw),64px); line-height:1.05; }
+  @media (min-width:768px) and (max-height:660px) {
+    .hero-fit .hero-title { font-size:clamp(26px,calc(3.6vh + .8vw),44px); }
+  }
+  @media (max-width:767px) {
+    .hero-fit .hero-title { font-size:clamp(28px,7.6vw,40px); }
+  }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -389,48 +396,7 @@
 </section>
 
 <!-- ===== № 01 / ПРАВИЛА ЭКСПЛУАТАЦИИ ===== -->
-<section id="rules" class="s bg-paper">
-  <div class="container-x">
-    <div class="flex items-center gap-3 mb-4">
-      <span class="brand-bar w-6 h-[2px]"></span>
-      <span class="label-eyebrow">№ 01 / Правила эксплуатации</span>
-    </div>
-    <div class="grid-12 mb-10">
-      <div class="col-span-12 md:col-span-6">
-        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Как продлить<br/>ресурс оборудования</h2>
-      </div>
-      <div class="col-span-12 md:col-span-5 md:col-start-8 self-end">
-        <p class="text-[16px] text-steel leading-[1.6]">
-          Большинство аварийных обращений — следствие нарушения базовых регламентов.
-          Четыре правила, которые предотвращают 80% внеплановых остановок.
-        </p>
-      </div>
-    </div>
-
-    <div class="srv-grid">
-      <div class="srv-card">
-        <div class="n">01</div>
-        <div class="t">Качество воды</div>
-        <p>Жёсткость выше 7 мг·экв/л ускоряет отложение известкового налёта на форсунках и внутренних поверхностях насоса. Система фильтрации — обязательная часть комплекса, не опция.</p>
-      </div>
-      <div class="srv-card">
-        <div class="n">02</div>
-        <div class="t">Сезонная консервация</div>
-        <p>При остановке системы на зиму обязательна продувка трубопровода компрессором. Замерзание воды в трубах и форсунках — самая частая причина механических повреждений.</p>
-      </div>
-      <div class="srv-card">
-        <div class="n">03</div>
-        <div class="t">Замена форсунок</div>
-        <p>Форсунка — расходный элемент с нормативным ресурсом. Засорённая или изношенная форсунка нарушает равномерность распыла и создаёт избыточную нагрузку на насос.</p>
-      </div>
-      <div class="srv-card">
-        <div class="n">04</div>
-        <div class="t">Контроль давления</div>
-        <p>Отклонение рабочего давления от номинала — первый признак неисправности: засор фильтра, износ плунжеров или нарушение уплотнений. Не игнорируйте манометр на шкафу управления.</p>
-      </div>
-    </div>
-  </div>
-</section><footer class="bg-ink text-white border-t border-white/10">
+<footer class="bg-ink text-white border-t border-white/10">
   <div class="container-x py-20">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
       <div class="md:col-span-4">
