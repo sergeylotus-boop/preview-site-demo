@@ -271,7 +271,14 @@
     clip-path:polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
     margin:0 0 12px; }
   .geo-mapcap { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.14em;
-    text-transform:uppercase; color:#8C8D92; margin-top:10px; line-height:1.6; }</style>
+    text-transform:uppercase; color:#8C8D92; margin-top:10px; line-height:1.6; }  /* ── Заголовок hero: размер точно как на главной ── */
+  .hero-fit .hero-title { font-size:clamp(30px,calc(4.4vh + 1vw),64px); line-height:1.05; }
+  @media (min-width:768px) and (max-height:660px) {
+    .hero-fit .hero-title { font-size:clamp(26px,calc(3.6vh + .8vw),44px); }
+  }
+  @media (max-width:767px) {
+    .hero-fit .hero-title { font-size:clamp(28px,7.6vw,40px); }
+  }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
