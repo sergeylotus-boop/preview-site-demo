@@ -323,7 +323,52 @@
   #form select { appearance:none; -webkit-appearance:none; cursor:pointer; padding-right:44px;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230E0E10' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
     background-repeat:no-repeat; background-position:right 16px center; }
-  #form select option { color:#0E0E10; background:#fff; }</style>
+  #form select option { color:#0E0E10; background:#fff; }  /* ── Заявка на чёрном фоне ── */
+  #form.form-dark { background:#0E0E10; border-top:1px solid rgba(255,255,255,.12); }
+  #form.form-dark h2, #form.form-dark .display { color:#fff; }
+  #form.form-dark p { color:rgba(255,255,255,.72); }
+  #form.form-dark .mono, #form.form-dark .label-eyebrow,
+  #form.form-dark [class*="text-steel"], #form.form-dark [class*="text-mute"] { color:rgba(255,255,255,.55); }
+  #form.form-dark a { color:#fff; }
+  #form.form-dark a.btn-primary { color:#fff; }
+  #form.form-dark [class~="bg-white"], #form.form-dark [class*="bg-card"] {
+    background:#15151A !important; border-color:rgba(255,255,255,.14) !important; }
+  #form.form-dark label { color:rgba(255,255,255,.6); }
+  #form.form-dark input, #form.form-dark select, #form.form-dark textarea {
+    background:#1B1B21; border-color:rgba(255,255,255,.16); color:#fff; }
+  #form.form-dark input::placeholder, #form.form-dark textarea::placeholder { color:rgba(255,255,255,.35); }
+  #form.form-dark input:focus, #form.form-dark select:focus, #form.form-dark textarea:focus {
+    border-color:#E62B53; background:#20202A; }
+  #form.form-dark select {
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ffffff' stroke-width='1.6' fill='none'/%3E%3C/svg%3E"); }
+  #form.form-dark select option { color:#0E0E10; background:#fff; }  /* ── Тёмная форма: стрелка селекта без замощения ── */
+  #form.form-dark select {
+    background-repeat:no-repeat;
+    background-position:right 16px center;
+    background-size:12px 8px;
+  }  /* ── Заявка на чёрном: карточка формы белая ── */
+  #form.form-dark [class~="bg-white"],
+  #form.form-dark [class*="bg-card"] {
+    background:#fff !important;
+    border-color:rgba(14,14,16,.12) !important;
+    border-left-color:#E62B53 !important;
+  }
+  #form.form-dark [class~="bg-white"] p,
+  #form.form-dark [class*="bg-card"] p { color:#5B5C61; }
+  #form.form-dark label { color:#5B5C61; }
+  #form.form-dark input, #form.form-dark select, #form.form-dark textarea {
+    background:#F8F8F6; border-color:rgba(14,14,16,.16); color:#0E0E10; }
+  #form.form-dark input::placeholder, #form.form-dark textarea::placeholder { color:#9A9B9F; }
+  #form.form-dark input:focus, #form.form-dark select:focus, #form.form-dark textarea:focus {
+    border-color:#E62B53; background:#fff; }
+  #form.form-dark select {
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230E0E10' stroke-width='1.6' fill='none'/%3E%3C/svg%3E"); }
+  #form.form-dark select option { color:#0E0E10; background:#fff; }  /* ── Белая карточка: стрелка селекта без замощения ── */
+  #form.form-dark select {
+    background-repeat:no-repeat;
+    background-position:right 16px center;
+    background-size:12px 8px;
+  }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -714,121 +759,19 @@
 
 
 <!-- ===== SPEC TABLE ===== -->
-<section class="s bg-paper">
-  <div class="container-x">
-    <div class="grid-12 mb-10">
-      <div class="col-span-12 md:col-span-5">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 04 / Расчёт системы дезинфекции</span>
-        </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Что внутри.<br/>Чистые цифры</h2>
-      </div>
-    </div>
 
-    <div class="bg-white border hairline-strong overflow-x-auto">
-      <table class="w-full text-[14px]">
-        <thead class="bg-card">
-          <tr>
-            <th class="px-6 py-4 text-left mono text-[11px] uppercase tracking-wider text-mute">Параметр</th>
-            <th class="px-6 py-4 text-left mono text-[11px] uppercase tracking-wider text-mute">DB-Light</th>
-            <th class="px-6 py-4 text-left mono text-[11px] uppercase tracking-wider text-mute">DB-Pro</th>
-            <th class="px-6 py-4 text-left mono text-[11px] uppercase tracking-wider text-mute">DB-Industrial</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y hairline">
-          <tr><td class="px-6 py-4 text-steel">Габарит арки (Ш × В)</td><td class="px-6 py-4 num">3.5 × 4.0 м</td><td class="px-6 py-4 num">4.2 × 4.5 м</td><td class="px-6 py-4 num">4.5 × 5.0 м</td></tr>
-          <tr><td class="px-6 py-4 text-steel">Давление в системе</td><td class="px-6 py-4 num">50—70 бар</td><td class="px-6 py-4 num">70 бар</td><td class="px-6 py-4 num">70—100 бар</td></tr>
-          <tr><td class="px-6 py-4 text-steel">Количество форсунок</td><td class="px-6 py-4 num">24</td><td class="px-6 py-4 num">32</td><td class="px-6 py-4 num">48</td></tr>
-          <tr><td class="px-6 py-4 text-steel">Размер капли</td><td class="px-6 py-4 num">50—80 мкм</td><td class="px-6 py-4 num">30—60 мкм</td><td class="px-6 py-4 num">30—50 мкм</td></tr>
-          <tr><td class="px-6 py-4 text-steel">Длительность цикла</td><td class="px-6 py-4 num">15 сек</td><td class="px-6 py-4 num">10—12 сек</td><td class="px-6 py-4 num">8—10 сек</td></tr>
-          <tr><td class="px-6 py-4 text-steel">Расход дезраствора</td><td class="px-6 py-4 num">~5 л/цикл</td><td class="px-6 py-4 num">~7 л/цикл</td><td class="px-6 py-4 num">~10 л/цикл</td></tr>
-          <tr><td class="px-6 py-4 text-steel">Питание</td><td class="px-6 py-4 num">220 В · 2.2 кВт</td><td class="px-6 py-4 num">380 В · 4 кВт</td><td class="px-6 py-4 num">380 В · 7.5 кВт</td></tr>
-          <tr><td class="px-6 py-4 text-steel">Зимнее исполнение</td><td class="px-6 py-4">опция</td><td class="px-6 py-4 brand-text">в стандарте</td><td class="px-6 py-4 brand-text">в стандарте</td></tr>
-          <tr><td class="px-6 py-4 text-steel">Modbus · SCADA</td><td class="px-6 py-4">—</td><td class="px-6 py-4">опция</td><td class="px-6 py-4 brand-text">в стандарте</td></tr>
-          <tr><td class="px-6 py-4 text-steel">Журнал событий</td><td class="px-6 py-4">локальный</td><td class="px-6 py-4 brand-text">облако · 12 мес.</td><td class="px-6 py-4 brand-text">облако · 24 мес.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p class="text-[13px] text-steel mt-6 max-w-[700px] leading-[1.6]">
-      Все исполнения комплектуются шкафом управления, фотобарьером, обратным клапаном и фильтром раствора. Возможна интеграция дозирующего узла под конкретный дезинфектант: Виркон-С, Глутекс, Алдекор, Экоцид-С.
-    </p>
-  </div>
-</section>
 
 <!-- ===== FAQ ===== -->
-<section class="s bg-card border-y hairline">
-  <div class="container-x">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-      <div class="lg:col-span-4">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 05 / Частые вопросы</span>
-        </div>
-        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Что обычно<br/>спрашивают</h2>
-      </div>
-      <div class="lg:col-span-8">
-        <div class="border-t hairline-strong">
-          <details class="group border-b hairline-strong" open>
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">С каким дезраствором работает система?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              С любым жидким дезинфектантом, не агрессивным к нержавеющей стали и силикону. Чаще всего — Виркон-С, Глутекс, Экоцид-С, Алдекор. Дозирующий узел собирается под конкретное средство и нужную концентрацию.
-            </p>
-          </details>
-          <details class="group border-b hairline-strong">
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Работает зимой при −30°C?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              Да. DB-Pro и DB-Industrial в зимнем исполнении включают греющий кабель магистрали, утеплённую ёмкость дезраствора и автоматический сброс воды при простое. На КПП «Хоргос» система работает в диапазоне −30…+40°C с 2018 года.
-            </p>
-          </details>
-          <details class="group border-b hairline-strong">
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Можно ли проезжать без остановки?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              Да, при скорости до 20 км/ч. Фотобарьер активирует распыл за 0,5 секунды до въезда транспорта в арку. На высоких скоростях рекомендуется парный/тройной портал для гарантированного контактного времени.
-            </p>
-          </details>
-          <details class="group border-b hairline-strong">
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Какой ресурс у системы?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              Корпус арки и магистраль — нержавеющая сталь AISI 304, ресурс свыше 15 лет. Насосная установка — 50 000 моточасов до капремонта. Форсунки — замена раз в 18—24 месяца при типовой эксплуатации.
-            </p>
-          </details>
-          <details class="group border-b hairline-strong">
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Подходит ли для российских мясокомбинатов?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              Да. Полный пакет ЕАС, СЭЗ Роспотребнадзора и протоколы испытаний. Установлено на объектах Черкизово, Окской птицефабрики и ряде свинокомплексов. Подходит для аттестации СМК по ТР ТС 021/2011 и ХАССП.
-            </p>
-          </details>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- ===== FORM ===== -->
-<section id="form" class="s bg-paper">
+<section id="form" class="s bg-ink text-white form-dark">
   <div class="container-x">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
       <div class="lg:col-span-5">
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 06 / Заявка на расчёт</span>
+          <span class="label-eyebrow">№ 04 / Заявка на расчёт</span>
         </div>
         <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Расчёт системы<br/>под вашу задачу</h2>
         <p class="text-[16px] text-steel mt-6 max-w-[440px] leading-[1.55]">
