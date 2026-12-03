@@ -316,7 +316,36 @@
   .prj-arrow.right { right:-24px; }
   .prj-arrow:hover { background:#E62B53; border-color:#E62B53; }
   .prj-arrow.is-disabled { opacity:.35; pointer-events:none; }
-  @media (max-width:1099px) { .prj-arrow.left { left:8px; } .prj-arrow.right { right:8px; } }</style>
+  @media (max-width:1099px) { .prj-arrow.left { left:8px; } .prj-arrow.right { right:8px; } }  /* ── Заявка: секция чёрная, форма белая ── */
+  #form.form-dark { background:#0E0E10; border-top:1px solid rgba(255,255,255,.12); }
+  #form.form-dark h2, #form.form-dark .display { color:#fff; }
+  #form.form-dark p { color:rgba(255,255,255,.72); }
+  #form.form-dark .mono, #form.form-dark .label-eyebrow,
+  #form.form-dark [class*="text-steel"], #form.form-dark [class*="text-mute"] { color:rgba(255,255,255,.55); }
+  #form.form-dark a { color:#fff; }
+  #form.form-dark a.btn-primary { color:#fff; }
+  #form.form-dark [class~="bg-white"], #form.form-dark [class*="bg-card"] {
+    background:#fff !important; border-color:rgba(14,14,16,.12) !important;
+    border-left-color:#E62B53 !important; }
+  #form.form-dark [class~="bg-white"] p, #form.form-dark [class*="bg-card"] p { color:#5B5C61; }
+  #form.form-dark label { color:#5B5C61; }
+  #form.form-dark input, #form.form-dark select, #form.form-dark textarea {
+    background-color:#F8F8F6; border-color:rgba(14,14,16,.16); color:#0E0E10; }
+  #form.form-dark input::placeholder, #form.form-dark textarea::placeholder { color:#9A9B9F; }
+  #form.form-dark input:focus, #form.form-dark select:focus, #form.form-dark textarea:focus {
+    border-color:#E62B53; background-color:#fff; }
+  #form.form-dark select {
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230E0E10' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 16px center; background-size:12px 8px; }
+  #form.form-dark select option { color:#0E0E10; background:#fff; }  /* ── Проекты: светлый фон как у № 01 ── */
+  #cases h2, #cases .display { color:#0E0E10; }
+  #cases p { color:#5B5C61; }
+  #cases .mono { color:#8C8D92; }
+  #cases .prj-btn { border-color:rgba(14,14,16,.3); color:#0E0E10; }
+  #cases .prj-btn:hover { background:#E62B53; border-color:#E62B53; color:#fff; }
+  #cases .prj-dot { background:rgba(14,14,16,.25); }
+  #cases .prj-dot.on { background:#E62B53; }
+  #cases .prj-counter { color:#8C8D92; }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -622,7 +651,7 @@
 </section>
 
 <!-- ===== № 03 / ПРОЕКТЫ ===== -->
-<section id="cases" class="s bg-ink text-white">
+<section id="cases" class="s bg-paper">
   <div class="container-x">
     <div class="flex items-center gap-3 mb-4">
       <span class="brand-bar w-6 h-[2px]"></span>
@@ -680,104 +709,19 @@
 </section>
 
 <!-- ===== ВИДЕО С ОБЪЕКТА ===== -->
-<section class="s bg-paper border-y hairline">
-  <div class="container-x">
-    <div class="flex items-center gap-3 mb-4">
-      <span class="brand-bar w-6 h-[2px]"></span>
-      <span class="label-eyebrow">Видео с объекта</span>
-    </div>
-    <div class="grid-12 mb-10">
-      <div class="col-span-12 md:col-span-6">
-        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Адиабатическое охлаждение<br/>в работе</h2>
-      </div>
-      <div class="col-span-12 md:col-span-5 md:col-start-8 self-end">
-        <p class="text-[16px] text-steel leading-[1.6]">
-          Туман высокого давления над покрасочным участком — реальный объект, полевые условия.
-          Ролик опубликован в ВКонтакте.
-        </p>
-      </div>
-    </div>
-    <a class="oh-video-frame" href="https://vk.com/virston" target="_blank" rel="noopener">
-      <span class="oh-video-play" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 22 22"><path d="M7 4l12 7-12 7V4z" fill="currentColor"/></svg>
-      </span>
-      <span class="oh-video-cap">Смотреть ролик в ВКонтакте →</span>
-    </a>
-  </div>
-</section>
+
 
 <!-- ===== FAQ ===== -->
-<section class="s bg-paper">
-  <div class="container-x">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-      <div class="lg:col-span-4">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 04 / Частые вопросы</span>
-        </div>
-        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Что обычно<br/>спрашивают</h2>
-      </div>
-      <div class="lg:col-span-8">
-        <div class="border-t hairline-strong">
-          <details class="group border-b hairline-strong" open>
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Будет ли мокрый пол и потолок?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              При правильно подобранной системе — нет. Капля 10—40 мкм испаряется в воздухе за десятые доли секунды; до пола и поверхностей не долетает. Если объект мокрый — значит, неправильно подобрано давление, расстояние или производительность. Расчёт делается под конкретный объём и RH.
-            </p>
-          </details>
-          <details class="group border-b hairline-strong">
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Работает ли при высокой влажности?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              Эффективность адиабатики обратно пропорциональна влажности. При RH&nbsp;80% эффект охлаждения близок к нулю; при RH&nbsp;40% — максимальный (до 12°C). Для зон с постоянной высокой влажностью — обычно комбинируется с приточной вентиляцией.
-            </p>
-          </details>
-          <details class="group border-b hairline-strong">
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Какие требования к воде?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              Для распыла над оборудованием и людьми — обязательна деминерализованная вода. Поставляем установку обратного осмоса в составе системы. Без водоподготовки на форсунках и поверхностях остаётся белый налёт от солей жёсткости.
-            </p>
-          </details>
-          <details class="group border-b hairline-strong">
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Можно ли управлять с телефона?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              Да. Шкаф управления подключается к локальной сети по Ethernet, доступ к веб-интерфейсу — с любого устройства внутри сети. Для удалённого мониторинга поставляем VPN-модуль с защищённым каналом до сервера VIRSTON.
-            </p>
-          </details>
-          <details class="group border-b hairline-strong">
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Сколько занимает монтаж?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              Терраса до 200 м² — 2—3 дня вместе с пусконаладкой. Цех 2000 м² — 1—2 недели. Покрасочный участок с интеграцией в АСУ ТП — от 3 недель. Сроки фиксируются в договоре и привязываются к графику остановок производства.
-            </p>
-          </details>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- ===== FORM ===== -->
-<section id="form" class="s bg-paper">
+<section id="form" class="s bg-ink text-white form-dark">
   <div class="container-x">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
       <div class="lg:col-span-5">
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 05 / Заявка на расчёт</span>
+          <span class="label-eyebrow">№ 04 / Заявка на расчёт</span>
         </div>
         <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Расчёт системы<br/>под вашу задачу</h2>
         <p class="text-[16px] text-steel mt-6 max-w-[440px] leading-[1.55]">
