@@ -324,7 +324,31 @@
   .prj-arrow.right { right:-24px; }
   .prj-arrow:hover { background:#E62B53; border-color:#E62B53; }
   .prj-arrow.is-disabled { opacity:.35; pointer-events:none; }
-  @media (max-width:1099px) { .prj-arrow.left { left:8px; } .prj-arrow.right { right:8px; } }</style>
+  @media (max-width:1099px) { .prj-arrow.left { left:8px; } .prj-arrow.right { right:8px; } }  /* ── Карточки применения: кнопка Проекты внизу ── */
+  .app-card { display:flex; flex-direction:column; }
+  .app-btn { margin-top:auto; padding-top:16px; }
+  .app-btn .btn-primary { align-self:flex-start; }  /* ── Заявка: секция чёрная, форма белая ── */
+  #form.form-dark { background:#0E0E10; border-top:1px solid rgba(255,255,255,.12); }
+  #form.form-dark h2, #form.form-dark .display { color:#fff; }
+  #form.form-dark p { color:rgba(255,255,255,.72); }
+  #form.form-dark .mono, #form.form-dark .label-eyebrow,
+  #form.form-dark [class*="text-steel"], #form.form-dark [class*="text-mute"] { color:rgba(255,255,255,.55); }
+  #form.form-dark a { color:#fff; }
+  #form.form-dark a.btn-primary { color:#fff; }
+  #form.form-dark [class~="bg-white"], #form.form-dark [class*="bg-card"] {
+    background:#fff !important; border-color:rgba(14,14,16,.12) !important;
+    border-left-color:#E62B53 !important; }
+  #form.form-dark [class~="bg-white"] p, #form.form-dark [class*="bg-card"] p { color:#5B5C61; }
+  #form.form-dark label { color:#5B5C61; }
+  #form.form-dark input, #form.form-dark select, #form.form-dark textarea {
+    background-color:#F8F8F6; border-color:rgba(14,14,16,.16); color:#0E0E10; }
+  #form.form-dark input::placeholder, #form.form-dark textarea::placeholder { color:#9A9B9F; }
+  #form.form-dark input:focus, #form.form-dark select:focus, #form.form-dark textarea:focus {
+    border-color:#E62B53; background-color:#fff; }
+  #form.form-dark select {
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230E0E10' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 16px center; background-size:12px 8px; }
+  #form.form-dark select option { color:#0E0E10; background:#fff; }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -496,35 +520,41 @@
         <div class="app-num">01 / Деревообработка</div>
         <div class="app-title">Древесная пыль на производстве</div>
         <p class="app-desc">Сухой воздух поднимает мелкую пыль над станками, а статика притягивает её к заготовке и лаку. Удержание RH 55—65% связывает пыль и снимает заряд — меньше брака и уборок.</p>
+          <div class="app-btn"><a class="btn-primary !text-[14px]" href="proekty.html">Проекты <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a></div>
       </article>
       <article class="app-card">
         <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/uvlag/tkach.png" alt="Ткацкий цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
         <div class="app-num">02 / Текстиль</div>
         <div class="app-title">Обрывность нити и пух</div>
         <p class="app-desc">При RH ниже 45% волокно становится хрупким: обрывы на станках, пух и статика в цехе. RH 60—75% возвращает волокну эластичность и снижает простои.</p>
+          <div class="app-btn"><a class="btn-primary !text-[14px]" href="proekty.html">Проекты <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a></div>
       </article>
       <article class="app-card">
         <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/uvlag/warehouse.png" alt="Ткацкий цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
         <div class="app-num">03 / Теплицы</div>
         <div class="app-title">Микроклимат для рассады</div>
         <p class="app-desc">Без контроля влажности рассада теряет тургор, рост замедляется. Туман держит стабильные RH 70—85% и одновременно снижает температуру под кровлей на 4—7 °C.</p>
+          <div class="app-btn"><a class="btn-primary !text-[14px]" href="proekty.html">Проекты <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a></div>
       </article>
       <article class="app-card">
                 <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/uvlag/lab.png" alt="Ткацкий цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
         <div class="app-num">04 / Лаборатории</div>
         <div class="app-title">Точность измерений</div>
         <p class="app-desc">Пробы и реактивы меняют свойства при скачках влажности, оборудование дрейфует. Точное удержание RH 45—55% сохраняет воспроизводимость результатов.</p>
+          <div class="app-btn"><a class="btn-primary !text-[14px]" href="proekty.html">Проекты <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a></div>
       </article>
       <article class="app-card">
         <div class="app-photo" data-ph="Фото · Типографии"><img src="assets/uvlag/print.png" alt="Печатный цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
         <div class="app-num">05 / Типографии</div>
         <div class="app-title">Коробление листа и статика</div>
         <p class="app-desc">Сухая бумага коробится, застревает в приводе и копит заряд на ламинации. RH 50—60% держит лист плоским, а совмещение красок — стабильным по всему тиражу.</p>
+          <div class="app-btn"><a class="btn-primary !text-[14px]" href="proekty.html">Проекты <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a></div>
       </article>
       <article class="app-card">
 <div class="app-photo" data-ph="Фото · Типографии"><img src="assets/uvlag/tkan.png" alt="Печатный цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>        <div class="app-num">06 / Производственные участки</div>
         <div class="app-title">Пыль и перегрев</div>
         <p class="app-desc">Мелкая пыль висит в воздухе цеха, летом температура превышает норму. Туман связывает пыль и охлаждает воздух на 5—8 °C — без луж на полу и оборудовании.</p>
+          <div class="app-btn"><a class="btn-primary !text-[14px]" href="proekty.html">Проекты <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a></div>
       </article>
     </div>
   </div>
@@ -723,7 +753,7 @@
           <span class="brand-bar w-6 h-[2px]"></span>
           <span class="label-eyebrow">№ 05 / Видео работы системы увлажнения</span>
         </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Система<br/>в работе<br/>на объекте</h2>
+        
       </div>
       <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
         <p class="text-[17px] text-steel leading-[1.55] max-w-[520px]">
@@ -733,7 +763,7 @@
     </div>
 
     <div class="bg-white border hairline-strong p-2 md:p-3">
-      <div class="aspect-video w-full overflow-hidden">
+      <div class="aspect-video w-full overflow-hidden" style="width:50%;max-width:100%;margin:0 auto;background:transparent;border:0;box-shadow:none;">
         <iframe
           class="w-full h-full"
           src="https://vkvideo.ru/video_ext.php?oid=-239616698&id=456239019&hd=2"
@@ -751,77 +781,16 @@
 
 
 <!-- ===== FAQ ===== -->
-<section class="s bg-card border-y hairline">
-  <div class="container-x">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-      <div class="lg:col-span-4">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 06 / Частые вопросы</span>
-        </div>
-        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Что обычно<br/>спрашивают</h2>
-      </div>
-      <div class="lg:col-span-8">
-        <div class="border-t hairline-strong">
-          <details class="group border-b hairline-strong" open>
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Будут ли лужи на полу?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              Нет. Капля 10—15 мкм испаряется в воздухе за доли секунды — на пол не долетает. Это и есть отличие тумана высокого давления от спрея низкого давления, где капля 200—500 мкм оседает на горизонтальные поверхности.
-            </p>
-          </details>
-          <details class="group border-b hairline-strong">
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Какая вода подходит?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              Городская водопроводная вода после водоподготовки (обратный осмос + УФ). Это входит в стандартный комплект. На жёсткой воде без подготовки форсунки и сам цех быстро покрываются солевым налётом.
-            </p>
-          </details>
-          <details class="group border-b hairline-strong">
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Сколько стоит увлажнение цеха 1500 м²?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              Ориентир — от 1.8 до 3.5 млн руб. за «коробку» (насос, шкаф, магистраль, форсунки, водоподготовка). Точная сумма — после обследования объекта: важны высоты, кратность воздухообмена, целевая RH, наличие пара, тип материала.
-            </p>
-          </details>
-          <details class="group border-b hairline-strong">
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Как часто менять форсунки?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              При наличии водоподготовки — ресурс форсунки 18—36 месяцев. На сервисном обслуживании ведём журнал ресурса по каждой зоне, плановая замена — в составе ТО без остановки производства.
-            </p>
-          </details>
-          <details class="group border-b hairline-strong">
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">А если уже есть приточка с пароувлажнением?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              Систему адиабатического увлажнения VIRSTON можно встроить в существующий канал приточки или работать «в объём» цеха параллельно. Часто это позволяет вывести из эксплуатации энергоёмкий парогенератор и сэкономить на счёте за электричество.
-            </p>
-          </details>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- ===== FORM ===== -->
-<section id="form" class="s bg-paper">
+<section id="form" class="s bg-ink text-white form-dark">
   <div class="container-x">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
       <div class="lg:col-span-5">
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 07 / Заявка на расчёт</span>
+          <span class="label-eyebrow">№ 06 / Заявка на расчёт</span>
         </div>
         <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Расчёт системы<br/>под вашу задачу</h2>
         <p class="text-[16px] text-steel mt-6 max-w-[440px] leading-[1.55]">
