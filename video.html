@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Видео — VIRSTON</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      fontFamily: { sans: ['Inter','sans-serif'], display: ['Manrope','Inter','sans-serif'], mono: ['"JetBrains Mono"','ui-monospace','monospace'] },
+      colors: { ink:'#0E0E10', paper:'#FAFAF7', card:'#F2F1EC', steel:'#5B5C61', mute:'#8C8D92', brand:{DEFAULT:'#E62B53',deep:'#B81C3F'} },
+    } },
+  };
+</script>
+<style>
+  :root { --brand:#E62B53; --brand-deep:#B81C3F; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Inter',sans-serif; background:#FAFAF7; color:#0E0E10; }
+  .display { font-family:'Manrope',sans-serif; letter-spacing:-0.03em; line-height:1; font-weight:700; }
+  .mono { font-family:'JetBrains Mono', ui-monospace, monospace; }
+  .num { font-feature-settings:"tnum" 1, "lnum" 1; }
+  .grid-12 { display:grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap:24px; }
+  .container-x { max-width:1440px; margin-inline:auto; padding-inline:32px; }
+  @media (max-width:768px){ .container-x{ padding-inline:20px; } }
+  .hairline { border-color: rgba(14,14,16,.12); }
+  .hairline-strong { border-color: rgba(14,14,16,.22); }
+  .label-eyebrow { font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#5B5C61; }
+  .brand-bar { background: var(--brand); }
+  .brand-text { color: var(--brand); }
+  section.s { padding-top: 100px; padding-bottom: 100px; }
+  @media (max-width:900px){ section.s { padding-top:64px; padding-bottom:64px; } }
+  .btn-primary { background: var(--brand); color:white; padding:14px 22px; font-weight:600; font-size:14px; display:inline-flex; align-items:center; gap:10px; border:1px solid var(--brand); }
+  .btn-primary:hover { background: var(--brand-deep); border-color: var(--brand-deep); }
+  .btn-secondary { background:transparent; color:#0E0E10; padding:13px 21px; font-weight:600; font-size:14px; display:inline-flex; align-items:center; gap:10px; border:1px solid rgba(14,14,16,.25); }
+  .btn-secondary:hover { background:#0E0E10; color:white; border-color:#0E0E10; }
+  .stickychip { position:fixed; right:24px; bottom:24px; z-index:60; background:var(--brand); color:white; border-radius:999px; padding:12px 18px 12px 14px; font:600 14px Inter; box-shadow: 0 12px 30px -10px rgba(230,43,83,.6), 0 2px 6px rgba(0,0,0,.18); display:inline-flex; align-items:center; gap:10px; }
+  .photo-zoom img { transition: transform .8s ease; }
+  .photo-zoom:hover img { transform: scale(1.04); }
+  .dot-rule { background-image: linear-gradient(90deg, rgba(14,14,16,.4) 0 4px, transparent 4px 10px); background-repeat: repeat-x; background-size: 10px 1px; height:1px; }
+  .chip { padding:8px 14px; font:600 12px Inter; letter-spacing:.04em; text-transform:uppercase; border:1px solid rgba(14,14,16,.18); background:white; cursor:pointer; transition: all .15s; display:inline-flex; align-items:center; gap:8px; }
+  .chip:hover { border-color:#0E0E10; }
+  .chip.is-active { background:#0E0E10; color:white; border-color:#0E0E10; }
+  .chip .dot { width:6px; height:6px; border-radius:999px; background:var(--brand); }
+  .proj-card { background:white; border:1px solid rgba(14,14,16,.12); transition: all .2s; }
+  .proj-card:hover { border-color:#0E0E10; }
+  .filter-row { display:flex; flex-wrap:wrap; gap:8px; }
+
+  /* ── Nav hover dropdown ─────────────────────────────── */
+  .nav-dropdown { position:relative; }
+  .nav-dropdown-toggle { display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:500; font-size:14px; color:rgba(14,14,16,0.85); background:none; border:none; padding:0; font-family:inherit; position:relative; padding-bottom:2px; }
+  .nav-dropdown-toggle::after { content:''; position:absolute; left:0; bottom:-2px; width:0; height:2px; background:var(--brand,#E62B53); transition:width 0.25s ease; }
+  .nav-dropdown:hover .nav-dropdown-toggle::after { width:100%; }
+  .nav-dropdown-menu { display:none; position:absolute; left:0; top:calc(100% + 8px); z-index:50; background:white; border:0.5px solid rgba(14,14,16,0.12); box-shadow:0 12px 40px -8px rgba(14,14,16,0.18); padding:24px; min-width:460px; grid-template-columns:1fr 1fr; gap:16px 24px; }
+  .nav-dropdown-menu.open { display:grid; }
+  .nav-dropdown-menu a { display:block; text-decoration:none; }
+  .nav-dropdown-menu a:hover .dditem-title { color:var(--brand,#E62B53); }
+  .dditem-num { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:#8C8D92; }
+  .dditem-title { font-weight:600; color:#0E0E10; margin-top:2px; font-size:14px; }
+  .dditem-sub { font-size:12px; color:#5B5C61; margin-top:2px; }
+  .nav-dropdown-single { position:relative; }
+  .nav-dropdown-single > a { position:relative; padding-bottom:2px; }
+  .nav-dropdown-single > a::after { content:''; position:absolute; left:0; bottom:-2px; width:0; height:2px; background:var(--brand,#E62B53); transition:width 0.25s ease; }
+  .nav-dropdown-single:hover > a::after { width:100%; }
+  .nav-dropdown-single-menu { display:none; position:absolute; left:0; top:calc(100% + 8px); z-index:50; background:white; border:0.5px solid rgba(14,14,16,0.12); box-shadow:0 12px 40px -8px rgba(14,14,16,0.18); padding:16px; min-width:300px; }
+  .nav-dropdown-single-menu.open { display:block; }
+  .nav-dropdown-single-menu a { display:flex; align-items:flex-start; gap:12px; padding:10px 12px; font-size:14px; color:#0E0E10; text-decoration:none; border-bottom:0.5px solid rgba(14,14,16,0.08); }
+  .nav-dropdown-single-menu a:last-child { border-bottom:none; }
+  .nav-dropdown-single-menu a:hover { background:#F2F1EC; }
+  .nav-dropdown-single-menu .ddi-num { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.15em; color:#8C8D92; flex-shrink:0; margin-top:2px; }
+  .nav-dropdown-single-menu .ddi-body .ddi-title { font-weight:600; color:#0E0E10; font-size:14px; }
+  .nav-dropdown-single-menu .ddi-body .ddi-sub { font-size:12px; color:#5B5C61; margin-top:1px; }
+  .nav-dropdown-single-menu a:hover .ddi-title { color:var(--brand); }
+  /* plain nav links */
+  .nav-plain-link { position:relative; text-decoration:none; color:rgba(14,14,16,0.85); font-weight:500; font-size:14px; padding-bottom:2px; }
+  .nav-plain-link::after { content:''; position:absolute; left:0; bottom:-2px; width:0; height:2px; background:var(--brand,#E62B53); transition:width 0.25s ease; }
+  .nav-plain-link:hover::after { width:100%; }
+  .nav-plain-link:hover { color:#0E0E10; }
+  .nav-plain-link.active::after { width:100%; }
+  .nav-dropdown-toggle::after { content:''; position:absolute; left:0; bottom:-2px; width:0; height:2px; background:var(--brand,#E62B53); transition:width 0.25s ease; }
+  .nav-dropdown:hover .nav-dropdown-toggle::after { width:100%; }
+  .nav-dropdown-toggle { position:relative; padding-bottom:2px; }
+  .nav-dropdown-single > a { position:relative; padding-bottom:2px; }
+  .nav-dropdown-single > a::after { content:''; position:absolute; left:0; bottom:-2px; width:0; height:2px; background:var(--brand,#E62B53); transition:width 0.25s ease; }
+  .nav-dropdown-single:hover > a::after { width:100%; }
+
+  .hero-shadow {
+    background: linear-gradient(90deg, rgba(14,14,16,.78) 0%, rgba(14,14,16,.55) 40%, rgba(14,14,16,.18) 80%, rgba(14,14,16,.05) 100%);
+  }
+  .hero-grain {
+    background-image: radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 3px 3px;
+    mix-blend-mode: overlay;
+  }
+
+  /* ── Mobile menu ─────────────────────────────────── */
+  .mob-menu-btn { display:none; flex-direction:column; justify-content:center; gap:5px; width:40px; height:40px; background:none; border:none; cursor:pointer; padding:8px; }
+  .mob-menu-btn span { display:block; width:24px; height:2px; background:#0E0E10; transition:all .25s; border-radius:2px; }
+  .mob-menu-btn.is-open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .mob-menu-btn.is-open span:nth-child(2) { opacity:0; }
+  .mob-menu-btn.is-open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+  @media (max-width:1023px) {
+    .mob-menu-btn { display:flex; }
+    .btn-primary-header { display:none !important; }
+  }
+  .mob-menu-overlay {
+    display:none !important; position:fixed; inset:0; top:72px; background:white; z-index:49;
+    flex-direction:column; overflow-y:auto;
+    border-top:1px solid rgba(14,14,16,.12);
+  }
+  .mob-menu-overlay.is-open { display:flex !important; }
+  .mob-menu-overlay a {
+    display:block; padding:16px 24px; font-size:17px; font-weight:500; color:#0E0E10;
+    text-decoration:none; border-bottom:1px solid rgba(14,14,16,.08);
+  }
+  .mob-menu-overlay a:hover { background:#F2F1EC; }
+  .mob-menu-overlay .mob-section {
+    padding:12px 24px 6px; font-family:'JetBrains Mono',monospace;
+    font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:#8C8D92;
+  }
+  .mob-menu-overlay .mob-cta {
+    margin:16px 24px; display:block; padding:14px 20px;
+    background:#E62B53; color:white !important; font-weight:600;
+    text-align:center; border-bottom:none !important;
+  }
+  .mob-menu-overlay .mob-cta:hover { background:#B81C3F !important; }
+  /* ── VIRSTON · hero proekty: первый экран в высоту viewport, без кейс-карточки ── */
+  :root { --above-h: 113px; } /* шапка 72px + светлая строка крошек ~41px */
+  html { scroll-padding-top: calc(var(--above-h) + 16px); }
+  html, body { overflow-x: clip; }
+  body { margin: 0; }
+  * { scrollbar-width: thin; scrollbar-color: #E62B53 #F2F1EC; }
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track { background: #F2F1EC; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#E62B53,#B81C3F); border: 3px solid #F2F1EC; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg,#FF4F74,#0E0E10); }
+  ::-webkit-scrollbar-corner { background: #F2F1EC; }
+  .hero-line { display: block; }
+  .hero-fit { display:flex; flex-direction:column; align-items:stretch; margin-top:0; width:100%; max-width:100%;
+    min-height:calc(100vh - var(--above-h)); min-height:calc(100svh - var(--above-h)); }
+  .hero-fit > * { width:100%; }
+  .hero-fit .hero-crumbs { display:none; }
+  .hero-fit .container-x { width:100%; max-width:1440px; margin-left:auto; margin-right:auto; }
+  .hero-top, .hero-body { max-width:1440px; }
+  .hero-shadow { background: linear-gradient(90deg, rgba(14,14,16,.88) 0%, rgba(14,14,16,.66) 38%, rgba(14,14,16,.22) 70%, rgba(14,14,16,.06) 100%); }
+  .hero-grain { background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size: 3px 3px; mix-blend-mode: overlay; }
+  .hero-bgimg { object-position:68% 50%; transform-origin:62% 38%; animation: heroDrift 26s ease-in-out infinite alternate; }
+  @keyframes heroDrift { from { transform: scale(1); } to { transform: scale(1.06); } }
+  .hero-top { padding-top:clamp(8px,1.4vh,20px); padding-bottom:clamp(4px,.9vh,10px); }
+  .hero-badges { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end; margin-left:auto; }
+  .hero-badges span { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.16em;
+    text-transform:uppercase; padding:4px 9px; border:1px solid rgba(255,255,255,.25); color:rgba(255,255,255,.75); }
+  .hero-badges .p0 { border-color:#E62B53; color:#FF4F74; background:rgba(230,43,83,.14); }
+
+  .hero-body { flex:1 1 auto; display:grid; grid-template-columns:minmax(0,1fr) auto;
+    gap:clamp(24px,3vw,56px); align-content:center; align-items:center; text-align:left;
+    padding-top:clamp(12px,2.6vh,46px); padding-bottom:clamp(12px,2.6vh,46px); }
+  .hero-body > * { margin-left:0; margin-right:0; }
+  .hero-copy { max-width:760px; }
+  .hero-eyebrow { margin-bottom:clamp(10px,1.8vh,26px); }
+  .hero-title { font-size:clamp(32px,calc(5vh + 1.2vw),76px); line-height:1.04; }
+  .hero-lead { max-width:640px; margin-top:clamp(12px,2.2vh,30px);
+    font-size:clamp(14px,calc(1.05vh + .6vw),18px); }
+  .hero-actions { margin-top:clamp(14px,2.4vh,34px); }
+
+  .hero-scroll { display:inline-flex; flex-direction:column; align-items:center; gap:12px;
+    align-self:end; justify-self:end; text-decoration:none; padding:6px 4px; }
+  .hero-scroll .hs-label { writing-mode:vertical-rl; text-orientation:mixed;
+    font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.22em; text-transform:uppercase;
+    color:rgba(255,255,255,.5); transition:color .2s; }
+  .hero-scroll .hs-line { position:relative; width:1px; height:clamp(48px,9vh,96px); overflow:hidden;
+    background:linear-gradient(180deg, rgba(255,255,255,.35), rgba(230,43,83,.9)); }
+  .hero-scroll .hs-line i { position:absolute; left:-1px; top:0; width:3px; height:14px; border-radius:2px;
+    background:#FF4F74; box-shadow:0 0 10px rgba(255,79,116,.9);
+    animation:hsRun 2.4s cubic-bezier(.4,0,.2,1) infinite; }
+  @keyframes hsRun { 0% { transform:translateY(-16px); opacity:0; } 25% { opacity:1; } 100% { transform:translateY(96px); opacity:0; } }
+  .hero-scroll .hs-arrow { font-size:16px; line-height:1; color:rgba(255,255,255,.6); transition:transform .2s, color .2s; }
+  .hero-scroll:hover .hs-label { color:#fff; }
+  .hero-scroll:hover .hs-arrow { color:#FF4F74; transform:translateY(4px); }
+  .hero-scroll:focus-visible { outline:2px solid #FF4F74; outline-offset:4px; }
+
+  .hero-metrics-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .hero-metric { padding-top:clamp(9px,1.7vh,26px); padding-bottom:clamp(9px,1.7vh,26px);
+    padding-left:clamp(12px,1.2vw,22px); padding-right:clamp(12px,1.2vw,22px);
+    border-top:1px solid rgba(255,255,255,.10); border-left:1px solid rgba(255,255,255,.10); }
+  .hero-metric:nth-child(odd) { border-left:0; }
+  .hero-metric:nth-child(-n+2) { border-top:0; }
+  .hero-metric:first-child { padding-left:0; }
+  .hero-metric .metric-l { font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.06em;
+    text-transform:uppercase; color:rgba(255,255,255,.55); }
+  .hero-metric .metric-num { font-size:clamp(26px,calc(3vh + .6vw),50px); }
+  .hero-metric .metric-cap { font-size:11.5px; color:rgba(255,255,255,.6); margin-top:4px; }
+
+  .hero-fit .rise { animation:heroRise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-fit .d1 { animation-delay:.05s; } .hero-fit .d2 { animation-delay:.12s; }
+  .hero-fit .d3 { animation-delay:.2s; }  .hero-fit .d4 { animation-delay:.28s; }
+  .hero-fit .d5 { animation-delay:.36s; } .hero-fit .d6 { animation-delay:.44s; }
+  @keyframes heroRise { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+
+  @media (min-width:768px) {
+    .hero-metrics-grid { grid-template-columns:repeat(5,minmax(0,1fr)); }
+    .hero-metric { border-top:0; }
+    .hero-metric:nth-child(odd) { border-left:1px solid rgba(255,255,255,.10); }
+    .hero-metric:first-child { border-left:0; padding-left:0; }
+    .hero-metric .metric-l { white-space:nowrap; }
+  }
+  @media (max-width:1099px) {
+    .hero-body { grid-template-columns:minmax(0,1fr); }
+    .hero-scroll { display:none; }
+  }
+  @media (min-width:768px) and (max-height:660px) {
+    .hero-top { padding-top:6px; padding-bottom:3px; }
+    .hero-body { padding-top:10px; padding-bottom:10px; gap:24px; }
+    .hero-eyebrow { margin-bottom:8px; }
+    .hero-title { font-size:clamp(26px,calc(3.8vh + .9vw),48px); }
+    .hero-lead { margin-top:10px; font-size:14px; }
+    .hero-actions { margin-top:12px; }
+    .hero-metric { padding-top:8px; padding-bottom:8px; }
+    .hero-metric .metric-num { font-size:26px; }
+    .hero-scroll .hs-line { height:48px; }
+  }
+  @media (max-width:767px) {
+    .hero-fit { min-height:0; }
+    .hero-body { padding-top:40px; padding-bottom:48px; align-content:start; }
+    .hero-title { font-size:clamp(26px,7vw,40px); }
+    .hero-lead { font-size:15px; }
+    .hero-line { white-space:normal; }
+    .hero-badges { justify-content:flex-start; }
+    .hero-metric .metric-num { font-size:26px; }
+  }
+  @media (max-height:560px) { .hero-fit { min-height:0; } }
+  @media (prefers-reduced-motion:reduce) {
+    .hero-bgimg { animation:none; }
+    .hero-fit .rise { animation:none; }
+    .hero-scroll .hs-line i { animation:none; opacity:1; transform:translateY(40px); }
+  }
+  /* ── Белая кнопка hero ── */
+  .btn-white { display:inline-flex; align-items:center; gap:10px; background:#fff; color:#0E0E10;
+    border:1px solid #fff; padding:16px 22px; font-family:'Manrope',sans-serif; font-weight:700;
+    font-size:14px; letter-spacing:.02em; text-decoration:none; transition:background .15s, border-color .15s, color .15s; }
+  .btn-white:hover { background:#E62B53; border-color:#E62B53; color:#fff; }
+  .btn-white svg { flex-shrink:0; }
+
+  /* ── Единая форма: поля в прямоугольниках, как на главной ── */
+  #form label { display:block; font-family:'JetBrains Mono',monospace; font-size:11px;
+    letter-spacing:.14em; text-transform:uppercase; color:#5B5C61; margin:0 0 8px; }
+  #form input, #form select, #form textarea { display:block; width:100%;
+    background:#F8F8F6; border:1px solid rgba(14,14,16,.16); border-radius:0;
+    padding:15px 16px; font-family:'Inter',sans-serif; font-size:15px; color:#0E0E10;
+    outline:none; transition:border-color .15s, background .15s; }
+  #form input::placeholder, #form textarea::placeholder { color:#9A9B9F; }
+  #form input:focus, #form select:focus, #form textarea:focus { border-color:#E62B53; background:#fff; }
+  #form textarea { min-height:120px; resize:vertical; }
+  #form select { appearance:none; -webkit-appearance:none; cursor:pointer; padding-right:44px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230E0E10' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 16px center; background-size:12px 8px; }
+  #form select option { color:#0E0E10; background:#fff; }
+
+  /* ── Заявка: секция чёрная, форма белая ── */
+  #form.form-dark { background:#0E0E10; border-top:1px solid rgba(255,255,255,.12); }
+  #form.form-dark h2, #form.form-dark .display { color:#fff; }
+  #form.form-dark p { color:rgba(255,255,255,.72); }
+  #form.form-dark .mono, #form.form-dark .label-eyebrow,
+  #form.form-dark [class*="text-steel"], #form.form-dark [class*="text-mute"] { color:rgba(255,255,255,.55); }
+  #form.form-dark a { color:#fff; }
+  #form.form-dark a.btn-primary { color:#fff; }
+  #form.form-dark [class~="bg-white"], #form.form-dark [class*="bg-card"] {
+    background:#fff !important; border-color:rgba(14,14,16,.12) !important;
+    border-left-color:#E62B53 !important; }
+  #form.form-dark [class~="bg-white"] p, #form.form-dark [class*="bg-card"] p { color:#5B5C61; }
+  #form.form-dark label { color:#5B5C61; }
+  #form.form-dark input, #form.form-dark select, #form.form-dark textarea {
+    background-color:#F8F8F6; border-color:rgba(14,14,16,.16); color:#0E0E10; }
+  #form.form-dark input::placeholder, #form.form-dark textarea::placeholder { color:#9A9B9F; }
+  #form.form-dark input:focus, #form.form-dark select:focus, #form.form-dark textarea:focus {
+    border-color:#E62B53; background-color:#fff; }
+  #form.form-dark select {
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230E0E10' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 16px center; background-size:12px 8px; }
+  #form.form-dark select option { color:#0E0E10; background:#fff; }  /* ── Видео-страница: метрики, фильтр, карточки с видео ── */
+  .vmetrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:clamp(16px,2vw,32px); padding:22px clamp(20px,3vw,32px); }
+  .vm .l { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.18em;
+    text-transform:uppercase; color:rgba(255,255,255,.5); }
+  .vm .v { font-family:'Manrope',sans-serif; font-weight:700; font-size:18px;
+    color:#fff; margin-top:6px; line-height:1.25; }
+  .vm .c { font-size:12px; color:rgba(255,255,255,.6); margin-top:4px; }
+  .vback { font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+    color:#0E0E10; text-decoration:none; border-bottom:1px solid rgba(14,14,16,.4); padding-bottom:2px; }
+  .vback:hover { color:#E62B53; border-color:#E62B53; }
+  .vbtn { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; padding:10px 16px; border:1px solid rgba(14,14,16,.2);
+    background:#fff; color:#0E0E10; cursor:pointer; transition:.15s; }
+  .vbtn.on { background:#0E0E10; color:#fff; border-color:#0E0E10; }
+  .vbtn:hover:not(.on) { border-color:#E62B53; color:#E62B53; }
+  .vgrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,2vw,30px); }
+  .vcard { background:#fff; border:1px solid rgba(14,14,16,.1); display:flex; flex-direction:column; }
+  .vframe { position:relative; aspect-ratio:16/9; display:flex; align-items:center;
+    justify-content:center; text-decoration:none;
+    background:repeating-linear-gradient(135deg,#232329 0 18px,#1B1B21 18px 36px); }
+  .vplay { width:56px; height:56px; border-radius:50%; background:#fff; color:#E62B53;
+    display:flex; align-items:center; justify-content:center; transition:transform .2s; }
+  .vframe:hover .vplay { transform:scale(1.08); }
+  .vdur { position:absolute; right:10px; bottom:10px; background:rgba(14,14,16,.75); color:#fff;
+    font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.1em; padding:4px 8px; }
+  .vbody { padding:16px 18px 18px; display:flex; flex-direction:column; gap:6px; }
+  .vtop { display:flex; justify-content:space-between; gap:10px;
+    font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.16em; text-transform:uppercase; }
+  .vtop .loc { color:#8C8D92; }
+  .vtop .tag { color:#E62B53; }
+  .vname { font-family:'Manrope',sans-serif; font-weight:700; font-size:18px;
+    letter-spacing:-.02em; color:#0E0E10; line-height:1.2; }
+  .vdesc { font-size:13px; color:#5B5C61; line-height:1.55; }
+  .vempty { padding:40px 0; font-size:14px; color:#5B5C61; }
+  @media (max-width:1023px) {
+    .vgrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .vmetrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+  @media (max-width:639px) {
+    .vgrid { grid-template-columns:1fr; }
+    .vmetrics { grid-template-columns:1fr; }
+  }</style>
+  <link rel="stylesheet" href="assets/shared/topbar.css" />
+</head>
+<body class="antialiased">
+
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-paper/95 backdrop-blur border-b hairline">
+  <div class="container-x flex items-center justify-between h-[72px]">
+    <a href="index.html" class="flex items-center gap-3">
+      <img src="assets/shared/logo.png" alt="VIRSTON" class="h-7 w-auto" />
+      <span class="hidden lg:block mono text-[11px] tracking-[0.18em] text-steel uppercase border-l hairline pl-3 ml-1">Системы высокого давления</span>
+    </a>
+        <nav class="hidden lg:flex items-center gap-7 text-[14px] font-medium text-ink/85">
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle">Решения <svg width="10" height="10" viewBox="0 0 10 10" class="opacity-60"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+        <div class="nav-dropdown-menu" style="min-width:560px;grid-template-columns:1fr 1fr;">
+          <a href="pylepodavlenie.html"><div class="dditem-num">01</div><div class="dditem-title">Системы пылеподавления</div><div class="dditem-sub">Форсуночные · пушки до 60 м</div></a>
+          <a href="uvlazhnenie.html"><div class="dditem-num">02</div><div class="dditem-title">Системы увлажнения</div><div class="dditem-sub">70–100 Бар, капля 5 мкм</div></a>
+          <a href="dezbariers.html"><div class="dditem-num">03</div><div class="dditem-title">Дезинфекционные барьеры</div><div class="dditem-sub">Арочные, 16 форсунок</div></a>
+          <a href="ohlazhdenie.html"><div class="dditem-num">04</div><div class="dditem-title">Системы охлаждения для автопрома</div><div class="dditem-sub">Адиабатическое, −5…−15 °C</div></a>
+          <a href="osushenie.html"><div class="dditem-num">05</div><div class="dditem-title">Системы осушения</div><div class="dditem-sub">Контроль влажности воздуха</div></a>
+          <a href="monitoring.html"><div class="dditem-num">06</div><div class="dditem-title">Автоматизированный мониторинг</div><div class="dditem-sub">АСУ ТП, SCADA интеграция</div></a>
+        </div>
+      </div>
+      <a href="proekty.html" class="nav-plain-link">Проекты</a>
+<a href="video.html" class="nav-plain-link active">Видео</a>
+<a href="o-kompanii.html" class="nav-plain-link">О компании</a>
+<a href="servis.html" class="nav-plain-link">Сервис</a>
+      <a href="kontakty.html" class="nav-plain-link">Контакты</a>
+    </nav>
+    <div class="flex items-center gap-3">
+
+      <a href="tel:+74991100080" class="btn-primary btn-primary-header text-[13px] !py-2.5 !px-4">+7 (499) 110-00-80</a>
+    </div>
+    <!-- Hamburger button — mobile only -->
+    <button id="mobMenuBtn" class="mob-menu-btn lg:hidden" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile menu overlay -->
+<div id="mobMenuOverlay" class="mob-menu-overlay">
+  <div class="mob-section">Решения</div>
+  <a href="pylepodavlenie.html">Системы пылеподавления</a>
+  <a href="uvlazhnenie.html">Системы увлажнения</a>
+  <a href="dezbariers.html">Дезинфекционные барьеры</a>
+  <a href="ohlazhdenie.html">Системы охлаждения для автопрома</a>
+  <a href="osushenie.html">Системы осушения</a>
+  <a href="monitoring.html">Автоматизированный мониторинг</a>
+  <div class="mob-section">Компания</div>
+  <a href="o-kompanii.html">О компании</a>
+  <a href="proekty.html">Проекты</a>
+  <a href="servis.html">Сервис</a>
+  <a href="kontakty.html">Контакты</a>
+  <a href="index.html#form" class="mob-cta">Получить расчёт →</a>
+</div>
+
+<div class="bg-paper border-b hairline">
+  <div class="container-x py-3 flex items-center gap-2 mono text-[11px] tracking-[.15em] uppercase text-mute">
+    <a href="index.html" class="hover:text-ink">Главная</a><span>›</span>
+    <span class="text-ink">Видео</span>
+  </div>
+</div>
+
+<!-- ===== HERO · ПРОЕКТЫ ===== -->
+<!-- ===== ВИДЕО · HERO ===== -->
+<section class="hero-fit relative bg-ink text-white overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="assets/index/spray-mine.png" alt="" class="hero-bgimg absolute inset-0 w-full h-full object-cover" />
+    <div class="absolute inset-0 hero-shadow"></div>
+    <div class="absolute inset-0 hero-grain"></div>
+  </div>
+
+  <div class="hero-top relative container-x flex items-center justify-between gap-4 flex-wrap text-white/70 mono text-[11px] tracking-[.2em] uppercase">
+    <span class="rise d1">Index · 2008—2026 · видео с объектов</span>
+    <div class="hero-badges rise d1">
+      <span class="p0">RU · BY · KZ</span>
+    </div>
+  </div>
+
+  <div class="hero-body relative container-x">
+    <div class="hero-copy">
+      <div class="hero-eyebrow flex items-center gap-3 rise d2">
+        <span class="brand-bar w-9 h-[3px]"></span>
+        <span class="mono text-[11px] tracking-[.2em] uppercase text-white/85">Реальные ролики · с 2008</span>
+      </div>
+      <h1 class="hero-title display text-white rise d2">Видео VIRSTON.<br/>Реальная работа систем</h1>
+      <p class="hero-lead text-white/80 leading-[1.55] rise d3">
+        Короткие ролики с реальных объектов: пуск, рабочий цикл, полевые условия. Подборка ниже фильтруется по направлению, как в плейлисте проектов.
+      </p>
+      <div class="hero-actions flex flex-wrap items-center gap-3 rise d4">
+        <a href="index.html#form" class="btn-primary !text-[14px]">
+          Получить расчёт
+          <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
+        </a>
+        <a href="proekty.html" class="btn-white">К проектам →</a>
+      </div>
+    </div>
+
+    <a href="#videos" class="hero-scroll rise d5" aria-label="Перейти к подборке проектов">
+      <span class="hs-label">Подборка · 8 роликов</span>
+      <span class="hs-line"><i></i></span>
+      <span class="hs-arrow">↓</span>
+    </a>
+  </div>
+
+  <div class="relative border-t border-white/15 bg-ink/85 backdrop-blur-sm rise d6">
+    <div class="container-x hero-metrics-grid">
+      <div class="hero-metric">
+        <div class="metric-l">[01] Пылеподавление</div>
+        <div class="metric-num display num mt-1 leading-none">35<span class="brand-text text-[20px] align-top ml-1">+</span></div>
+        <div class="metric-cap">объектов направления</div>
+      </div>
+      <div class="hero-metric">
+        <div class="metric-l">[02] Увлажнение</div>
+        <div class="metric-num display num mt-1 leading-none">30<span class="brand-text text-[20px] align-top ml-1">+</span></div>
+        <div class="metric-cap">цехов и производств</div>
+      </div>
+      <div class="hero-metric">
+        <div class="metric-l">[03] Охлаждение</div>
+        <div class="metric-num display num mt-1 leading-none">25<span class="brand-text text-[20px] align-top ml-1">+</span></div>
+        <div class="metric-cap">промышленности и HoReCa</div>
+      </div>
+      <div class="hero-metric">
+        <div class="metric-l">[04] Дезбарьеры</div>
+        <div class="metric-num display num mt-1 leading-none">22<span class="brand-text text-[20px] align-top ml-1">+</span></div>
+        <div class="metric-cap">КПП и санзоны</div>
+      </div>
+      <div class="hero-metric">
+        <div class="metric-l">[05] Прочее</div>
+        <div class="metric-num display num mt-1 leading-none">8<span class="brand-text text-[20px] align-top ml-1">+</span></div>
+        <div class="metric-cap">в каталоге 25 из 120+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ВИДЕО · МЕТРИКИ ===== -->
+
+
+<!-- ===== ВИДЕО · КАТАЛОГ ===== -->
+<section class="s bg-card border-y hairline" id="videos">
+  <div class="container-x">
+    <div class="vtoolbar flex flex-wrap items-center gap-3 mb-8">
+      <button type="button" class="vbtn on" data-vdir="all">Направления</button>
+      <button type="button" class="vbtn" data-vdir="dust">Пылеподавление</button>
+      <button type="button" class="vbtn" data-vdir="humid">Увлажнение</button>
+      <button type="button" class="vbtn" data-vdir="cool">Охлаждение</button>
+      <button type="button" class="vbtn" data-vdir="dez">Дезбарьеры</button>
+    </div>
+
+    <div class="vgrid">
+      <article class="vcard" data-vdir="dust">
+        <a class="vframe" href="https://vk.com/virston" target="_blank" rel="noopener" aria-label="Смотреть видео">
+          <span class="vplay"><svg width="20" height="20" viewBox="0 0 22 22"><path d="M7 4l12 7-12 7V4z" fill="currentColor"/></svg></span>
+          <span class="vdur">01:12</span>
+        </a>
+        <div class="vbody">
+          <div class="vtop"><span class="loc">2023 · Тамань</span><span class="tag">Порт</span></div>
+          <div class="vname">ОТЭКО-Портсервис: пушки на перегрузке серы</div>
+          <p class="vdesc">Стационарные и мобильные пушки S60 на перегрузке. Контроль концентрации после пуска системы.</p>
+        </div>
+      </article>
+      <article class="vcard" data-vdir="dust">
+        <a class="vframe" href="https://vk.com/virston" target="_blank" rel="noopener" aria-label="Смотреть видео">
+          <span class="vplay"><svg width="20" height="20" viewBox="0 0 22 22"><path d="M7 4l12 7-12 7V4z" fill="currentColor"/></svg></span>
+          <span class="vdur">00:58</span>
+        </a>
+        <div class="vbody">
+          <div class="vtop"><span class="loc">2022 · Магнитогорск</span><span class="tag">Металлургия</span></div>
+          <div class="vname">ММК: пушки S60 на участках передела</div>
+          <p class="vdesc">Запуск пушек на перегрузке сырья. Снижение PM10 ~85% по данным замеров на границе санзоны.</p>
+        </div>
+      </article>
+      <article class="vcard" data-vdir="humid">
+        <a class="vframe" href="https://vk.com/virston" target="_blank" rel="noopener" aria-label="Смотреть видео">
+          <span class="vplay"><svg width="20" height="20" viewBox="0 0 22 22"><path d="M7 4l12 7-12 7V4z" fill="currentColor"/></svg></span>
+          <span class="vdur">01:34</span>
+        </a>
+        <div class="vbody">
+          <div class="vtop"><span class="loc">· Молодечно, BY</span><span class="tag">Деревообработка</span></div>
+          <div class="vname">МолодечноМебель: туман над шлифовкой</div>
+          <p class="vdesc">Стационарная форсуночная система, зоны RH 58—62%. Съёмка в рабочую смену, без постановки.</p>
+        </div>
+      </article>
+      <article class="vcard" data-vdir="humid">
+        <a class="vframe" href="https://vk.com/virston" target="_blank" rel="noopener" aria-label="Смотреть видео">
+          <span class="vplay"><svg width="20" height="20" viewBox="0 0 22 22"><path d="M7 4l12 7-12 7V4z" fill="currentColor"/></svg></span>
+          <span class="vdur">01:05</span>
+        </a>
+        <div class="vbody">
+          <div class="vtop"><span class="loc">· Витебск, BY</span><span class="tag">Текстиль</span></div>
+          <div class="vname">Льнокомбинат: удержание RH в прядильном цехе</div>
+          <p class="vdesc">RH 65—70%, снижение обрывности нити и статики. Кадры с ткацких станков и зон увлажнения.</p>
+        </div>
+      </article>
+      <article class="vcard" data-vdir="cool">
+        <a class="vframe" href="https://vk.com/virston" target="_blank" rel="noopener" aria-label="Смотреть видео">
+          <span class="vplay"><svg width="20" height="20" viewBox="0 0 22 22"><path d="M7 4l12 7-12 7V4z" fill="currentColor"/></svg></span>
+          <span class="vdur">02:10</span>
+        </a>
+        <div class="vbody">
+          <div class="vtop"><span class="loc">2015 · Калуга</span><span class="tag">Автопром</span></div>
+          <div class="vname">Volkswagen Group Rus: адиабатика над линией покраски</div>
+          <p class="vdesc">Удержание ΔT ~10°C и RH 55±5% летом. Съёмка над конвейером кузовов в рабочий такт линии.</p>
+        </div>
+      </article>
+      <article class="vcard" data-vdir="cool">
+        <a class="vframe" href="https://vk.com/virston" target="_blank" rel="noopener" aria-label="Смотреть видео">
+          <span class="vplay"><svg width="20" height="20" viewBox="0 0 22 22"><path d="M7 4l12 7-12 7V4z" fill="currentColor"/></svg></span>
+          <span class="vdur">01:47</span>
+        </a>
+        <div class="vbody">
+          <div class="vtop"><span class="loc">2015 · Сестрорецк</span><span class="tag">Автопром</span></div>
+          <div class="vname">Hyundai: охлаждение кузовов перед покраской</div>
+          <p class="vdesc">Адиабатическая система вместо кондиционирования цеха. Кадры производственного участка и постов.</p>
+        </div>
+      </article>
+      <article class="vcard" data-vdir="dez">
+        <a class="vframe" href="https://vk.com/virston" target="_blank" rel="noopener" aria-label="Смотреть видео">
+          <span class="vplay"><svg width="20" height="20" viewBox="0 0 22 22"><path d="M7 4l12 7-12 7V4z" fill="currentColor"/></svg></span>
+          <span class="vdur">02:26</span>
+        </a>
+        <div class="vbody">
+          <div class="vtop"><span class="loc">2018 · Хоргос, KZ</span><span class="tag">КПП</span></div>
+          <div class="vname">КПП «Нур Жолы»: цикл 5-портальной дезинфекции</div>
+          <p class="vdesc">Работа 24/7 при −30…+40°C. Полный цикл порталов на грузовом потоке без остановки транспорта.</p>
+        </div>
+      </article>
+      <article class="vcard" data-vdir="dez">
+        <a class="vframe" href="https://vk.com/virston" target="_blank" rel="noopener" aria-label="Смотреть видео">
+          <span class="vplay"><svg width="20" height="20" viewBox="0 0 22 22"><path d="M7 4l12 7-12 7V4z" fill="currentColor"/></svg></span>
+          <span class="vdur">00:49</span>
+        </a>
+        <div class="vbody">
+          <div class="vtop"><span class="loc">· Тамбовская обл.</span><span class="tag">Мясопереработка</span></div>
+          <div class="vname">Черкизово: цикл дезбарьера на въезде кластера</div>
+          <p class="vdesc">Тройная арка, раздельные линии сырья и готовой продукции. Проезд без остановки потока.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="vempty" id="vempty" style="display:none">
+      По этому направлению ролики ещё монтируются. Сбросьте фильтр или напишите — пришлём ссылку на нужный ролик лично.
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var bar = document.querySelector('.vtoolbar');
+  if (!bar) return;
+  var cards = document.querySelectorAll('.vcard');
+  var empty = document.getElementById('vempty');
+  function apply(dir) {
+    var shown = 0;
+    cards.forEach(function (c) {
+      var ok = (dir === 'all' || c.getAttribute('data-vdir') === dir);
+      c.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    if (empty) empty.style.display = shown ? 'none' : 'block';
+  }
+  bar.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('.vbtn') : null;
+    if (!b) return;
+    bar.querySelectorAll('.vbtn').forEach(function (x) { x.classList.remove('on'); });
+    b.classList.add('on');
+    apply(b.getAttribute('data-vdir'));
+  });
+  apply('all');
+})();
+</script><section id="form" class="s bg-ink text-white form-dark">
+  <div class="container-x">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-5">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="brand-bar w-6 h-[2px]"></span>
+          <span class="label-eyebrow">Рассчитать проект</span>
+        </div>
+        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Расчёт системы<br/>под вашу задачу</h2>
+        <p class="text-[16px] text-steel mt-6 max-w-[440px] leading-[1.55]">
+          Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня.
+        </p>
+
+        <div class="mt-10 border-t hairline pt-6" style="width: 600px">
+          <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">Или напрямую</div>
+          <a href="tel:+74991100080" class="display text-[28px] tracking-tighter block" style="font-size: 28px; width: 327px">+7 (499) 110-00-80</a>
+          <a href="tel:+79253010555" class="display mt-3 text-[28px] tracking-tighter block text-steel">+7 (925) 301-05-55</a>
+          <a href="mailto:info@virston.ru" class="text-[14px] text-ink mt-2 inline-block underline underline-offset-4">info@virston.ru</a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <form class="bg-white border hairline-strong p-8 border-l-4" style="border-left-color:var(--brand)" id="contactForm">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 field">
+            <div class="md:col-span-2">
+              <label>Тип системы</label>
+              <select name="task">
+                <option value="Пылеподавление">Пылеподавление</option>
+                <option value="Увлажнение">Увлажнение</option>
+                <option value="Охлаждение">Охлаждение</option>
+                <option value="Дезбарьер">Дезбарьер</option>
+                <option value="Сервис/ТО">Сервис / ТО</option>
+                <option value="Другое">Другое / не уверен</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label>Опишите объект и задачу</label>
+              <textarea rows="4" name="message" placeholder="Тип объекта, площадь, регион, сроки."></textarea>
+            </div>
+            <div>
+              <label>Имя и должность</label>
+              <input type="text" name="name" placeholder="Иван Петров, главный инженер" />
+            </div>
+            <div>
+              <label>Компания</label>
+              <input type="text" name="company" placeholder="ООО «…»" />
+            </div>
+            <div>
+              <label>Телефон *</label>
+              <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required />
+            </div>
+            <div>
+              <label>E-mail</label>
+              <input type="email" name="email" placeholder="i.petrov@company.ru" />
+            </div>
+          </div>
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-7 pt-6 border-t hairline">
+            <p class="text-[12px] text-mute leading-[1.55] max-w-[440px]">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных. ООО «Инновации и Технологии» — резидент РФ.</p>
+            <button type="submit" class="btn-primary self-start md:self-auto">Отправить заявку →</button>
+          </div>
+          <div id="thanks" class="hidden mt-5 p-4 bg-ink text-white">
+            <div class="display text-[18px] tracking-tighter">Принято. Спасибо.</div>
+            <p class="text-[13px] text-white/70 mt-1">Связь в течение рабочего дня. Если задача срочная — позвоните +7 (499) 110-00-80.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section><footer class="bg-ink text-white border-t border-white/10">
+  <div class="container-x py-20">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div class="md:col-span-4">
+        <img src="assets/shared/logo.png" alt="VIRSTON" class="h-8 w-auto" style="mix-blend-mode:screen" />
+        <p class="text-white/70 text-[14px] mt-6 max-w-[320px] leading-[1.6]">
+          Российский производитель промышленных систем высокого давления. Производство — Минск. Работаем с 2008 года.
+        </p>
+      </div>
+      <div class="md:col-span-2">
+        <div class="mono text-[10px] tracking-[.2em] uppercase text-white/45 mb-4">Решения</div>
+        <ul class="space-y-2.5 text-[14px] text-white/85">
+          <li><a class="hover:text-white" href="pylepodavlenie.html">Пылеподавление</a></li>
+          <li><a class="hover:text-white" href="uvlazhnenie.html">Увлажнение</a></li>
+          <li><a class="hover:text-white" href="ohlazhdenie.html">Охлаждение</a></li>
+          <li><a class="hover:text-white" href="dezbariers.html">Дезбарьеры</a></li>
+          <li><a class="hover:text-white" href="osushenie.html">Осушение</a></li>
+          <li><a class="hover:text-white" href="monitoring.html">Мониторинг</a></li>
+        </ul>
+      </div>
+      <div class="md:col-span-3">
+        <div class="mono text-[10px] tracking-[.2em] uppercase text-white/45 mb-4">Компания</div>
+        <ul class="space-y-2.5 text-[14px] text-white/85">
+          <li><a class="hover:text-white" href="o-kompanii.html">О компании</a></li>
+          <li><a class="brand-text" href="proekty.html">Проекты</a></li>
+          <li><a class="hover:text-white" href="servis.html">Сервис</a></li>
+          <li><a class="hover:text-white" href="kontakty.html">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="md:col-span-3">
+        <div class="mono text-[10px] tracking-[.2em] uppercase text-white/45 mb-4">Контакты — Россия</div>
+        <ul class="space-y-2 text-[14px] text-white/85">
+          <li><a href="tel:+78005000403">+7 (800) 500-04-03</a></li>
+          <li><a href="tel:+74991100080">+7 (499) 110-00-80</a></li>
+          <li><a href="mailto:info@virston.ru" class="underline underline-offset-2">info@virston.ru</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-16 pt-6 border-t border-white/15 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="text-white/55 text-[12px] mono tracking-wide">© 2008—2026 VIRSTON · ООО «Инновации и Технологии»</div>
+      <div class="flex items-center gap-5 text-[12px] text-white/55">
+        <a href="politika.html" class="hover:text-white">Политика обработки данных</a>
+        <a href="karta-sayta.html" class="hover:text-white">Карта сайта</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script>
+  let activeCat = 'all', activeGeo = 'all';
+  const grid = document.getElementById('grid');
+  const cards = grid.querySelectorAll('article');
+  const countEl = document.getElementById('count');
+  const emptyEl = document.getElementById('empty');
+
+  function applyFilters(){
+    let visible = 0;
+    cards.forEach(c => {
+      const okCat = activeCat==='all' || c.dataset.cat===activeCat;
+      const okGeo = activeGeo==='all' || c.dataset.geo===activeGeo;
+      const show = okCat && okGeo;
+      c.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    countEl.textContent = visible;
+    emptyEl.classList.toggle('hidden', visible>0);
+    grid.classList.toggle('hidden', visible===0);
+  }
+
+  function bindFilters(rootId, set){
+    const root = document.getElementById(rootId);
+    root.querySelectorAll('.chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        root.querySelectorAll('.chip').forEach(x=>x.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        set(btn);
+        applyFilters();
+      });
+    });
+  }
+  bindFilters('catFilters', (b)=>activeCat = b.dataset.cat);
+  bindFilters('geoFilters', (b)=>activeGeo = b.dataset.geo);
+
+  // Auto-activate filter from URL hash
+  setTimeout(function(){
+    var hash = window.location.hash.replace('#','');
+    if(hash && hash !== 'all'){
+      var btn = document.querySelector('#catFilters .chip[data-cat="' + hash + '"]');
+      if(btn){
+        btn.click();
+        var anchor = document.getElementById('filters-anchor');
+        if(anchor){ anchor.scrollIntoView({behavior:'smooth', block:'start'}); }
+      }
+    }
+  }, 0);
+
+
+  function resetFilters(){
+    activeCat='all'; activeGeo='all';
+    document.querySelectorAll('#catFilters .chip').forEach(x=>x.classList.toggle('is-active', x.dataset.cat==='all'));
+    document.querySelectorAll('#geoFilters .chip').forEach(x=>x.classList.toggle('is-active', x.dataset.geo==='all'));
+    applyFilters();
+  }
+  window.resetFilters = resetFilters;
+</script>
+
+<script>
+// Nav dropdown with delay
+(function(){
+  var DELAY = 300;
+  function initDropdown(wrap, menu) {
+    var timer = null;
+    function show() { clearTimeout(timer); menu.classList.add('open'); }
+    function hide() { timer = setTimeout(function(){ menu.classList.remove('open'); }, DELAY); }
+    wrap.addEventListener('mouseenter', show);
+    wrap.addEventListener('mouseleave', hide);
+    menu.addEventListener('mouseenter', show);
+    menu.addEventListener('mouseleave', hide);
+  }
+  document.querySelectorAll('.nav-dropdown').forEach(function(wrap){
+    var menu = wrap.querySelector('.nav-dropdown-menu');
+    if(menu) initDropdown(wrap, menu);
+  });
+  document.querySelectorAll('.nav-dropdown-single').forEach(function(wrap){
+    var menu = wrap.querySelector('.nav-dropdown-single-menu');
+    if(menu) initDropdown(wrap, menu);
+  });
+})();
+</script>
+<script>
+// Mobile menu
+(function(){
+  var btn = document.getElementById('mobMenuBtn');
+  var overlay = document.getElementById('mobMenuOverlay');
+  if (!btn || !overlay) return;
+  btn.addEventListener('click', function(){
+    btn.classList.toggle('is-open');
+    overlay.classList.toggle('is-open');
+    document.body.style.overflow = overlay.classList.contains('is-open') ? 'hidden' : '';
+  });
+  overlay.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      btn.classList.remove('is-open');
+      overlay.classList.remove('is-open');
+      document.body.style.overflow = '';
+    });
+  });
+})();
+</script>
+  <script src="assets/shared/topbar.js" defer></script>
+<script>
+/* proekty-toolbar-tidy */
+(function () {
+  function ready(fn) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+    else fn();
+  }
+  ready(function () {
+    var btns = document.querySelectorAll('button');
+    var i, t;
+    for (i = 0; i < btns.length; i++) {
+      t = (btns[i].textContent || '').replace(/\s+/g, ' ').trim();
+      if (t.indexOf('RU ·') === 0) {
+        var el = btns[i].parentElement;
+        while (el && el !== document.body) {
+          if (el.textContent.indexOf('Страна') > -1 && el.querySelectorAll('button').length >= 3) { el.style.display = 'none'; break; }
+          el = el.parentElement;
+        }
+        break;
+      }
+    }
+    var all = document.querySelectorAll('div,p,span');
+    for (i = 0; i < all.length; i++) {
+      t = (all[i].textContent || '').replace(/\s+/g, ' ').trim();
+      if (t.indexOf('Показано') === 0 && t.indexOf('проектов') > -1 && all[i].children.length <= 6) { all[i].style.display = 'none'; break; }
+    }
+    for (i = 0; i < btns.length; i++) {
+      t = (btns[i].textContent || '').replace(/\s+/g, ' ').trim();
+      if (t.indexOf('Пылеподавление') === 0) {
+        var bar = btns[i].parentElement, hop = 0;
+        while (bar && hop++ < 5 && bar.querySelectorAll('button').length < 4) bar = bar.parentElement;
+        if (!bar) break;
+        if (bar.parentElement) {
+          var nodes = bar.parentElement.querySelectorAll('*');
+          for (var q = 0; q < nodes.length; q++) {
+            if ((nodes[q].textContent || '').trim() === 'Направление' && nodes[q].children.length === 0) nodes[q].style.display = 'none';
+          }
+        }
+        var bb = bar.querySelectorAll('button');
+        for (var w = 0; w < bb.length; w++) {
+          var ct = (bb[w].textContent || '').replace(/\s+/g, ' ').replace(/·\s*\d+\s*$/, '').trim();
+          if (ct === 'Все') ct = 'НАПРАВЛЕНИЯ';
+          if (ct) bb[w].textContent = ct;
+        }
+        break;
+      }
+    }
+  });
+})();
+</script></body>
+</html>

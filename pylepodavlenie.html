@@ -342,7 +342,10 @@
   #form select { appearance:none; -webkit-appearance:none; cursor:pointer; padding-right:44px;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230E0E10' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
     background-repeat:no-repeat; background-position:right 16px center; }
-  #form select option { color:#0E0E10; background:#fff; }</style>
+  #form select option { color:#0E0E10; background:#fff; }  /* ── Панель форсуночных: 3 узла на строке ── */
+  .prod-grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  @media (max-width:1099px) { .prod-grid-3 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:759px) { .prod-grid-3 { grid-template-columns:1fr; } }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -367,7 +370,7 @@
         </div>
       </div>
       <a href="proekty.html" class="nav-plain-link">Проекты</a>
-      <a href="o-kompanii.html" class="nav-plain-link">О компании</a>
+      <a href="video.html" class="nav-plain-link">Видео</a><a href="o-kompanii.html" class="nav-plain-link">О компании</a>
       <a href="servis.html" class="nav-plain-link">Сервис</a>
       <a href="kontakty.html" class="nav-plain-link">Контакты</a>
     </nav>
@@ -530,7 +533,7 @@
       <div class="rev-inner">
         <div class="rev-head">
           <div>
-            <div class="flex items-center gap-3 mb-3"><span class="brand-bar w-6 h-[2px]"></span><span class="label-eyebrow">№ 03 / Модельный ряд пушек VIRSTON</span></div>
+            <div class="flex items-center gap-3 mb-3"><span class="brand-bar w-6 h-[2px]"></span><span class="label-eyebrow">Модельный ряд пушек VIRSTON</span></div>
             <h3 class="display text-[30px] md:text-[40px] tracking-tighter">Шесть исполнений —<br/>под любую площадку</h3>
           </div>
           <button type="button" class="rev-collapse" data-panel="rev-cannons">Свернуть ↑</button>
@@ -593,12 +596,12 @@
       <div class="rev-inner">
         <div class="rev-head">
           <div>
-            <div class="flex items-center gap-3 mb-3"><span class="brand-bar w-6 h-[2px]"></span><span class="label-eyebrow">№ 04 / Форсуночные системы — точки применения</span></div>
+            <div class="flex items-center gap-3 mb-3"><span class="brand-bar w-6 h-[2px]"></span><span class="label-eyebrow">Форсуночные системы — точки применения</span></div>
             <h3 class="display text-[30px] md:text-[40px] tracking-tighter">Шесть типовых узлов —<br/>пыль осаждается в источнике</h3>
           </div>
           <button type="button" class="rev-collapse" data-panel="rev-nozzles">Свернуть ↑</button>
         </div>
-        <div class="prod-grid">
+        <div class="prod-grid prod-grid-3">
           <div class="prod-card">
             <div class="prod-photo"><img src="assets/pylepodavlenie/nozzle-dsk.jpg" alt="Форсуночный контур пылеподавления над дробилками и грохотами ДСК" loading="lazy" /></div>
             <div class="prod-body">

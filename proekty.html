@@ -238,7 +238,50 @@
     .hero-fit .rise { animation:none; }
     .hero-scroll .hs-line i { animation:none; opacity:1; transform:translateY(40px); }
   }
-</style>
+  /* ── Белая кнопка hero ── */
+  .btn-white { display:inline-flex; align-items:center; gap:10px; background:#fff; color:#0E0E10;
+    border:1px solid #fff; padding:16px 22px; font-family:'Manrope',sans-serif; font-weight:700;
+    font-size:14px; letter-spacing:.02em; text-decoration:none; transition:background .15s, border-color .15s, color .15s; }
+  .btn-white:hover { background:#E62B53; border-color:#E62B53; color:#fff; }
+  .btn-white svg { flex-shrink:0; }
+
+  /* ── Единая форма: поля в прямоугольниках, как на главной ── */
+  #form label { display:block; font-family:'JetBrains Mono',monospace; font-size:11px;
+    letter-spacing:.14em; text-transform:uppercase; color:#5B5C61; margin:0 0 8px; }
+  #form input, #form select, #form textarea { display:block; width:100%;
+    background:#F8F8F6; border:1px solid rgba(14,14,16,.16); border-radius:0;
+    padding:15px 16px; font-family:'Inter',sans-serif; font-size:15px; color:#0E0E10;
+    outline:none; transition:border-color .15s, background .15s; }
+  #form input::placeholder, #form textarea::placeholder { color:#9A9B9F; }
+  #form input:focus, #form select:focus, #form textarea:focus { border-color:#E62B53; background:#fff; }
+  #form textarea { min-height:120px; resize:vertical; }
+  #form select { appearance:none; -webkit-appearance:none; cursor:pointer; padding-right:44px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230E0E10' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 16px center; background-size:12px 8px; }
+  #form select option { color:#0E0E10; background:#fff; }
+
+  /* ── Заявка: секция чёрная, форма белая ── */
+  #form.form-dark { background:#0E0E10; border-top:1px solid rgba(255,255,255,.12); }
+  #form.form-dark h2, #form.form-dark .display { color:#fff; }
+  #form.form-dark p { color:rgba(255,255,255,.72); }
+  #form.form-dark .mono, #form.form-dark .label-eyebrow,
+  #form.form-dark [class*="text-steel"], #form.form-dark [class*="text-mute"] { color:rgba(255,255,255,.55); }
+  #form.form-dark a { color:#fff; }
+  #form.form-dark a.btn-primary { color:#fff; }
+  #form.form-dark [class~="bg-white"], #form.form-dark [class*="bg-card"] {
+    background:#fff !important; border-color:rgba(14,14,16,.12) !important;
+    border-left-color:#E62B53 !important; }
+  #form.form-dark [class~="bg-white"] p, #form.form-dark [class*="bg-card"] p { color:#5B5C61; }
+  #form.form-dark label { color:#5B5C61; }
+  #form.form-dark input, #form.form-dark select, #form.form-dark textarea {
+    background-color:#F8F8F6; border-color:rgba(14,14,16,.16); color:#0E0E10; }
+  #form.form-dark input::placeholder, #form.form-dark textarea::placeholder { color:#9A9B9F; }
+  #form.form-dark input:focus, #form.form-dark select:focus, #form.form-dark textarea:focus {
+    border-color:#E62B53; background-color:#fff; }
+  #form.form-dark select {
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230E0E10' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 16px center; background-size:12px 8px; }
+  #form.form-dark select option { color:#0E0E10; background:#fff; }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -263,7 +306,7 @@
         </div>
       </div>
       <a href="proekty.html" class="nav-plain-link active">Проекты</a>
-      <a href="o-kompanii.html" class="nav-plain-link">О компании</a>
+      <a href="video.html" class="nav-plain-link active">Видео</a><a href="o-kompanii.html" class="nav-plain-link">О компании</a>
       <a href="servis.html" class="nav-plain-link">Сервис</a>
       <a href="kontakty.html" class="nav-plain-link">Контакты</a>
     </nav>
@@ -338,7 +381,7 @@
           Получить расчёт
           <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
         </a>
-        <a href="#projects" class="btn-on-dark">Смотреть подборку →</a>
+        <a href="video.html" class="btn-white"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="3.5" width="9" height="9" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M10 7l5-2.5v7L10 9V7z" fill="currentColor"/></svg> Видео</a>
       </div>
     </div>
 
@@ -732,34 +775,78 @@
 </section>
 
 <!-- ===== CTA ===== -->
-<section class="s bg-ink text-white">
+
+
+<!-- Footer -->
+<section id="form" class="s bg-ink text-white form-dark">
   <div class="container-x">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-5">
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-white/55">Ваш проект</span>
+          <span class="label-eyebrow">Рассчитать проект</span>
         </div>
-        <h2 class="display text-[40px] md:text-[60px] tracking-tighter">Вы&nbsp;следующий<br/>в&nbsp;этом списке</h2>
-        <p class="text-[16px] text-white/70 mt-6 max-w-[640px] leading-[1.6]">
-          Подберём релевантные кейсы под вашу отрасль, выезжаем на обследование, готовим техзадание и расчёт. Бесплатно — в течение одного рабочего дня.
+        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Расчёт системы<br/>под вашу задачу</h2>
+        <p class="text-[16px] text-steel mt-6 max-w-[440px] leading-[1.55]">
+          Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня.
         </p>
-      </div>
-      <div class="lg:col-span-4 flex flex-col gap-3">
-        <a href="index.html#form" class="btn-primary justify-center !py-4 !text-[15px]">Получить расчёт →</a>
-        <a href="o-kompanii.html" class="border border-white/30 text-white px-5 py-4 font-semibold text-[15px] inline-flex justify-center hover:bg-white hover:text-ink">О компании →</a>
-        <div class="mt-3 pt-5 border-t border-white/15">
-          <div class="mono text-[11px] tracking-[.2em] uppercase text-white/55">Прямой контакт</div>
-          <a href="tel:+74991100080" class="display text-[24px] tracking-tighter mt-1 block">+7 (499) 110-00-80</a>
-          <span class="text-[12px] text-white/55">ПН—ПТ · 09:00—18:00 МСК</span>
+
+        <div class="mt-10 border-t hairline pt-6" style="width: 600px">
+          <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">Или напрямую</div>
+          <a href="tel:+74991100080" class="display text-[28px] tracking-tighter block" style="font-size: 28px; width: 327px">+7 (499) 110-00-80</a>
+          <a href="tel:+79253010555" class="display mt-3 text-[28px] tracking-tighter block text-steel">+7 (925) 301-05-55</a>
+          <a href="mailto:info@virston.ru" class="text-[14px] text-ink mt-2 inline-block underline underline-offset-4">info@virston.ru</a>
         </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <form class="bg-white border hairline-strong p-8 border-l-4" style="border-left-color:var(--brand)" id="contactForm">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 field">
+            <div class="md:col-span-2">
+              <label>Тип системы</label>
+              <select name="task">
+                <option value="Пылеподавление">Пылеподавление</option>
+                <option value="Увлажнение">Увлажнение</option>
+                <option value="Охлаждение">Охлаждение</option>
+                <option value="Дезбарьер">Дезбарьер</option>
+                <option value="Сервис/ТО">Сервис / ТО</option>
+                <option value="Другое">Другое / не уверен</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label>Опишите объект и задачу</label>
+              <textarea rows="4" name="message" placeholder="Тип объекта, площадь, регион, сроки."></textarea>
+            </div>
+            <div>
+              <label>Имя и должность</label>
+              <input type="text" name="name" placeholder="Иван Петров, главный инженер" />
+            </div>
+            <div>
+              <label>Компания</label>
+              <input type="text" name="company" placeholder="ООО «…»" />
+            </div>
+            <div>
+              <label>Телефон *</label>
+              <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required />
+            </div>
+            <div>
+              <label>E-mail</label>
+              <input type="email" name="email" placeholder="i.petrov@company.ru" />
+            </div>
+          </div>
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-7 pt-6 border-t hairline">
+            <p class="text-[12px] text-mute leading-[1.55] max-w-[440px]">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных. ООО «Инновации и Технологии» — резидент РФ.</p>
+            <button type="submit" class="btn-primary self-start md:self-auto">Отправить заявку →</button>
+          </div>
+          <div id="thanks" class="hidden mt-5 p-4 bg-ink text-white">
+            <div class="display text-[18px] tracking-tighter">Принято. Спасибо.</div>
+            <p class="text-[13px] text-white/70 mt-1">Связь в течение рабочего дня. Если задача срочная — позвоните +7 (499) 110-00-80.</p>
+          </div>
+        </form>
       </div>
     </div>
   </div>
-</section>
-
-<!-- Footer -->
-<footer class="bg-ink text-white border-t border-white/10">
+</section><footer class="bg-ink text-white border-t border-white/10">
   <div class="container-x py-20">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
       <div class="md:col-span-4">
@@ -912,5 +999,54 @@
 })();
 </script>
   <script src="assets/shared/topbar.js" defer></script>
-</body>
+<script>
+/* proekty-toolbar-tidy */
+(function () {
+  function ready(fn) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+    else fn();
+  }
+  ready(function () {
+    var btns = document.querySelectorAll('button');
+    var i, t;
+    for (i = 0; i < btns.length; i++) {
+      t = (btns[i].textContent || '').replace(/\s+/g, ' ').trim();
+      if (t.indexOf('RU ·') === 0) {
+        var el = btns[i].parentElement;
+        while (el && el !== document.body) {
+          if (el.textContent.indexOf('Страна') > -1 && el.querySelectorAll('button').length >= 3) { el.style.display = 'none'; break; }
+          el = el.parentElement;
+        }
+        break;
+      }
+    }
+    var all = document.querySelectorAll('div,p,span');
+    for (i = 0; i < all.length; i++) {
+      t = (all[i].textContent || '').replace(/\s+/g, ' ').trim();
+      if (t.indexOf('Показано') === 0 && t.indexOf('проектов') > -1 && all[i].children.length <= 6) { all[i].style.display = 'none'; break; }
+    }
+    for (i = 0; i < btns.length; i++) {
+      t = (btns[i].textContent || '').replace(/\s+/g, ' ').trim();
+      if (t.indexOf('Пылеподавление') === 0) {
+        var bar = btns[i].parentElement, hop = 0;
+        while (bar && hop++ < 5 && bar.querySelectorAll('button').length < 4) bar = bar.parentElement;
+        if (!bar) break;
+        if (bar.parentElement) {
+          var nodes = bar.parentElement.querySelectorAll('*');
+          for (var q = 0; q < nodes.length; q++) {
+            if ((nodes[q].textContent || '').trim() === 'Направление' && nodes[q].children.length === 0) nodes[q].style.display = 'none';
+          }
+        }
+        var bb = bar.querySelectorAll('button');
+        for (var w = 0; w < bb.length; w++) {
+          var ct = (bb[w].textContent || '').replace(/\s+/g, ' ').replace(/·\s*\d+\s*$/, '').trim();
+          if (ct === 'Все') ct = 'НАПРАВЛЕНИЯ';
+          if (ct) bb[w].textContent = ct;
+        }
+        break;
+      }
+    }
+  });
+})();
+</script></body>
 </html>
