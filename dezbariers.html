@@ -368,7 +368,18 @@
     background-repeat:no-repeat;
     background-position:right 16px center;
     background-size:12px 8px;
-  }</style>
+  }  /* ── Слайдер: боковые стрелки в стиле сайта ── */
+  .prj-slider { position:relative; }
+  .prj-arrow { position:absolute; top:34%; transform:translateY(-50%); z-index:6;
+    width:48px; height:48px; display:flex; align-items:center; justify-content:center;
+    background:rgba(14,14,16,.72); border:1px solid rgba(255,255,255,.35); color:#fff;
+    cursor:pointer; transition:background .15s, border-color .15s, opacity .2s;
+    backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); }
+  .prj-arrow.left { left:-24px; }
+  .prj-arrow.right { right:-24px; }
+  .prj-arrow:hover { background:#E62B53; border-color:#E62B53; }
+  .prj-arrow.is-disabled { opacity:.35; pointer-events:none; }
+  @media (max-width:1099px) { .prj-arrow.left { left:8px; } .prj-arrow.right { right:8px; } }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -651,6 +662,8 @@
     </div>
 
     <div class="prj-slider">
+      <button type="button" id="prjPrev" class="prj-arrow left" aria-label="Предыдущий объект"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <button type="button" id="prjNext" class="prj-arrow right" aria-label="Следующий объект"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <div class="prj-viewport">
         <div class="prj-track" id="prjTrack">
           <article class="prj-card">
@@ -688,13 +701,7 @@
         </div>
       </div>
       <div class="prj-nav">
-        <button type="button" id="prjPrev" class="prj-btn" aria-label="Предыдущий объект">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg>
-        </button>
         <div class="prj-dots" id="prjDots"></div>
-        <button type="button" id="prjNext" class="prj-btn" aria-label="Следующий объект">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg>
-        </button>
         <span class="prj-counter mono" id="prjCounter">01 / 04</span>
       </div>
     </div>
