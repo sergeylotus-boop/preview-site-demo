@@ -271,7 +271,54 @@
     }
     .hero-metrics-grid .hero-metric:first-child { border-left:0; padding-left:0; }
   }
-</style>
+  /* ── О компании: тезисные блоки ── */
+  .ok-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:clamp(16px,1.6vw,24px); margin-top:clamp(24px,4vh,44px); }
+  .ok-facts-6 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .ok-card { background:#fff; border:1px solid rgba(14,14,16,.1);
+    padding:clamp(16px,1.8vw,26px); display:flex; flex-direction:column; gap:10px; }
+  .ok-card .n { font-family:'JetBrains Mono',monospace; font-size:11px; color:#E62B53; }
+  .ok-card .t { font-family:'Manrope',sans-serif; font-weight:700; font-size:17px;
+    letter-spacing:-.01em; color:#0E0E10; }
+  .ok-card p { margin:0; font-size:13px; color:#5B5C61; line-height:1.6; }
+  .ok-tl { margin-top:clamp(24px,4vh,44px); display:flex; flex-direction:column; }
+  .ok-tl-item { display:grid; grid-template-columns:120px 1fr; gap:clamp(16px,2vw,32px);
+    padding:18px 0; border-top:1px solid rgba(255,255,255,.14); }
+  .ok-tl-item:last-child { border-bottom:1px solid rgba(255,255,255,.14); }
+  .ok-tl-year { font-family:'JetBrains Mono',monospace; font-size:13px;
+    letter-spacing:.14em; color:#FF4F74; padding-top:2px; }
+  .ok-tl-body .t { font-family:'Manrope',sans-serif; font-weight:700; font-size:17px; color:#fff; }
+  .ok-tl-body p { margin:4px 0 0; font-size:13px; color:rgba(255,255,255,.65); line-height:1.6; }
+  .ok-quote { font-family:'Manrope',sans-serif; font-weight:800;
+    font-size:clamp(24px,3.2vw,40px); line-height:1.15; letter-spacing:-.02em;
+    color:#0E0E10; max-width:900px; margin:0 0 clamp(8px,1.5vh,16px); }
+  .ok-quote span { color:#E62B53; }
+  .ok-grid { display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr);
+    gap:clamp(20px,2.4vw,36px); align-items:start; }
+  .ok-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
+  .ok-list li { display:grid; grid-template-columns:26px 1fr; gap:10px;
+    font-size:14px; color:#5B5C61; line-height:1.6; }
+  .ok-list .n { font-family:'JetBrains Mono',monospace; font-size:11px; color:#E62B53; }
+  .ok-list b { color:#0E0E10; font-weight:600; }
+  .ok-sup { display:flex; flex-direction:column; gap:10px; }
+  .ok-sup-row { display:flex; justify-content:space-between; gap:12px; background:#fff;
+    border:1px solid rgba(14,14,16,.1); padding:12px 16px;
+    font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.08em;
+    text-transform:uppercase; color:#5B5C61; }
+  .ok-sup-row b { color:#0E0E10; }
+  .ok-cta { display:flex; flex-wrap:wrap; align-items:center; gap:16px;
+    margin-top:clamp(24px,4vh,40px); }
+  .ok-cta .mono-link { font-family:'JetBrains Mono',monospace; font-size:11px;
+    letter-spacing:.16em; text-transform:uppercase; color:#0E0E10; text-decoration:none;
+    border-bottom:1px solid rgba(14,14,16,.4); padding-bottom:2px; }
+  .ok-cta .mono-link:hover { color:#E62B53; border-color:#E62B53; }
+  @media (max-width:1023px) {
+    .ok-facts, .ok-facts-6 { grid-template-columns:1fr; }
+    .ok-grid { grid-template-columns:1fr; }
+  }
+  @media (max-width:767px) {
+    .ok-tl-item { grid-template-columns:1fr; gap:6px; }
+  }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -412,480 +459,213 @@
 </section>
 
 <!-- ===== MANIFESTO / Producer ===== -->
+<!-- ===== № 01 / КТО МЫ ===== -->
 <section class="s bg-paper">
   <div class="container-x">
-    <div class="grid-12">
-      <div class="col-span-12 md:col-span-5">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 01 / Чем мы занимаемся</span>
-        </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Производитель.<br/>Не дилер.<br/><span class="brand-text">Не посредник</span></h2>
-      </div>
-      <div class="col-span-12 md:col-span-6 md:col-start-7">
-        <p class="text-[17px] text-steel leading-[1.6] max-w-[560px]">
-          Группа компаний VIRSTON разрабатывает и производит оборудование для управления микроклиматом и санитарной безопасности на промышленных объектах.
-        </p>
-        <p class="text-[15px] text-steel leading-[1.6] mt-5 max-w-[560px]">
-          Конструкторско-технологический отдел разрабатывает оборудование под параметры конкретного объекта — нестандартные габариты, специфика технологического процесса, требования к интеграции. Производство — на собственных мощностях в Минске.
-        </p>
-        <p class="text-[15px] text-steel leading-[1.6] mt-5 max-w-[560px]">
-          Заказчик получает единого подрядчика на весь цикл: проектирование, изготовление, монтаж, обучение персонала, гарантийное и постгарантийное обслуживание. <strong class="text-ink">Это исключает разрыв ответственности</strong> между поставщиком оборудования и монтажной организацией.
-        </p>
-
-        <div class="mt-10 grid grid-cols-2 gap-px bg-[rgba(14,14,16,0.18)] border hairline-strong">
-          <div class="bg-white p-5">
-            <div class="mono text-[10px] uppercase tracking-[.2em] text-mute">Производим</div>
-            <ul class="mt-3 space-y-2 text-[14px] text-ink">
-              <li>· Насосные установки ВД</li>
-              <li>· Дезбарьеры арочные</li>
-              <li>· Шкафы управления</li>
-              <li>· Пушки пылеподавления</li>
-            </ul>
-          </div>
-          <div class="bg-white p-5">
-            <div class="mono text-[10px] uppercase tracking-[.2em] text-mute">Готовые решения</div>
-            <ul class="mt-3 space-y-2 text-[14px] text-ink">
-              <li>· Увлажнение</li>
-              <li>· Охлаждение</li>
-              <li>· Пылеподавление</li>
-            </ul>
-          </div>
-        </div>
-      </div>
+    <div class="flex items-center gap-3 mb-4">
+      <span class="brand-bar w-6 h-[2px]"></span>
+      <span class="label-eyebrow">№ 01 / Кто мы</span>
     </div>
-  </div>
-</section>
-
-<!-- ===== TIMELINE ===== -->
-<section id="timeline" class="s bg-card border-y hairline">
-  <div class="container-x">
-    <div class="grid-12 mb-14">
+    <div class="grid-12 mb-10">
       <div class="col-span-12 md:col-span-6">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 02 / Хронология</span>
-        </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Работаем<br/>с водой<br/>с 2008&nbsp;года</h2>
+        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Производитель,<br/>а не посредник</h2>
       </div>
       <div class="col-span-12 md:col-span-5 md:col-start-8 self-end">
-        <p class="text-[17px] text-steel leading-[1.6] max-w-[480px]">
-          Путь от систем полива на футбольных полях до промышленных комплексов высокого давления для металлургии, цементной промышленности и пищепрома.
+        <p class="text-[16px] text-steel leading-[1.6]">
+          ГК VIRSTON — российский производитель промышленных систем высокого давления:
+          пылеподавление, увлажнение, охлаждение, дезинфекция транспорта и мониторинг.
+          ООО «Инновации и Технологии» · TM VIRSTON · офисы RU · BY · KZ.
         </p>
       </div>
     </div>
-
-    <!-- Mini timeline rail -->
-    <div class="hidden md:block relative h-16 mb-10">
-      <div class="tl-rail"></div>
-      <div class="absolute inset-0 grid grid-cols-7">
-        <div class="flex flex-col items-start justify-center"><span class="mono text-[10px] uppercase tracking-[.2em] text-steel">2008</span><div class="tl-node mt-2"></div></div>
-        <div class="flex flex-col items-start justify-center"><span class="mono text-[10px] uppercase tracking-[.2em] text-steel">2013</span><div class="tl-node mt-2"></div></div>
-        <div class="flex flex-col items-start justify-center"><span class="mono text-[10px] uppercase tracking-[.2em] text-steel">2015</span><div class="tl-node mt-2"></div></div>
-        <div class="flex flex-col items-start justify-center"><span class="mono text-[10px] uppercase tracking-[.2em] text-steel">2018</span><div class="tl-node mt-2"></div></div>
-        <div class="flex flex-col items-start justify-center"><span class="mono text-[10px] uppercase tracking-[.2em] text-steel">2019</span><div class="tl-node mt-2"></div></div>
-        <div class="flex flex-col items-start justify-center"><span class="mono text-[10px] uppercase tracking-[.2em] text-steel">2022</span><div class="tl-node mt-2"></div></div>
-        <div class="flex flex-col items-start justify-center"><span class="mono text-[10px] uppercase tracking-[.2em] brand-text">СЕГОДНЯ</span><div class="tl-node is-now mt-2"></div></div>
+    <div class="ok-facts">
+      <div class="ok-card">
+        <div class="n">01</div>
+        <div class="t">Собственная разработка</div>
+        <p>Конструкторско-технологический отдел проектирует оборудование под параметры объекта: нестандартные габариты, специфика техпроцесса, интеграция в АСУ ТП.</p>
       </div>
-    </div>
-
-    <!-- Timeline cards -->
-    <div class="space-y-px bg-[rgba(14,14,16,0.18)] border hairline-strong">
-      <div class="bg-white grid grid-cols-12 gap-6 p-6 md:p-8">
-        <div class="col-span-12 md:col-span-2">
-          <div class="display num text-[36px] md:text-[68px] tracking-tighter leading-none">2008</div>
-          <div class="mono text-[10px] uppercase tracking-[.2em] text-mute mt-2">Старт</div>
-        </div>
-        <div class="col-span-12 md:col-span-4">
-          <h3 class="display text-[22px] tracking-tighter">Первые объекты</h3>
-        </div>
-        <div class="col-span-12 md:col-span-6 text-[14px] text-steel leading-[1.65]">
-          Начало работы с водой и насосами. Системы автоматического полива: газоны, приусадебные территории, спортивные объекты. Первый опыт прокладки трубопроводов и автоматизации полива на футбольных полях — инфраструктура, где цена ошибки уже заметна.
-        </div>
+      <div class="ok-card">
+        <div class="n">02</div>
+        <div class="t">Производство полного цикла</div>
+        <p>Металлообработка, сварка, сборка, окраска и пусконаладка — на собственных мощностях. Контроль качества на каждом этапе, паспорт и протоколы на изделие.</p>
       </div>
-      <div class="bg-white grid grid-cols-12 gap-6 p-6 md:p-8">
-        <div class="col-span-12 md:col-span-2">
-          <div class="display num text-[36px] md:text-[68px] tracking-tighter leading-none">2013</div>
-          <div class="mono text-[10px] uppercase tracking-[.2em] text-mute mt-2">Регистрация ООО</div>
-        </div>
-        <div class="col-span-12 md:col-span-4">
-          <h3 class="display text-[22px] tracking-tighter">Переход к высокому давлению</h3>
-        </div>
-        <div class="col-span-12 md:col-span-6 text-[14px] text-steel leading-[1.65]">
-          Регистрация ООО «Инновации и Технологии». Стратегический выбор направления — системы высокого давления для промышленности. Принципиально иной класс задач: точность дозирования, надёжность под нагрузкой, работа в производственной среде.
-        </div>
-      </div>
-      <div class="bg-white grid grid-cols-12 gap-6 p-6 md:p-8">
-        <div class="col-span-12 md:col-span-2">
-          <div class="display num text-[36px] md:text-[68px] tracking-tighter leading-none">2015</div>
-          <div class="mono text-[10px] uppercase tracking-[.2em] text-mute mt-2">Volkswagen · Hyundai</div>
-        </div>
-        <div class="col-span-12 md:col-span-4">
-          <h3 class="display text-[22px] tracking-tighter">Выход на крупную промышленность</h3>
-        </div>
-        <div class="col-span-12 md:col-span-6 text-[14px] text-steel leading-[1.65]">
-          Реализация систем охлаждения кузовов на предприятиях Volkswagen Group Rus (Калуга) и Hyundai Motor Manufacturing Rus (Сестрорецк). Подтверждение того, что оборудование VIRSTON соответствует стандартам международных производственных цепочек.
-        </div>
-      </div>
-      <div class="bg-white grid grid-cols-12 gap-6 p-6 md:p-8 relative overflow-hidden">
-        <span class="absolute top-6 right-6 brand-bar text-white px-2.5 py-1 mono text-[10px] tracking-[.18em] uppercase">Знаковый</span>
-        <div class="col-span-12 md:col-span-2">
-          <div class="display num text-[36px] md:text-[68px] tracking-tighter leading-none">2018</div>
-          <div class="mono text-[10px] uppercase tracking-[.2em] text-mute mt-2">КПП «Хоргос»</div>
-        </div>
-        <div class="col-span-12 md:col-span-4">
-          <h3 class="display text-[22px] tracking-tighter">5-портальная система на границе с Китаем</h3>
-        </div>
-        <div class="col-span-12 md:col-span-6 text-[14px] text-steel leading-[1.65]">
-          Проектирование и монтаж 5-портальной системы дезинфекции транспорта на международном КПП «Нур Жолы» — «Хоргос», Казахстан. Крупнейший сухопутный КПП на границе Казахстана и Китая. Круглосуточный режим, требования уровня критической инфраструктуры. Первый крупный международный объект.
-        </div>
-      </div>
-      <div class="bg-white grid grid-cols-12 gap-6 p-6 md:p-8">
-        <div class="col-span-12 md:col-span-2">
-          <div class="display num text-[36px] md:text-[68px] tracking-tighter leading-none">2019</div>
-          <div class="mono text-[10px] uppercase tracking-[.2em] text-mute mt-2">TM VIRSTON</div>
-        </div>
-        <div class="col-span-12 md:col-span-4">
-          <h3 class="display text-[22px] tracking-tighter">Собственная пушка пылеподавления</h3>
-        </div>
-        <div class="col-span-12 md:col-span-6 text-[14px] text-steel leading-[1.65]">
-          Запуск первой пушки пылеподавления собственного производства под торговой маркой VIRSTON. Расширение продуктовой линейки за счёт оборудования для открытых промышленных площадок: угольные склады, конвейерные линии, строительные объекты.
-        </div>
-      </div>
-      <div class="bg-white grid grid-cols-12 gap-6 p-6 md:p-8">
-        <div class="col-span-12 md:col-span-2">
-          <div class="display num text-[36px] md:text-[68px] tracking-tighter leading-none">2022</div>
-          <div class="mono text-[10px] uppercase tracking-[.2em] text-mute mt-2">ММК · Магнитогорск</div>
-        </div>
-        <div class="col-span-12 md:col-span-4">
-          <h3 class="display text-[22px] tracking-tighter">Масштаб металлургии</h3>
-        </div>
-        <div class="col-span-12 md:col-span-6 text-[14px] text-steel leading-[1.65]">
-          Поставка и монтаж пушек пылеподавления на объектах в Магнитогорске. Работа с крупной металлургической инфраструктурой — новая отраслевая компетенция.
-        </div>
-      </div>
-      <div class="bg-ink text-white grid grid-cols-12 gap-6 p-6 md:p-8">
-        <div class="col-span-12 md:col-span-2">
-          <div class="display num text-[36px] md:text-[68px] tracking-tighter leading-none brand-text">2026</div>
-          <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55 mt-2">Сегодня</div>
-        </div>
-        <div class="col-span-12 md:col-span-4">
-          <h3 class="display text-[22px] tracking-tighter">120+ объектов · 3 страны · 30+ специалистов</h3>
-        </div>
-        <div class="col-span-12 md:col-span-6 text-[14px] text-white/75 leading-[1.65]">
-          Развитие сервисного направления: гарантийное и постгарантийное обслуживание всего парка установленного оборудования VIRSTON. Расширение производственных мощностей в Смоленске. Локализация комплектующих.
-        </div>
+      <div class="ok-card">
+        <div class="n">03</div>
+        <div class="t">Единый подрядчик</div>
+        <p>Один договор на проектирование, изготовление, монтаж и сервис. Без передачи объекта между компаниями и разрывов ответственности.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== PRODUCTION ===== -->
-<section class="s bg-paper">
+<!-- ===== № 02 / РАБОТАЕМ С 2008 ===== -->
+<section id="timeline" class="s bg-ink text-white">
   <div class="container-x">
-    <div class="grid-12 mb-12">
-      <div class="col-span-12 md:col-span-5">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 03 / Производство</span>
-        </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Собственные<br/>мощности<br/</h2>
+    <div class="flex items-center gap-3 mb-4">
+      <span class="brand-bar w-6 h-[2px]"></span>
+      <span class="mono text-[11px] tracking-[.2em] uppercase text-white/60">№ 02 / Работаем с 2008</span>
+    </div>
+    <div class="grid-12 mb-10">
+      <div class="col-span-12 md:col-span-6">
+        <h2 class="display text-[40px] md:text-[56px] tracking-tighter text-white">Семнадцать лет<br/>с водой и давлением</h2>
       </div>
-      <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
-        <p class="text-[17px] text-steel leading-[1.6] max-w-[540px]">
-          Полный цикл разработки — от проектирования и подбора комплектующих до выходного контроля готового изделия. Сочетание собственной разработки и проверенной компонентной базы.
+      <div class="col-span-12 md:col-span-5 md:col-start-8 self-end">
+        <p class="text-[16px] text-white/70 leading-[1.6]">
+          Путь от систем полива футбольных полей до промышленных комплексов
+          для металлургии, цементной промышленности и пищепрома.
         </p>
       </div>
     </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div class="lg:col-span-7 photo-zoom overflow-hidden bg-card">
-        <img src="assets/o-kompanii/cannons-workshop.png" class="w-full h-[420px] md:h-[520px] object-cover" alt="Сборка пушек VIRSTON, цех Смоленск" />
+    <div class="ok-tl">
+      <div class="ok-tl-item">
+        <div class="ok-tl-year">2008</div>
+        <div class="ok-tl-body"><div class="t">Старт</div><p>Первые объекты с водой и насосами: автоматический полив газонов и спортивных сооружений, первые трубопроводы и автоматизация.</p></div>
       </div>
-      <div class="lg:col-span-5 grid gap-6">
-        <div class="photo-zoom overflow-hidden bg-card">
-          <img src="assets/produktsiya-shkafy/cabinet-electrical.png" class="w-full h-[200px] md:h-[250px] object-cover" alt="Электрические шкафы управления" />
-        </div>
-        <div class="photo-zoom overflow-hidden bg-card">
-          <img src="assets/produktsiya-shkafy/black-cabinets.png" class="w-full h-[200px] md:h-[250px] object-cover" alt="Готовая продукция" />
-        </div>
+      <div class="ok-tl-item">
+        <div class="ok-tl-year">2013</div>
+        <div class="ok-tl-body"><div class="t">ООО «Инновации и Технологии»</div><p>Регистрация компании и стратегический переход к промышленным системам высокого давления.</p></div>
       </div>
-    </div>
-
-    <!-- Component partners -->
-    <div class="mt-14">
-      <div class="mono text-[11px] tracking-[.2em] uppercase text-steel mb-6">Поставщики компонентной базы</div>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-[rgba(14,14,16,0.18)] border hairline-strong">
-        <div class="bg-white p-6">
-          <div class="display text-[24px] tracking-tighter">Speroni</div>
-          <div class="mono text-[11px] tracking-wider text-mute uppercase mt-1">Италия · насосы ВД</div>
-        </div>
-        <div class="bg-white p-6">
-          <div class="display text-[24px] tracking-tighter">Pratissoli</div>
-          <div class="mono text-[11px] tracking-wider text-mute uppercase mt-1">Италия · плунжерные</div>
-        </div>
-        <div class="bg-white p-6">
-          <div class="display text-[24px] tracking-tighter">Siemens</div>
-          <div class="mono text-[11px] tracking-wider text-mute uppercase mt-1">Германия · автоматика</div>
-        </div>
-        <div class="bg-white p-6">
-          <div class="display text-[24px] tracking-tighter">ABB</div>
-          <div class="mono text-[11px] tracking-wider text-mute uppercase mt-1">Германия · приводы</div>
-        </div>
+      <div class="ok-tl-item">
+        <div class="ok-tl-year">2015</div>
+        <div class="ok-tl-body"><div class="t">Выход на автопром</div><p>Охлаждение кузовов на Volkswagen Group Rus (Калуга) и Hyundai Motor Manufacturing (Сестрорецк) — стандарты международных производственных цепочек.</p></div>
       </div>
-      <p class="mt-5 text-[13px] text-steel max-w-[640px] leading-[1.6]">
-        Форсунки и фитинги — японского и европейского производства. Собственная разработка плюс проверенная компонентная база обеспечивают контроль качества на каждом этапе и предсказуемый ресурс оборудования в эксплуатации.
-      </p>
+      <div class="ok-tl-item">
+        <div class="ok-tl-year">2018</div>
+        <div class="ok-tl-body"><div class="t">КПП «Нур Жолы» — «Хоргос»</div><p>5-портальная система дезинфекции транспорта на границе Казахстан—Китай. Режим 24/7, требования уровня критической инфраструктуры.</p></div>
+      </div>
+      <div class="ok-tl-item">
+        <div class="ok-tl-year">2019</div>
+        <div class="ok-tl-body"><div class="t">TM VIRSTON</div><p>Первая пушка пылеподавления собственного производства — линейка оборудования для открытых промышленных площадок.</p></div>
+      </div>
+      <div class="ok-tl-item">
+        <div class="ok-tl-year">СЕГОДНЯ</div>
+        <div class="ok-tl-body"><div class="t">120+ объектов · 3 страны</div><p>30+ инженеров и монтажников, сервис всего установленного парка, расширение производственных мощностей в Смоленске.</p></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===== VALUES ===== -->
+<!-- ===== № 03 / МИССИЯ ===== -->
 <section class="s bg-card border-y hairline">
   <div class="container-x">
-    <div class="grid-12 mb-12">
-      <div class="col-span-12 md:col-span-6">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 04 / Принципы</span>
-        </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Как работаем<br/>и почему так</h2>
-      </div>
+    <div class="flex items-center gap-3 mb-4">
+      <span class="brand-bar w-6 h-[2px]"></span>
+      <span class="label-eyebrow">№ 03 / Миссия</span>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div class="value-card p-7">
-        <div class="display num text-[40px] brand-text">01</div>
-        <h4 class="display text-[20px] tracking-tighter mt-6">Цифры важнее обещаний</h4>
-        <p class="text-[13px] text-steel mt-3 leading-[1.6]">Никаких «мы лидеры» и «динамично развиваемся». Только метрики, паспорта и протоколы испытаний.</p>
+    <p class="ok-quote">Делать промышленность чище, безопаснее и экономичнее — <span>инженерией, а не обещаниями</span>.</p>
+    <div class="ok-facts">
+      <div class="ok-card">
+        <div class="n">01</div>
+        <div class="t">Экология без штрафов</div>
+        <p>Пылеподавление и ветрозащита выводят предприятие к нормативам на границе с жилой застройкой — без предписаний и приостановок.</p>
       </div>
-      <div class="value-card p-7">
-        <div class="display num text-[40px] brand-text">02</div>
-        <h4 class="display text-[20px] tracking-tighter mt-6">Один подрядчик</h4>
-        <p class="text-[13px] text-steel mt-3 leading-[1.6]">Проектирование → производство → монтаж → сервис. Без перекладывания ответственности между подрядчиками.</p>
+      <div class="ok-card">
+        <div class="n">02</div>
+        <div class="t">Люди и продукт</div>
+        <p>Микроклимат без перегрева, сухого воздуха и статики: меньше брака и простоев, соблюдение температурных норм труда.</p>
       </div>
-      <div class="value-card p-7">
-        <div class="display num text-[40px] brand-text">03</div>
-        <h4 class="display text-[20px] tracking-tighter mt-6">Под параметры объекта</h4>
-        <p class="text-[13px] text-steel mt-3 leading-[1.6]">Нестандартные габариты, специфика техпроцесса, интеграция в SCADA — конструкторско-технологический отдел в штате.</p>
-      </div>
-      <div class="value-card p-7">
-        <div class="display num text-[40px] brand-text">04</div>
-        <h4 class="display text-[20px] tracking-tighter mt-6">Полный пакет документов</h4>
-        <p class="text-[13px] text-steel mt-3 leading-[1.6]">ЕАС, РСТ, ТУ, СЭЗ, паспорта, протоколы испытаний — для тендерных процедур и согласований.</p>
+      <div class="ok-card">
+        <div class="n">03</div>
+        <div class="t">Биобезопасность</div>
+        <p>Дезинфекционные барьеры останавливают инфекции на въезде предприятия — на колёсах транспорта, а не в воздухе цеха.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== CLIENTS TAPE ===== -->
-<section class="bg-paper border-b hairline">
-  <div class="container-x py-12">
-    <div class="flex items-center justify-between mb-6">
-      <div class="flex items-center gap-3">
-        <span class="brand-bar w-6 h-[2px]"></span>
-        <span class="label-eyebrow">Клиенты · 120+ объектов в трёх странах</span>
-      </div>
-      <a href="index.html#projects" class="text-[13px] font-semibold underline underline-offset-4 hover:text-brand">Все проекты →</a>
-    </div>
-  </div>
-  <div class="overflow-hidden bg-card border-y hairline">
-    <div class="tape py-7 whitespace-nowrap text-[20px] md:text-[26px] display tracking-tighter text-ink/85">
-      <span>Volkswagen Group Rus</span><span class="brand-text">●</span>
-      <span>Hyundai Motor Manufacturing</span><span class="brand-text">●</span>
-      <span>ММК · Магнитогорск</span><span class="brand-text">●</span>
-      <span>Металлоинвест Михайловский ГОК</span><span class="brand-text">●</span>
-      <span>ОТЭКО-Портсервис</span><span class="brand-text">●</span>
-      <span>Аккерман Цемент</span><span class="brand-text">●</span>
-      <span>Черкизово</span><span class="brand-text">●</span>
-      <span>ТехноНиколь</span><span class="brand-text">●</span>
-      <span>IKEA · Могилёв</span><span class="brand-text">●</span>
-      <span>АК «Алтыналмас»</span><span class="brand-text">●</span>
-      <span>КПП «Хоргос» · Казахстан</span><span class="brand-text">●</span>
-      <span>Брестэнерго</span><span class="brand-text">●</span>
-      <!-- duplicate -->
-      <span>Volkswagen Group Rus</span><span class="brand-text">●</span>
-      <span>Hyundai Motor Manufacturing</span><span class="brand-text">●</span>
-      <span>ММК · Магнитогорск</span><span class="brand-text">●</span>
-      <span>Металлоинвест Михайловский ГОК</span><span class="brand-text">●</span>
-      <span>ОТЭКО-Портсервис</span><span class="brand-text">●</span>
-      <span>Аккерман Цемент</span><span class="brand-text">●</span>
-      <span>Черкизово</span><span class="brand-text">●</span>
-      <span>ТехноНиколь</span><span class="brand-text">●</span>
-      <span>IKEA · Могилёв</span><span class="brand-text">●</span>
-      <span>АК «Алтыналмас»</span><span class="brand-text">●</span>
-      <span>КПП «Хоргос» · Казахстан</span><span class="brand-text">●</span>
-      <span>Брестэнерго</span><span class="brand-text">●</span>
-    </div>
-  </div>
-</section>
-
-<!-- ===== OFFICES ===== -->
+<!-- ===== № 04 / СОБСТВЕННОЕ ПРОИЗВОДСТВО ===== -->
 <section class="s bg-paper">
   <div class="container-x">
-    <div class="grid-12 mb-12">
-      <div class="col-span-12 md:col-span-5">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 05 / География</span>
-        </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Россия ·<br/>Беларусь ·<br/>Казахстан</h2>
+    <div class="flex items-center gap-3 mb-4">
+      <span class="brand-bar w-6 h-[2px]"></span>
+      <span class="label-eyebrow">№ 04 / Собственное производство</span>
+    </div>
+    <div class="grid-12 mb-10">
+      <div class="col-span-12 md:col-span-6">
+        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Своё производство —<br/>своя ответственность</h2>
       </div>
-      <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
-        <p class="text-[17px] text-steel leading-[1.6] max-w-[520px]">
-          Четыре офиса и производственный участок. Локальная поддержка, монтажные бригады в стране объекта, обслуживание в течение гарантийного срока.
+      <div class="col-span-12 md:col-span-5 md:col-start-8 self-end">
+        <p class="text-[16px] text-steel leading-[1.6]">
+          Оборудование VIRSTON собирается на собственных мощностях:
+          от раскроя металла до выходного контроля и паспорта изделия.
         </p>
       </div>
     </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- Россия -->
-      <div class="office-card p-7">
-        <div class="flex items-center justify-between mb-6">
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">RU · Россия</span>
-          <span class="brand-bar w-6 h-[2px]"></span>
-        </div>
-        <h4 class="display text-[26px] tracking-tighter">Смоленск</h4>
-        <p class="text-[13px] text-steel mt-2 leading-[1.55]">ООО «ИННОВАЦИИ И ТЕХНОЛОГИИ»<br/>214020, ул. Шевченко, 86, помещ. 5А</p>
-        <div class="dot-rule my-5"></div>
-        <ul class="space-y-2 text-[14px]">
-          <li><a class="hover:brand-text" href="tel:+78005000403">+7 (800) 500-04-03</a></li>
-          <li><a class="hover:brand-text" href="tel:+74991100080">+7 (499) 110-00-80</a></li>
-          <li><a class="hover:brand-text" href="tel:+79253010555">+7 (925) 301-05-55</a></li>
-          <li class="pt-1"><a class="brand-text underline underline-offset-2" href="mailto:info@virston.ru">info@virston.ru</a></li>
-        </ul>
-      </div>
-
-      <!-- Беларусь -->
-      <div class="office-card p-7">
-        <div class="flex items-center justify-between mb-6">
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">BY · Беларусь</span>
-          <span class="brand-bar w-6 h-[2px]"></span>
-        </div>
-        <h4 class="display text-[26px] tracking-tighter">Минск</h4>
-        <p class="text-[13px] text-steel mt-2 leading-[1.55]">ООО «ВИРСТОН»<br/>220080, ул. Будславская, 31, эт. 2, пом. 5</p>
-        <div class="dot-rule my-5"></div>
-        <ul class="space-y-2 text-[14px]">
-          <li><a class="hover:brand-text" href="tel:+375173360000">+375 (17) 336-00-00</a></li>
-          <li><a class="hover:brand-text" href="tel:+375173361515">+375 (17) 336-15-15</a></li>
-          <li><a class="hover:brand-text" href="tel:+375291880088">+375 (29) 188-00-88</a></li>
-          <li class="pt-1"><a class="brand-text underline underline-offset-2" href="mailto:sales@virston.by">sales@virston.by</a></li>
-        </ul>
-      </div>
-
-      <!-- Казахстан -->
-      <div class="office-card p-7">
-        <div class="flex items-center justify-between mb-6">
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">KZ · Казахстан</span>
-          <span class="brand-bar w-6 h-[2px]"></span>
-        </div>
-        <h4 class="display text-[26px] tracking-tighter">Алматы</h4>
-        <p class="text-[13px] text-steel mt-2 leading-[1.55]">050065, г. Алматы, Алмалинский район</p>
-        <div class="dot-rule my-5"></div>
-        <ul class="space-y-2 text-[14px]">
-          <li><a class="hover:brand-text" href="tel:+77172696006">+7 (717) 269-60-06</a></li>
-          <li><a class="hover:brand-text" href="tel:+74991100080">+7 (499) 110-00-80</a></li>
-          <li><a class="hover:brand-text" href="tel:+79253010555">+7 (925) 301-05-55</a></li>
-          <li class="pt-1"><a class="brand-text underline underline-offset-2" href="mailto:sales@virston.kz">sales@virston.kz</a></li>
-        </ul>
-      </div>
-
-      <!-- Производство -->
-      <div class="office-card p-7">
-        <div class="flex items-center justify-between mb-6">
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">PROD · Производство</span>
-          <span class="brand-bar w-6 h-[2px]"></span>
-        </div>
-        <h4 class="display text-[26px] tracking-tighter">Минск-производство</h4>
-        <p class="text-[13px] text-steel mt-2 leading-[1.55]">ООО «ВИРСТОН»<br/>220037, ул. Будславская, 31</p>
-        <div class="dot-rule my-5"></div>
-        <ul class="space-y-2 text-[14px]">
-          <li><a class="hover:brand-text" href="tel:+375173360000">+375 (17) 336-00-00</a></li>
-          <li><a class="hover:brand-text" href="tel:+375445105050">+375 (44) 510-50-50</a></li>
-          <li class="pt-1"><a class="brand-text underline underline-offset-2" href="mailto:info@virston.ru">info@virston.ru</a></li>
-        </ul>
+    <div class="ok-grid">
+      <ul class="ok-list">
+        <li><span class="n">01</span><span><b>Металлообработка и сварка.</b> Нержавеющая сталь AISI 304: арки, рамы и магистрали для агрессивных промышленных сред.</span></li>
+        <li><span class="n">02</span><span><b>Сборка и электромонтаж.</b> Шкафы управления собираются под опции заказчика: подогрев, продувка, дозирование, Modbus и SCADA.</span></li>
+        <li><span class="n">03</span><span><b>Испытания и контроль.</b> Каждая установка проходит опрессовку и проверку на стенде — протокол и паспорт кладутся в коробку.</span></li>
+        <li><span class="n">04</span><span><b>Пусконаладка и обучение.</b> Аттестованные специалисты выводят систему на режим и обучают персонал заказчика на объекте.</span></li>
+      </ul>
+      <div class="ok-sup">
+        <div class="ok-sup-row"><span>Speroni</span><b>Италия · насосы ВД</b></div>
+        <div class="ok-sup-row"><span>Pratissoli</span><b>Италия · плунжерные</b></div>
+        <div class="ok-sup-row"><span>Siemens</span><b>Германия · автоматика</b></div>
+        <div class="ok-sup-row"><span>ABB</span><b>Германия · приводы</b></div>
+        <div class="ok-sup-row"><span>Форсунки и фитинги</span><b>Япония · Европа</b></div>
+        <p class="text-[13px] text-steel leading-[1.6] mt-2">
+          Собственная разработка плюс проверенная компонентная база —
+          предсказуемый ресурс оборудования в эксплуатации и понятный сервис.
+        </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== REQUISITES ===== -->
-<section id="requisites" class="s bg-ink text-white">
+<!-- ===== № 05 / ПРЕИМУЩЕСТВА ===== -->
+<section class="s bg-card border-y hairline">
   <div class="container-x">
-    <div class="grid-12">
-      <div class="col-span-12 md:col-span-5">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-white/55">№ 06 / Реквизиты</span>
-        </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter text-white">Юридические<br/>сведения<br/>организации</h2>
-        <p class="text-[15px] text-white/70 mt-6 max-w-[420px] leading-[1.6]">
-          Для тендерных специалистов, юридических департаментов и проектных организаций. Полная карточка с реквизитами и сертификаты — по запросу.
-        </p>
-        <a href="index.html#form" class="btn-primary mt-8">Запросить карточку компании</a>
+    <div class="flex items-center gap-3 mb-4">
+      <span class="brand-bar w-6 h-[2px]"></span>
+      <span class="label-eyebrow">№ 05 / Преимущества</span>
+    </div>
+    <div class="grid-12 mb-10">
+      <div class="col-span-12 md:col-span-6">
+        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Почему с нами<br/>работают</h2>
       </div>
-      <div class="col-span-12 md:col-span-6 md:col-start-7">
-        <div class="bg-white text-ink">
-          <table class="w-full text-[14px]">
-            <tbody class="divide-y hairline">
-              <tr><td class="px-6 py-4 mono text-[11px] uppercase tracking-wider text-mute w-2/5">Полное наименование</td><td class="px-6 py-4 font-medium">ООО «ИННОВАЦИИ И ТЕХНОЛОГИИ»</td></tr>
-              <tr><td class="px-6 py-4 mono text-[11px] uppercase tracking-wider text-mute">Торговая марка</td><td class="px-6 py-4 font-medium">VIRSTON</td></tr>
-              <tr><td class="px-6 py-4 mono text-[11px] uppercase tracking-wider text-mute">Дата регистрации</td><td class="px-6 py-4 font-medium num">13.03.2013</td></tr>
-              <tr><td class="px-6 py-4 mono text-[11px] uppercase tracking-wider text-mute">Юридический адрес</td><td class="px-6 py-4">214020, Россия, г. Минск,<br/>ул. Шевченко, д. 86, помещ. 5А</td></tr>
-              <tr><td class="px-6 py-4 mono text-[11px] uppercase tracking-wider text-mute">ИНН</td><td class="px-6 py-4 font-medium num">6732056193</td></tr>
-              <tr><td class="px-6 py-4 mono text-[11px] uppercase tracking-wider text-mute">ОГРН</td><td class="px-6 py-4 font-medium num">1136733004100</td></tr>
-              <tr><td class="px-6 py-4 mono text-[11px] uppercase tracking-wider text-mute">Телефон</td><td class="px-6 py-4 font-medium num">+7 (499) 110-00-80</td></tr>
-              <tr><td class="px-6 py-4 mono text-[11px] uppercase tracking-wider text-mute">E-mail</td><td class="px-6 py-4"><a class="brand-text underline underline-offset-2" href="mailto:info@virston.ru">info@virston.ru</a></td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Certs row -->
-        <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-px bg-white/15 border border-white/15">
-          <div class="bg-ink p-4 text-center">
-            <div class="display text-[20px] tracking-tighter">EAC</div>
-            <div class="mono text-[10px] uppercase tracking-wider text-white/55 mt-1">ТР ТС</div>
-          </div>
-          <div class="bg-ink p-4 text-center">
-            <div class="display text-[20px] tracking-tighter">РСТ</div>
-            <div class="mono text-[10px] uppercase tracking-wider text-white/55 mt-1">Декларация</div>
-          </div>
-          <div class="bg-ink p-4 text-center">
-            <div class="display text-[20px] tracking-tighter">СЭЗ</div>
-            <div class="mono text-[10px] uppercase tracking-wider text-white/55 mt-1">Роспотребнадзор</div>
-          </div>
-          <div class="bg-ink p-4 text-center">
-            <div class="display text-[20px] tracking-tighter">ТУ BY</div>
-            <div class="mono text-[10px] uppercase tracking-wider text-white/55 mt-1">Беларусь</div>
-          </div>
-        </div>
+      <div class="col-span-12 md:col-span-5 md:col-start-8 self-end">
+        <p class="text-[16px] text-steel leading-[1.6]">
+          Шесть причин, по которым нас выбирают в тендерах
+          и возвращаются с новыми объектами.
+        </p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ===== CTA / Form anchor ===== -->
-<section id="form" class="s bg-paper">
-  <div class="container-x">
-    <div class="bg-card border hairline-strong p-10 md:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 07 / Готовы говорить дальше</span>
-        </div>
-        <h2 class="display text-[40px] md:text-[60px] tracking-tighter">Расскажите<br/>о вашем объекте</h2>
-        <p class="text-[16px] text-steel mt-6 max-w-[520px] leading-[1.6]">
-          Выезд на обследование, техническое задание и предварительный расчёт — бесплатно. Ответ в течение одного рабочего дня.
-        </p>
+    <div class="ok-facts ok-facts-6">
+      <div class="ok-card">
+        <div class="n">01</div>
+        <div class="t">Цифры вместо обещаний</div>
+        <p>Паспорта, протоколы испытаний и метрики объектов — вместо слов «лидер» и «динамично развиваемся».</p>
       </div>
-      <div class="lg:col-span-5 flex flex-col gap-3">
-        <a href="index.html#form" class="btn-primary justify-center !py-4 !text-[15px]">Получить расчёт →</a>
-        <a href="index.html#projects" class="btn-secondary justify-center !py-4 !text-[15px]">Смотреть проекты →</a>
-        <div class="mt-3 pt-5 border-t hairline">
-          <div class="mono text-[11px] tracking-[.2em] uppercase text-mute">Прямой контакт</div>
-          <a href="tel:+74991100080" class="display text-[24px] tracking-tighter mt-1 block">+7 (499) 110-00-80</a>
-          <span class="text-[12px] text-steel">ПН—ПТ · 09:00—18:00 МСК</span>
-        </div>
+      <div class="ok-card">
+        <div class="n">02</div>
+        <div class="t">Один подрядчик</div>
+        <p>Проектирование → производство → монтаж → сервис в одном договоре и с одной ответственностью.</p>
       </div>
+      <div class="ok-card">
+        <div class="n">03</div>
+        <div class="t">Под параметры объекта</div>
+        <p>Нестандартные габариты, специфика техпроцесса и интеграция в SCADA — конструкторский отдел в штате.</p>
+      </div>
+      <div class="ok-card">
+        <div class="n">04</div>
+        <div class="t">Полный пакет документов</div>
+        <p>ЕАС, РСТ, ТУ, СЭЗ и протоколы испытаний — готовый комплект для тендеров и проектных организаций.</p>
+      </div>
+      <div class="ok-card">
+        <div class="n">05</div>
+        <div class="t">Сервис 18 месяцев</div>
+        <p>Гарантия и постгарантийное обслуживание, запчасти и ТО без остановки производства.</p>
+      </div>
+      <div class="ok-card">
+        <div class="n">06</div>
+        <div class="t">Три страны присутствия</div>
+        <p>Монтажные бригады и поддержка в RU · BY · KZ: от Калуги и Смоленска до Хоргоса и Алматы.</p>
+      </div>
+    </div>
+    <div class="ok-cta">
+      <a class="btn-primary" href="index.html#form">Получить расчёт →</a>
+      <a class="mono-link" href="proekty.html">Смотреть проекты →</a>
     </div>
   </div>
 </section>
