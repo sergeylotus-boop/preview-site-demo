@@ -348,7 +348,8 @@
   #form.form-dark select {
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230E0E10' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
     background-repeat:no-repeat; background-position:right 16px center; background-size:12px 8px; }
-  #form.form-dark select option { color:#0E0E10; background:#fff; }</style>
+  #form.form-dark select option { color:#0E0E10; background:#fff; }  /* ── Преимущества: моно-номера вместо иконок ── */
+  .adv-card .adv-n { font-family:'JetBrains Mono',monospace; font-size:11px; color:#E62B53; }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -442,9 +443,7 @@
         <span class="hero-line" style="color: rgb(224, 92, 120)">увлажнения</span>
       </h1>
       <p class="hero-lead max-w-[600px] text-white/80 leading-[1.55] rise d3">
-        Адиабатическое увлажнение туманом высокого давления.
-        Удержание RH 55—70% круглый год — без подтёков, без луж, без переувлажнения.
-        Энергопотребление в 6—10 раз ниже паровых систем.
+        Промышленные системы адиабатического увлажнения воздуха туманом высокого давления — без вентиляторов и сжатого воздуха. Гарантированное поддержание заданной влажности 55–70% с точностью до ±3% круглый год без конденсата и луж, с минимальным расходом электроэнергии.
       </p>
       <div class="hero-actions flex flex-wrap items-center gap-3 rise d4">
         <a href="index.html#form" class="btn-primary !text-[14px]">
@@ -456,13 +455,13 @@
     </div>
 
     <aside class="hero-app rise d5">
-      <div class="app-label">Где применяется</div>
+      <div class="app-label">Применимость</div><div class="app-label">Применимость</div>
       <ol>
-        <li><span class="n">01</span><span>Деревообработка, мебель</span></li>
-        <li><span class="n">02</span><span>Текстиль, лён, бумага</span></li>
-        <li><span class="n">03</span><span>Птицефабрики, тепличные хозяйства</span></li>
-        <li><span class="n">04</span><span>Полиграфия, типографии</span></li>
-        <li><span class="n">05</span><span>Серверные, ЦОД, музеи</span></li>
+        <li><span class="n">01</span><span>Деревообработка и мебельные цеха</span></li>
+        <li><span class="n">02</span><span>Типографии и полиграфия</span></li>
+        <li><span class="n">03</span><span>Текстильная и бумажная промышленность</span></li>
+        <li><span class="n">04</span><span>Производство упаковки и гофротары</span></li>
+        <li><span class="n">05</span><span>Фармацевтика и пищевые цеха</span></li>
       </ol>
     </aside>
   </div>
@@ -470,7 +469,12 @@
   <div class="relative border-t border-white/15 bg-ink/85 backdrop-blur-sm rise d6">
     <div class="container-x grid grid-cols-2 md:grid-cols-4">
       <div class="hero-metric pr-6 border-r border-white/10">
-        <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[01] RH в цехе</div>
+        <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">
+      <div class="hero-metric"><div class="metric-l">[01] ВЛАЖНОСТЬ В ЦЕХЕ</div><div class="metric-num display num mt-1 leading-none">55–70<span class="text-[16px] text-white/65 ml-2">%</span></div><div class="metric-cap">круглый год · точность ±3%</div></div>
+      <div class="hero-metric"><div class="metric-l">[02] РАСХОД ЭНЕРГИИ</div><div class="metric-num display num mt-1 leading-none">1,5–4,0<span class="text-[16px] text-white/65 ml-2">кВт</span></div><div class="metric-cap">испарение без нагрева</div></div>
+      <div class="hero-metric"><div class="metric-l">[03] РАЗМЕР КАПЛИ</div><div class="metric-num display num mt-1 leading-none">1–10<span class="text-[16px] text-white/65 ml-2">мкм</span></div><div class="metric-cap">мгновенно испаряется в воздухе</div></div>
+      <div class="hero-metric"><div class="metric-l">[04] ЗОН КОНТРОЛЯ</div><div class="metric-num display num mt-1 leading-none">От 1 до 22<span class="text-[16px] text-white/65 ml-2">зон</span></div><div class="metric-cap">независимое управление</div></div>
+    </div>
         <div class="metric-num display num mt-1 leading-none">55—70<span class="text-[18px] text-white/65 ml-2">%</span></div>
         <div class="text-[12px] text-white/65 mt-1">круглый год · ±3%</div>
       </div>
@@ -503,58 +507,57 @@
           <span class="brand-bar w-6 h-[2px]"></span>
           <span class="label-eyebrow">№ 01 / Применение</span>
         </div>
-        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Где работает<br/>увлажнение</h2>
+        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Где работает промышленное<br/>увлажнение</h2>
       </div>
       <div class="col-span-12 md:col-span-5 md:col-start-8 self-end">
         <p class="text-[16px] text-steel leading-[1.6]">
-          У каждой отрасли — свой риск по влажности: от древесной пыли и статики
-          до коробления бумаги и потерь рассады. Шесть типовых применений —
-          и проблемы, которые туман снимает в каждом.
+          У каждой отрасли — свои риски из-за сухого воздуха: от древесной пыли и статики до растрескивания упаковки и потерь урожая. Шесть ключевых сфер применения и задачи, которые решает система туманообразования.
         </p>
       </div>
     </div>
 
     <div class="app-grid">
       <article class="app-card">
-        <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/uvlag/molodech.png" alt="Ткацкий цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
-        <div class="app-num">01 / Деревообработка</div>
-        <div class="app-title">Древесная пыль на производстве</div>
-        <p class="app-desc">Сухой воздух поднимает мелкую пыль над станками, а статика притягивает её к заготовке и лаку. Удержание RH 55—65% связывает пыль и снимает заряд — меньше брака и уборок.</p>
-          <div class="app-btn"><a class="btn-primary !text-[14px]" href="proekty.html">Проекты <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a></div>
+        <div class="app-photo no-img" data-ph="Фото · Деревообработка"></div>
+        <div class="app-num">01 / Деревообработка и мебельные цеха</div>
+        <div class="app-title">Древесная пыль и рассыхание</div>
+        <p class="app-desc">Сухой воздух вызывает растрескивание заготовок, а мелкая пыль и статика портят лакокрасочный слой. Влажность 55–65% сохраняет геометрию древесины и снижает брак при покраске.</p>
+        <div class="app-btn"><a class="btn-primary !text-[14px]" href="proekty.html">Проекты <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a></div>
       </article>
       <article class="app-card">
-        <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/uvlag/tkach.png" alt="Ткацкий цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
-        <div class="app-num">02 / Текстиль</div>
-        <div class="app-title">Обрывность нити и пух</div>
-        <p class="app-desc">При RH ниже 45% волокно становится хрупким: обрывы на станках, пух и статика в цехе. RH 60—75% возвращает волокну эластичность и снижает простои.</p>
-          <div class="app-btn"><a class="btn-primary !text-[14px]" href="proekty.html">Проекты <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a></div>
+        <div class="app-photo" data-ph="Фото · Полиграфия"><img src="assets/uvlag/print.png" alt="Печатный цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
+        <div class="app-num">02 / Типографии и полиграфия</div>
+        <div class="app-title">Коробление бумаги и статика</div>
+        <p class="app-desc">Пересушенный лист деформируется, застревает в машине и копит статический заряд. Стабильная влажность 50–60% сохраняет точность приводки красок на протяжении всего тиража.</p>
+        <div class="app-btn"><a class="btn-primary !text-[14px]" href="proekty.html">Проекты <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a></div>
       </article>
       <article class="app-card">
-        <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/uvlag/warehouse.png" alt="Ткацкий цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
-        <div class="app-num">03 / Теплицы</div>
-        <div class="app-title">Микроклимат для рассады</div>
-        <p class="app-desc">Без контроля влажности рассада теряет тургор, рост замедляется. Туман держит стабильные RH 70—85% и одновременно снижает температуру под кровлей на 4—7 °C.</p>
-          <div class="app-btn"><a class="btn-primary !text-[14px]" href="proekty.html">Проекты <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a></div>
+        <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/uvlag/tkach.png" alt="Текстильный цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
+        <div class="app-num">03 / Текстильная и бумажная промышленность</div>
+        <div class="app-title">Обрыв нити и волокнистая пыль</div>
+        <p class="app-desc">При влажности ниже 45% волокно теряет эластичность: растёт число обрывов на станках и концентрация пуха в цехе. Поддержание 60–75% снижает простои оборудования и брак.</p>
+        <div class="app-btn"><a class="btn-primary !text-[14px]" href="proekty.html">Проекты <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a></div>
       </article>
       <article class="app-card">
-                <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/uvlag/lab.png" alt="Ткацкий цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
-        <div class="app-num">04 / Лаборатории</div>
-        <div class="app-title">Точность измерений</div>
-        <p class="app-desc">Пробы и реактивы меняют свойства при скачках влажности, оборудование дрейфует. Точное удержание RH 45—55% сохраняет воспроизводимость результатов.</p>
-          <div class="app-btn"><a class="btn-primary !text-[14px]" href="proekty.html">Проекты <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a></div>
+        <div class="app-photo no-img" data-ph="Фото · Упаковка и гофротара"></div>
+        <div class="app-num">04 / Производство упаковки и гофротары</div>
+        <div class="app-title">Растрескивание картона и брак склейки</div>
+        <p class="app-desc">Пересушенный гофрокартон ломается на линиях биговки и хуже схватывается клеем. Уровень влажности 55–65% сохраняет эластичность материала и стабильную скорость линии.</p>
+        <div class="app-btn"><a class="btn-primary !text-[14px]" href="proekty.html">Проекты <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a></div>
       </article>
       <article class="app-card">
-        <div class="app-photo" data-ph="Фото · Типографии"><img src="assets/uvlag/print.png" alt="Печатный цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
-        <div class="app-num">05 / Типографии</div>
-        <div class="app-title">Коробление листа и статика</div>
-        <p class="app-desc">Сухая бумага коробится, застревает в приводе и копит заряд на ламинации. RH 50—60% держит лист плоским, а совмещение красок — стабильным по всему тиражу.</p>
-          <div class="app-btn"><a class="btn-primary !text-[14px]" href="proekty.html">Проекты <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a></div>
+        <div class="app-photo no-img" data-ph="Фото · Фармацевтика и пищепром"></div>
+        <div class="app-num">05 / Фармацевтика и пищевые цеха</div>
+        <div class="app-title">Потеря массы и пыление сырья</div>
+        <p class="app-desc">Низкая влажность вызывает усушку продукции, электризацию упаковки и пыление порошков при фасовке. Поддержание 50–65% сохраняет вес, структуру и санитарные нормы в цехе.</p>
+        <div class="app-btn"><a class="btn-primary !text-[14px]" href="proekty.html">Проекты <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a></div>
       </article>
       <article class="app-card">
-<div class="app-photo" data-ph="Фото · Типографии"><img src="assets/uvlag/tkan.png" alt="Печатный цех с системой увлажнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>        <div class="app-num">06 / Производственные участки</div>
-        <div class="app-title">Пыль и перегрев</div>
-        <p class="app-desc">Мелкая пыль висит в воздухе цеха, летом температура превышает норму. Туман связывает пыль и охлаждает воздух на 5—8 °C — без луж на полу и оборудовании.</p>
-          <div class="app-btn"><a class="btn-primary !text-[14px]" href="proekty.html">Проекты <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a></div>
+        <div class="app-photo no-img" data-ph="Фото · Теплицы и грибные фермы"></div>
+        <div class="app-num">06 / Теплицы и грибные фермы</div>
+        <div class="app-title">Дефицит влаги и перегрев растений</div>
+        <p class="app-desc">В сухом воздухе растения замедляют рост, теряют тургор и снижают урожайность. Туман удерживает влажность 70–90% и дополнительно снижает температуру под кровлей на 4–7 °C.</p>
+        <div class="app-btn"><a class="btn-primary !text-[14px]" href="proekty.html">Проекты <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a></div>
       </article>
     </div>
   </div>
@@ -620,15 +623,17 @@
       <div class="col-span-12 md:col-span-6">
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 03 / Преимущества использования системы</span>
+          <span class="label-eyebrow">№ 03 / Преимущества адиабатического увлажнения</span>
         </div>
-        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Что даёт туман<br/>на производстве</h2>
+        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Эффект от внедрения<br/>систем увлажнения</h2>
       </div>
-      <div class="col-span-12 md:col-span-5 md:col-start-8 self-end">
-        <p class="text-[16px] text-steel leading-[1.6]">
-          Пять эффектов, которые заказчик ощущает в первый же сезон работы системы.
-        </p>
-      </div>
+      <div class="adv-grid">
+      <div class="adv-card"><div class="adv-n">01</div><div class="adv-title">Стабильное качество продукции</div><p class="adv-text">Исключает рассыхание, коробление и усушку гигроскопичных материалов. Поддержание влажности 55–70% снижает процент производственного брака в течение всего года.</p></div>
+      <div class="adv-card"><div class="adv-n">02</div><div class="adv-title">Минимальный расход энергии</div><p class="adv-text">Система работает без нагрева воды, компрессоров и вентиляторов. Затраты идут только на работу насоса высокого давления — от 1,5 до 4,0 кВт.</p></div>
+      <div class="adv-card"><div class="adv-n">03</div><div class="adv-title">Охлаждение воздуха в жару</div><p class="adv-text">Испарение микрокапель поглощает избыточное тепло в цехе, снижая температуру на 5–7 °C без кондиционеров и поддерживая требования охраны труда.</p></div>
+      <div class="adv-card"><div class="adv-n">04</div><div class="adv-title">Защита от электростатики</div><p class="adv-text">Устраняет статический заряд на линиях печати, перемотки, фасовки и сборки электроники — меньше остановок оборудования и слипания материалов.</p></div>
+      <div class="adv-card"><div class="adv-n">05</div><div class="adv-title">Снижение запылённости воздуха</div><p class="adv-text">Мелкодисперсный туман связывает витающую пыль в рабочей зоне без образования конденсата и луж, защищая узлы станков и дыхательные пути сотрудников.</p></div>
+    </div>
     </div>
 
     <div class="adv-grid">
