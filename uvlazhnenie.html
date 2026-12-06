@@ -257,17 +257,17 @@
   }
 
   /* ── № 03 Преимущества: карточки с иконками ── */
-  .adv-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(16px,1.6vw,24px); }
-  .adv-card { background:#fff; border:1px solid rgba(14,14,16,.1);
+  .bnf-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(16px,1.6vw,24px); }
+  .bnf-card { background:#fff; border:1px solid rgba(14,14,16,.1);
     padding:clamp(16px,1.8vw,26px); display:flex; flex-direction:column; gap:10px; }
-  .adv-icon { width:40px; height:40px; border:1px solid rgba(230,43,83,.45);
+  .bnf-icon { width:40px; height:40px; border:1px solid rgba(230,43,83,.45);
     display:flex; align-items:center; justify-content:center; color:#E62B53; flex-shrink:0; }
-  .adv-icon svg { width:22px; height:22px; }
-  .adv-title { font-family:'Manrope',sans-serif; font-weight:700; font-size:17px;
+  .bnf-icon svg { width:22px; height:22px; }
+  .bnf-title { font-family:'Manrope',sans-serif; font-weight:700; font-size:17px;
     line-height:1.15; letter-spacing:-.01em; color:#0E0E10; }
-  .adv-text { font-size:13px; color:#5B5C61; line-height:1.55; }
-  @media (max-width:1279px) { .adv-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-  @media (max-width:767px) { .adv-grid { grid-template-columns:1fr; } }
+  .bnf-text { font-size:13px; color:#5B5C61; line-height:1.55; }
+  @media (max-width:1279px) { .bnf-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  @media (max-width:767px) { .bnf-grid { grid-template-columns:1fr; } }
 
   /* ── № 04 Проекты: карусель ── */
   .prj-slider { margin-top:clamp(20px,3vh,36px); }
@@ -348,7 +348,16 @@
   #form.form-dark select {
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230E0E10' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
     background-repeat:no-repeat; background-position:right 16px center; background-size:12px 8px; }
-  #form.form-dark select option { color:#0E0E10; background:#fff; }</style>
+  #form.form-dark select option { color:#0E0E10; background:#fff; }  /* ── Защита описаний преимуществ от скрытия ── */
+  .bnf-card .bnf-text, .bnf-card p {
+    display:block !important;
+    height:auto !important;
+    max-height:none !important;
+    opacity:1 !important;
+    visibility:visible !important;
+    overflow:visible !important;
+    clip:auto !important;
+  }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -464,7 +473,7 @@
         <li><span class="n" style="color:inherit;">02</span><span>Типографии и полиграфия</span></li>
         <li><span class="n" style="color:inherit;">03</span><span>Текстильная и бумажная промышленность</span></li>
         <li><span class="n" style="color:inherit;">04</span><span>Производство упаковки и гофротары</span></li>
-        <li><span class="n" style="color:inherit;">05</span><span>Фармацевтика и пищевые цеха</span></li>
+        <li><span class="n" style="color:inherit;">05</span><span>Фармацевтика и пищевые цеха</span><span>Теплицы, грибные фермы, овощехранилища</span></li>
       </ol>
     </aside>
   </div>
@@ -631,31 +640,31 @@
       </div>
     </div>
 
-    <div class="adv-grid">
-      <div class="adv-card">
-        <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.6-3 7.6-7 9-4-1.4-7-4.4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <div class="adv-title">Стабильное качество продукции</div>
-        <p class="adv-text">Исключает рассыхание, коробление и усушку гигроскопичных материалов. Поддержание влажности 55–70% снижает процент производственного брака в течение всего года.</p>
+    <div class="bnf-grid">
+      <div class="bnf-card">
+        <div class="bnf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.6-3 7.6-7 9-4-1.4-7-4.4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div class="bnf-title">Стабильное качество продукции</div>
+        <p class="bnf-text">Исключает рассыхание, коробление и усушку гигроскопичных материалов. Поддержание влажности 55–70% снижает процент производственного брака в течение всего года.</p>
       </div>
-      <div class="adv-card">
-        <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
-        <div class="adv-title">Минимальный расход энергии</div>
-        <p class="adv-text">Система работает без нагрева воды, компрессоров и вентиляторов. Затраты идут только на работу насоса высокого давления — от 1,5 до 4,0 кВт.</p>
+      <div class="bnf-card">
+        <div class="bnf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
+        <div class="bnf-title">Минимальный расход энергии</div>
+        <p class="bnf-text">Система работает без нагрева воды, компрессоров и вентиляторов. Затраты идут только на работу насоса высокого давления — от 1,5 до 4,0 кВт.</p>
       </div>
-      <div class="adv-card">
-        <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 14V5a2 2 0 0 0-4 0v9a4 4 0 1 0 4 0z"/><path d="M12 9v5"/></svg></div>
-        <div class="adv-title">Охлаждение воздуха в жару</div>
-        <p class="adv-text">Испарение микрокапель поглощает избыточное тепло в цехе, снижая температуру на 5–7 °C без кондиционеров и поддерживая требования охраны труда.</p>
+      <div class="bnf-card">
+        <div class="bnf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 14V5a2 2 0 0 0-4 0v9a4 4 0 1 0 4 0z"/><path d="M12 9v5"/></svg></div>
+        <div class="bnf-title">Охлаждение воздуха в жару</div>
+        <p class="bnf-text">Испарение микрокапель поглощает избыточное тепло в цехе, снижая температуру на 5–7 °C без кондиционеров и поддерживая требования охраны труда.</p>
       </div>
-      <div class="adv-card">
-        <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M18 16l.9 2.1L21 19l-2.1.9L18 22l-.9-2.1L15 19l2.1-.9L18 16z"/></svg></div>
-        <div class="adv-title">Защита от электростатики</div>
-        <p class="adv-text">Устраняет статический заряд на линиях печати, перемотки, фасовки и сборки электроники — меньше остановок оборудования и слипания материалов.</p>
+      <div class="bnf-card">
+        <div class="bnf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M18 16l.9 2.1L21 19l-2.1.9L18 22l-.9-2.1L15 19l2.1-.9L18 16z"/></svg></div>
+        <div class="bnf-title">Защита от электростатики</div>
+        <p class="bnf-text">Устраняет статический заряд на линиях печати, перемотки, фасовки и сборки электроники — меньше остановок оборудования и слипания материалов.</p>
       </div>
-      <div class="adv-card">
-        <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h8"/></svg></div>
-        <div class="adv-title">Снижение запылённости воздуха</div>
-        <p class="adv-text">Мелкодисперсный туман связывает витающую пыль в рабочей зоне без образования конденсата и луж, защищая узлы станков и дыхательные пути сотрудников.</p>
+      <div class="bnf-card">
+        <div class="bnf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h8"/></svg></div>
+        <div class="bnf-title">Снижение запылённости воздуха</div>
+        <p class="bnf-text">Мелкодисперсный туман связывает витающую пыль в рабочей зоне без образования конденсата и луж, защищая узлы станков и дыхательные пути сотрудников.</p>
       </div>
     </div>
   </div>
