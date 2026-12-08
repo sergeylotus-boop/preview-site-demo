@@ -345,7 +345,30 @@
   #cases .prj-btn:hover { background:#E62B53; border-color:#E62B53; color:#fff; }
   #cases .prj-dot { background:rgba(14,14,16,.25); }
   #cases .prj-dot.on { background:#E62B53; }
-  #cases .prj-counter { color:#8C8D92; }</style>
+  #cases .prj-counter { color:#8C8D92; }  /* ── Охлаждение: панель применимости в hero ── */
+  .oh-app { position:absolute; right:clamp(20px,4vw,64px); top:42%; transform:translateY(-50%);
+    width:min(430px,44%); background:rgba(14,14,16,.55); border:1px solid rgba(255,255,255,.16);
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); padding:16px 20px 10px; }
+  .oh-app-label { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em;
+    text-transform:uppercase; color:rgba(255,255,255,.6); margin-bottom:6px; }
+  .oh-app-row { display:flex; gap:14px; align-items:baseline; padding:9px 0;
+    border-top:1px solid rgba(255,255,255,.12); font-size:13px; color:rgba(255,255,255,.85); }
+  .oh-app-label + .oh-app-row { border-top:0; }
+  .oh-app-row .n { font-family:'JetBrains Mono',monospace; font-size:11px; }
+  @media (max-width:1023px) {
+    .oh-app { position:static; transform:none; width:auto; margin:20px 0 0; }
+  }  /* ── Охлаждение: панель применимости справа и компактно ── */
+  .hero-app { position:static; transform:none;
+    width:min(430px,42%); margin-left:auto; }
+  @media (max-width:1023px) {
+    .hero-app { width:auto; margin-left:0; }
+  }  /* ── Охлаждение: панель — абсолют над чёрной полосой ── */
+  .hero-app { position:absolute; bottom:auto; margin:0;
+    top:clamp(170px,26vh,300px); right:clamp(20px,4vw,64px);
+    width:min(430px,42%); }
+  @media (max-width:1023px) {
+    .hero-app { position:static; top:auto; right:auto; width:auto; margin:20px 0 0; }
+  }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -413,7 +436,7 @@
 </div>
 
 <!-- ===== HERO · ОХЛАЖДЕНИЕ ===== -->
-<section class="hero-fit relative bg-ink text-white overflow-hidden">
+<section class="hero-fit relative bg-ink text-white overflow-hidden" style="position:relative;">
   <div class="absolute inset-0">
     <img src="assets/index/auto-paint.png" alt="" class="hero-bgimg absolute inset-0 w-full h-full object-cover object-center" />
     <div class="absolute inset-0 hero-shadow"></div>
@@ -431,7 +454,7 @@
     <div>
       <div class="hero-eyebrow flex items-center gap-3 rise d2">
         <span class="brand-bar w-9 h-[3px]"></span>
-        <span class="mono text-[11px] tracking-[.2em] uppercase text-white/85">Готовое решение · адиабатика</span>
+        <span class="mono text-[11px] tracking-[.2em] uppercase text-white/85">ИНЖЕНЕРНЫЕ СИСТЕМЫ · АДИАБАТИКА</span>
       </div>
       <h1 class="hero-title display text-white rise d2">
         <span class="hero-line">Адиабатическое</span>
@@ -439,9 +462,7 @@
         <span class="hero-line" style="color: rgb(224, 92, 120)">воздуха</span>
       </h1>
       <p class="hero-lead max-w-[600px] text-white/80 leading-[1.55] rise d3">
-        Снижение температуры воздуха на 8—12 °C без компрессорного оборудования.
-        Аэрозоль 10—40 мкм испаряется на лету, забирая тепло из окружающей среды.
-        Расход энергии — в 10 раз ниже, чем у промышленных кондиционеров.
+        Промышленные системы адиабатического охлаждения воздуха ТМ VIRSTON. Снижаем температуру в цехах и на производственных площадках на 5–7 °C за счёт поглощения тепла при мгновенном испарении мелкодисперсного тумана — без сырости, конденсата, фреона и компрессоров. Энергопотребление в 10 раз ниже промышленных кондиционеров.
       </p>
       <div class="hero-actions flex flex-wrap items-center gap-3 rise d4">
         <a href="index.html#form" class="btn-primary !text-[14px]">
@@ -450,6 +471,16 @@
         </a>
         <a href="#cases" class="btn-on-dark">Решения</a>
       </div>
+    <aside class="hero-app rise d5">
+      <div class="app-label">Применимость</div>
+      <ol>
+        <li><span class="n" style="color:inherit;">01</span><span>Автопром и окрасочные камеры</span></li>
+        <li><span class="n" style="color:inherit;">02</span><span>Металлургия и литейные цеха</span></li>
+        <li><span class="n" style="color:inherit;">03</span><span>Металлообработка и сварка</span></li>
+        <li><span class="n" style="color:inherit;">04</span><span>Литьё пластика</span></li>
+        <li><span class="n" style="color:inherit;">05</span><span>Чиллеры, градирни и драйкулеры</span></li>
+      </ol>
+    </aside>
     </div>
 
     
@@ -458,24 +489,25 @@
   <div class="relative border-t border-white/15 bg-ink/85 backdrop-blur-sm rise d6">
     <div class="container-x grid grid-cols-2 md:grid-cols-4">
       <div class="hero-metric pr-6 border-r border-white/10">
-        <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[01] ΔT</div>
-        <div class="metric-num display num mt-1 leading-none">−8…12<span class="text-[18px] text-white/65 ml-2">°C</span></div>
-        <div class="text-[12px] text-white/65 mt-1">от температуры воздуха</div>
+        
+    <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[01] СНИЖЕНИЕ ТЕМПЕРАТУРЫ</div>
+        <div class="metric-num display num mt-1 leading-none">на 5–7<span class="text-[18px] text-white/65 ml-2">°C</span></div>
+        <div class="text-[12px] text-white/65 mt-1">от исходного воздуха</div>
       </div>
       <div class="hero-metric px-6 md:border-r border-white/10">
-        <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[02] Энергия</div>
-        <div class="metric-num display num mt-1 leading-none"><span class="text-[18px] text-white/65 mr-2">в</span>10<span class="text-[16px] text-white/65 ml-2">× ниже</span></div>
-        <div class="text-[12px] text-white/65 mt-1">vs компрессорные системы</div>
+        <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[02] ЭНЕРГОПОТРЕБЛЕНИЕ</div>
+        <div class="metric-num display num mt-1 leading-none"><span class="text-[18px] text-white/65 mr-2">в</span>10<span class="text-[16px] text-white/65 ml-2">раз ниже</span></div>
+        <div class="text-[12px] text-white/65 mt-1">чем у кондиционеров</div>
       </div>
       <div class="hero-metric px-6 border-t border-white/10 md:border-t-0 border-r md:border-r border-white/10">
-        <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[03] Капля</div>
-        <div class="metric-num display num mt-1 leading-none">10—40<span class="text-[18px] text-white/65 ml-2">мкм</span></div>
+        <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[03] РАЗМЕР КАПЛИ</div>
+        <div class="metric-num display num mt-1 leading-none">5-15<span class="text-[18px] text-white/65 ml-2">мкм</span></div>
         <div class="text-[12px] text-white/65 mt-1">испаряется на лету</div>
       </div>
       <div class="hero-metric px-6 border-t border-white/10 md:border-t-0">
-        <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[04] Окупаемость</div>
-        <div class="metric-num display num mt-1 leading-none">1—2<span class="text-[16px] text-white/65 ml-2">сезона</span></div>
-        <div class="text-[12px] text-white/65 mt-1">по факту объектов</div>
+        <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[04] ОКУПАЕМОСТЬ</div>
+        <div class="metric-num display num mt-1 leading-none">1–2<span class="text-[16px] text-white/65 ml-2">сезона</span></div>
+        <div class="text-[12px] text-white/65 mt-1">на действующих объектах</div>
       </div>
     </div>
   </div>
