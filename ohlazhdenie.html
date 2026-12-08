@@ -368,7 +368,10 @@
     width:min(430px,42%); }
   @media (max-width:1023px) {
     .hero-app { position:static; top:auto; right:auto; width:auto; margin:20px 0 0; }
-  }</style>
+  }    /* ── Охлаждение: нижняя граница карточек слайдера проектов ── */
+  .app-photo { border-bottom:1px solid #D9D7CF; }
+  /* ── Охлаждение: обводка карточек слайдера проектов ── */
+  .app-photo { border:1px solid #E3E1D9; }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -701,8 +704,7 @@
       </div>
       <div class="col-span-12 md:col-span-5 md:col-start-8 self-end">
         <p class="text-[16px] text-white/70 leading-[1.6]">
-          Три показательных объекта адиабатического охлаждения — все на автомобильных
-          производствах. Полный список — в разделе «Проекты».
+          Показательные проекты адиабатического охлаждения в автопроме и других отраслях промышленности. Многие системы введены в эксплуатацию несколько лет назад и бесперебойно работают на предприятиях до сих пор. Полный список объектов — в разделе «Проекты».
         </p>
       </div>
     </div>
@@ -711,36 +713,50 @@
       <button type="button" id="prjPrev" class="prj-arrow left" aria-label="Предыдущий объект"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <button type="button" id="prjNext" class="prj-arrow right" aria-label="Следующий объект"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <div class="prj-viewport">
-        <div class="prj-track" id="prjTrack">
-          <article class="prj-card">
-            <div class="prj-photo no-img" data-ph="Фото · объект"></div>
+        <div class="prj-track" id="prjTrack"><article class="prj-card">
+            <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/ohlazhdenie/hyundai.png" alt="Объект охлаждения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
             <div class="prj-body">
               <div class="prj-top"><span class="loc">· Калуга</span><span class="tag">Автопром</span></div>
-              <div class="prj-name">ФОЛЬКСВАГЕН Груп Рус</div>
-              <p class="prj-desc">Охлаждение кузовов автомобилей перед покраской. Снижение температуры на 8—15°C, стабильное качество ЛКП.</p>
+              <div class="prj-name">Автозавод АГР (экс-Volkswagen Group Rus)</div>
+              <p class="prj-desc">Охлаждение кузовов автомобилей перед покраской. Снижение температуры на 5–7 °C, стабильное качество лакокрасочного покрытия.</p>
             </div>
           </article>
-          <article class="prj-card">
-            <div class="prj-photo" data-ph="Фото · объект"><img src="assets/ohlazhdenie/hyundai.png" alt="Hyundai Motor Manufacturing — адиабатическое охлаждение кузовов" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
+      <article class="prj-card">
+            <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/ohlazhdenie/hyundai.png" alt="Объект охлаждения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
             <div class="prj-body">
               <div class="prj-top"><span class="loc">· Сестрорецк</span><span class="tag">Автопром</span></div>
-              <div class="prj-name">Hyundai Motor Manufacturing</div>
-              <p class="prj-desc">Охлаждение производственного участка и кузовов авто. Адиабатическая система вместо кондиционирования цеха.</p>
+              <div class="prj-name">Автозавод АГР (экс-Hyundai Motor Manufacturing)</div>
+              <p class="prj-desc">Охлаждение производственного участка и кузовов авто. Адиабатическая система вместо энергоёмкого кондиционирования цеха.</p>
             </div>
           </article>
-          <article class="prj-card">
-            <div class="prj-photo no-img" data-ph="Фото · объект"></div>
+      <article class="prj-card">
+            <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/ohlazhdenie/hyundai.png" alt="Объект охлаждения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
             <div class="prj-body">
               <div class="prj-top"><span class="loc">· Калуга · Грабцево</span><span class="tag">Автопром</span></div>
-              <div class="prj-name">Volkswagen Group Rus</div>
-              <p class="prj-desc">Адиабатическое охлаждение и контроль RH 55±5% на участке покраски. Интеграция в АСУ ТП через Modbus TCP.</p>
+              <div class="prj-name">Автозавод АГР (экс-Volkswagen Group Rus)</div>
+              <p class="prj-desc">Адиабатическое охлаждение и поддержание влажности 55 ± 5 % на окрасочной линии. Интеграция в АСУ ТП по протоколу Modbus TCP</p>
             </div>
           </article>
-        </div>
+      <article class="prj-card">
+            <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/ohlazhdenie/hyundai.png" alt="Объект охлаждения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
+            <div class="prj-body">
+              <div class="prj-top"><span class="loc">· Рязань</span><span class="tag">Стройиндустрия</span></div>
+              <div class="prj-name">Завод Лоджикруф (ТехноНИКОЛЬ)</div>
+              <p class="prj-desc">Охлаждение цеха с высокими тепловыделениями на 5 °C и здоровый микроклимат для сотрудников. Верхний контур распыления нейтрализует тепло от технологических линий без следов влаги на продукции и оборудовании.</p>
+            </div>
+          </article>
+      <article class="prj-card">
+            <div class="app-photo" data-ph="Фото · Текстиль"><img src="assets/ohlazhdenie/hyundai.png" alt="Объект охлаждения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div>
+            <div class="prj-body">
+              <div class="prj-top"><span class="loc">· Белоозёрск</span><span class="tag">Металлургия</span></div>
+              <div class="prj-name">Белинвестторг-Сплав (1AK-GROUP)</div>
+              <p class="prj-desc">Локальное адиабатическое охлаждение плавильного цеха. Система снижает тепловую нагрузку в горячей зоне и даёт дополнительный эффект пылеподавления без попадания влаги на оборудование.</p>
+            </div>
+          </article></div>
       </div>
       <div class="prj-nav">
         <div class="prj-dots" id="prjDots"></div>
-        <span class="prj-counter mono" id="prjCounter">01 / 03</span>
+        <span class="prj-counter mono" id="prjCounter">01 / 05</span>
       </div>
     </div>
   </div>
