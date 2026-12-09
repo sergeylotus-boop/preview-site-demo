@@ -244,7 +244,9 @@
     .mon-prj-head { grid-template-columns:1fr; align-items:start; }
     .mon-prj-card { flex:0 0 100%; }
     .mon-req-grid { grid-template-columns:1fr; }
-  }</style>
+  }  /* ── monitoring: линия заявки дотянута до формы ── */
+  .mon-req-line { margin-right:-48px; }
+  @media (max-width:1023px) { .mon-req-line { margin-right:0; } }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -522,7 +524,7 @@
       <div>
         <h2 class="display tracking-tighter" style="font-size:clamp(30px,3.4vw,48px);line-height:1.08;margin:0 0 18px;color:#fff;">Расчёт системы<br/><span class="brand-text">мониторинга</span></h2>
         <p style="margin:0;font-size:15px;line-height:1.65;color:rgba(255,255,255,.72);max-width:460px;">Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня.</p>
-        <div style="height:1px;background:rgba(255,255,255,.2);margin:28px 0;"></div>
+        <div class="mon-req-line" style="height:1px;background:rgba(255,255,255,.2);margin:28px 0;"></div>
         <div class="label-eyebrow" style="margin:0 0 12px;color:rgba(255,255,255,.55);">Или напрямую</div>
         <div style="display:flex;flex-direction:column;gap:6px;">
           <a href="tel:+74991100080" class="display" style="font-size:22px;font-weight:700;color:#fff;text-decoration:none;">+7 (499) 110-00-80</a>
