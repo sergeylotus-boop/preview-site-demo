@@ -211,7 +211,40 @@
   }
   @media (max-height:560px) { .hero-fit { min-height:0; } }
   @media (prefers-reduced-motion:reduce) { .hero-bgimg { animation:none; } .hero-fit .rise { animation:none; } }
-</style>
+  /* ── monitoring: выгоды № 01 ── */
+  .mon-b-head { display:grid; grid-template-columns:1.1fr .9fr; gap:32px; align-items:end; margin:0 0 36px; }
+  .mon-b-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  
+  
+  @media (max-width:1023px) {
+    .mon-b-head { grid-template-columns:1fr; align-items:start; }
+    .mon-b-grid { grid-template-columns:1fr; }
+  }  /* ── monitoring: переход 01→02 и страховка сетки ── */
+  .mon-b-head > *, .mon-b-grid > * { min-width:0; }
+  .mon-b-card { min-width:0; overflow-wrap:break-word; }
+  .mon-b-head p { overflow-wrap:break-word; }  /* ── без hover-теней и подъёма на карточках ── */
+  [class*="card"]:hover, [class*="prj"]:hover, [class*="prod"]:hover,
+  [class*="bnf"]:hover, [class*="tile"]:hover, .mon-b-card:hover {
+    box-shadow:none !important; transform:none !important;
+  }  /* ── monitoring: joined cards 01 ── */
+  .mon-b-grid > .mon-b-card + .mon-b-card { border-left:1px solid #E3E1D9; }
+  @media (max-width:1023px) {
+    .mon-b-grid { grid-template-columns:1fr !important; }
+    .mon-b-grid > .mon-b-card + .mon-b-card { border-left:0 !important; border-top:1px solid #E3E1D9; }
+  }  /* ── monitoring: проекты и заявка ── */
+  .mon-prj-head { display:grid; grid-template-columns:1.1fr .9fr; gap:32px; align-items:end; margin:0 0 40px; }
+  .mon-prj-track { display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -ms-overflow-style:none; padding:4px; }
+  .mon-prj-track::-webkit-scrollbar { display:none; }
+  .mon-prj-card { flex:0 0 calc((100% - 40px)/3); scroll-snap-align:start; background:#fff; min-width:0; border:1px solid #E3E1D9; }
+  .mon-req-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:48px; align-items:start; }
+  .mon-f-input:focus { border-color:#E62B53; outline:none; }
+  .mon-f-input::placeholder { color:#A9AAB0; }
+  .mon-f-btn:hover { background:#C81F45; }
+  @media (max-width:1023px) {
+    .mon-prj-head { grid-template-columns:1fr; align-items:start; }
+    .mon-prj-card { flex:0 0 100%; }
+    .mon-req-grid { grid-template-columns:1fr; }
+  }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -363,11 +396,11 @@
           <span class="brand-bar w-6 h-[2px]"></span>
           <span class="label-eyebrow">№ 01 / Что решает система</span>
         </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Без мониторинга —<br/>вслепую</h2>
+        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Свойства системы<br/><span class="brand-text">в выгоду для бизнеса</span></h2>
       </div>
       <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
         <p class="text-[17px] text-steel leading-[1.55] max-w-[540px]">
-          Без постоянного контроля климатических параметров отклонения от нормы обнаруживаются постфактум — когда брак уже произведён, оборудование вышло из строя или норматив уже нарушен.
+          Каждая функция автоматизированного мониторинга VIRSTON закрывает конкретную задачу эксплуатации — от защиты дорогостоящих насосов от аварий до сокращения затрат на обслуживание оборудования VIRSTON и сторонних систем.
         </p>
       </div>
     </div>
@@ -376,473 +409,153 @@
       <div class="p-8">
         <div class="flex items-start justify-between mb-12">
           <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">01</span>
-          <span class="display num text-[40px] brand-text">−</span>
+          <span class="display num text-[40px] brand-text">24/7</span>
         </div>
-        <h3 class="display text-[24px] tracking-tighter">Поздно узнаём о проблеме</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Без датчиков и журнала событий отклонение влажности или давления замечают только когда видны последствия — брак, поломка, авария.</p>
+        <h3 class="display text-[24px] tracking-tighter">Непрерывный опрос датчиков</h3>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Система круглосуточно отслеживает температуру, влажность, запылённость и давление в реальном времени — это позволяет заметить отклонения до сбоя в цеху и полностью исключить ручные обходы.</p>
       </div>
       <div class="p-8">
         <div class="flex items-start justify-between mb-12">
           <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">02</span>
-          <span class="display num text-[40px] brand-text">×N</span>
+          <span class="display num text-[40px] brand-text">−70 %</span>
         </div>
-        <h3 class="display text-[24px] tracking-tighter">Выезды на объект</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Без удалённого доступа любая проверка состояния системы требует физического присутствия специалиста — это время и затраты.</p>
+        <h3 class="display text-[24px] tracking-tighter">Удалённая диагностика и доступ</h3>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Инженер видит состояние агрегатов и историю событий дистанционно с ПК или смартфона, благодаря чему количество выездов на объект снижается до 70 %, а реакция на сбой занимает минуты.</p>
       </div>
       <div class="p-8">
         <div class="flex items-start justify-between mb-12">
           <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">03</span>
-          <span class="display num text-[40px] brand-text">?</span>
+          <span class="display num text-[40px] brand-text">1 ОКНО</span>
         </div>
-        <h3 class="display text-[24px] tracking-tighter">Нет данных для отчёта</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Для тендерной документации, аудита или подтверждения соблюдения регламента нужна история показаний — без журнала её нет.</p>
+        <h3 class="display text-[24px] tracking-tighter">Интеграция в единую сеть</h3>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Платформа объединяет установки VIRSTON и стороннее оборудование в общий контур АСУ ТП, избавляя предприятие от разрозненных пультов и упрощая контроль всех систем.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ===== PRINCIPLE ===== -->
-<section class="s bg-card border-y hairline">
-  <div class="container-x">
-    <div class="grid-12 mb-14">
-      <div class="col-span-12 md:col-span-5">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 02 / Принцип работы</span>
-        </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Данные —<br/>в реальном времени</h2>
-      </div>
-      <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
-        <p class="text-[17px] text-steel leading-[1.55] max-w-[540px]">
-          Датчики на объекте передают показания на контроллер, контроллер — в систему мониторинга. При выходе параметра за норму система уведомляет ответственного и может скорректировать работу оборудования автоматически.
-        </p>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div class="lg:col-span-7 bg-white border hairline-strong p-8 md:p-12">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div>
-            <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">01 / Сбор данных</div>
-            <h3 class="display text-[20px] tracking-tighter mb-2">Датчики на объекте</h3>
-            <p class="text-[13px] text-steel leading-[1.6]">Влажность, температура, давление в магистрали, состояние насосов и форсунок — показания снимаются непрерывно.</p>
-          </div>
-          <div>
-            <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">02 / Обработка</div>
-            <h3 class="display text-[20px] tracking-tighter mb-2">Контроллер и журнал</h3>
-            <p class="text-[13px] text-steel leading-[1.6]">Шкаф управления сверяет показания с уставками, ведёт журнал событий, при отклонении формирует тревогу.</p>
-          </div>
-          <div>
-            <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">03 / Доступ и реакция</div>
-            <h3 class="display text-[20px] tracking-tighter mb-2">Уведомление и контроль</h3>
-            <p class="text-[13px] text-steel leading-[1.6]">Ответственный получает уведомление и может посмотреть состояние системы или вмешаться удалённо.</p>
-          </div>
-        </div>
-        <div class="dot-rule mt-10 mb-6"></div>
-        <div class="grid grid-cols-3 gap-6 text-[13px]">
-          <div><div class="mono text-[10px] uppercase tracking-[.18em] text-mute">Опрос датчиков</div><div class="display num text-[22px] mt-1">каждые 5—30 сек</div><p class="text-[12px] text-steel mt-1">настраивается под объект</p></div>
-          <div><div class="mono text-[10px] uppercase tracking-[.18em] text-mute">Уведомления</div><div class="display num text-[22px] mt-1">SMS · e-mail</div><p class="text-[12px] text-steel mt-1">при выходе за уставки</p></div>
-          <div><div class="mono text-[10px] uppercase tracking-[.18em] text-mute">Интеграция</div><div class="display num text-[22px] mt-1">Modbus TCP</div><p class="text-[12px] text-steel mt-1">в АСУ ТП объекта</p></div>
-        </div>
-      </div>
-
-      <div class="lg:col-span-5 bg-ink text-white p-8 md:p-10 flex flex-col justify-between">
-        <div>
-          <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55 mb-4">Почему это важно</div>
-          <h3 class="display text-[28px] tracking-tighter leading-[1.1]">Аварию дешевле<br/><span class="brand-text">предупредить, чем устранить</span></h3>
-          <p class="text-[14px] text-white/70 mt-5 leading-[1.6]">
-            Падение давления в магистрали, забитая форсунка, отказ насоса — без мониторинга это обнаруживается визуально и поздно. С журналом событий и уведомлениями реакция занимает минуты, а не дни.
-          </p>
-        </div>
-        <ul class="mt-8 space-y-3 text-[13px]">
-          <li class="flex items-start gap-3"><span class="brand-text mono">·</span><span class="text-white/85">Раннее обнаружение отклонений и неисправностей</span></li>
-          <li class="flex items-start gap-3"><span class="brand-text mono">·</span><span class="text-white/85">История показаний для отчётности и аудита</span></li>
-          <li class="flex items-start gap-3"><span class="brand-text mono">·</span><span class="text-white/85">Меньше выездов специалистов на плановую проверку</span></li>
-        </ul>
-      </div>
-    </div>
+    <div aria-hidden="true" style="height:1px;background:rgba(14,14,16,.14);margin-top:64px;"></div>
   </div>
 </section>
 
 <!-- ===== TWO TYPES ===== -->
-<section class="s bg-paper">
+<section class="s" style="background:#F4F4F2;padding:88px 0;">
   <div class="container-x">
-    <div class="grid-12 mb-12">
-      <div class="col-span-12 md:col-span-5">
+    <div class="mon-prj-head">
+      <div>
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 03 / Что мониторим</span>
+          <span class="label-eyebrow" style="color:#8C8D92;">№ 03 / Проекты</span>
         </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Климат<br/>и оборудование</h2>
+        <h2 class="display tracking-tighter" style="color:#0E0E10;font-size:clamp(34px,4vw,56px);line-height:1.05;margin:0;">Выполненные<br/>объекты</h2>
       </div>
-      <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
-        <p class="text-[17px] text-steel leading-[1.55] max-w-[520px]">
-          Два направления мониторинга — параметры микроклимата на объекте и техническое состояние систем VIRSTON, которые этот климат поддерживают.
-        </p>
-      </div>
+      <p style="margin:0;color:#5B5C61;font-size:16px;line-height:1.6;max-width:560px;">
+        Системы мониторинга VIRSTON на автомобильных, птицеводческих и мясоперерабатывающих предприятиях и в стройиндустрии. Четыре объекта в слайдере, знаковый — ниже.
+      </p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <article class="bg-white border hairline-strong photo-zoom">
-        <div class="aspect-[4/3] overflow-hidden bg-card">
-          <img src="assets/index/warehouse.png" class="w-full h-full object-cover" alt="" />
-        </div>
-        <div class="p-8">
-          <div class="flex items-center justify-between mb-4">
-            <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">A · Климатический контроль</span>
-            <span class="text-[11px] mono text-steel">RH · T° · CO₂</span>
+    <div style="position:relative;">
+      <div id="monPrjTrack" class="mon-prj-track">
+        <div class="mon-prj-card">
+          <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:#EDEBE6;">
+            <img src="assets/ohlazhdenie/hyundai.png" alt="Автозавод АГР" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentNode.style.background='repeating-linear-gradient(45deg,#EDEBE6 0 10px,#E3E1DA 10px 20px)';" />
           </div>
-          <h3 class="display text-[30px] tracking-tighter">Влажность<br/>и температура объекта</h3>
-          <p class="text-[14px] text-steel mt-3 leading-[1.6]">
-            Распределённые датчики в разных зонах помещения. Сравнение фактических показаний с уставками, автоматическая корректировка работы систем увлажнения, осушения или охлаждения.
-          </p>
-          <div class="grid grid-cols-3 gap-4 mt-6 pt-6 border-t hairline">
-            <div><div class="mono text-[10px] uppercase tracking-wider text-mute">Точность</div><div class="display num text-[20px] mt-1">±2% RH</div></div>
-            <div><div class="mono text-[10px] uppercase tracking-wider text-mute">Точек</div><div class="display num text-[20px] mt-1">до 16</div></div>
-            <div><div class="mono text-[10px] uppercase tracking-wider text-mute">Опрос</div><div class="display num text-[20px] mt-1">5—30 сек</div></div>
+          <div style="padding:22px 26px 28px;">
+            <div style="display:flex;justify-content:space-between;gap:12px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;">
+              <span style="color:#8C8D92;">· Калуга</span><span style="color:#E62B53;">Автопром</span>
+            </div>
+            <h3 class="display" style="font-size:22px;letter-spacing:-.01em;color:#0E0E10;margin:12px 0 8px;font-weight:700;">Автозавод АГР (экс-Volkswagen Group Rus)</h3>
+            <p style="margin:0;font-size:14px;line-height:1.6;color:#5B5C61;">Мониторинг климата и давления в окрасочном корпусе: 24 датчика, журнал событий и интеграция в АСУ ТП через Modbus TCP.</p>
           </div>
         </div>
-      </article>
-      <article class="bg-white border hairline-strong photo-zoom">
-        <div class="aspect-[4/3] overflow-hidden bg-card">
-          <img src="assets/monitor/monitor-2.png" class="w-full h-full object-cover" alt="" />
-        </div>
-        <div class="p-8">
-          <div class="flex items-center justify-between mb-4">
-            <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">B · Контроль оборудования</span>
-            <span class="text-[11px] mono text-steel">Насосы · форсунки</span>
+        <div class="mon-prj-card">
+          <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:#EDEBE6;">
+            <img src="assets/uvlazhnenie/okskaya.png" alt="Окская птицефабрика" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentNode.style.background='repeating-linear-gradient(45deg,#EDEBE6 0 10px,#E3E1DA 10px 20px)';" />
           </div>
-          <h3 class="display text-[30px] tracking-tighter">Состояние систем<br/>пылеподавления и ВД</h3>
-          <p class="text-[14px] text-steel mt-3 leading-[1.6]">
-            Давление в магистрали, наработка насосов, состояние форсунок пушек пылеподавления. Раннее выявление засоров, утечек и износа — до того как это станет аварией.
-          </p>
-          <div class="grid grid-cols-3 gap-4 mt-6 pt-6 border-t hairline">
-            <div><div class="mono text-[10px] uppercase tracking-wider text-mute">Давление</div><div class="display num text-[20px] mt-1">70—100 бар</div></div>
-            <div><div class="mono text-[10px] uppercase tracking-wider text-mute">Наработка</div><div class="display num text-[20px] mt-1">моточасы</div></div>
-            <div><div class="mono text-[10px] uppercase tracking-wider text-mute">Сигнал</div><div class="display num text-[20px] mt-1">авария / норма</div></div>
+          <div style="padding:22px 26px 28px;">
+            <div style="display:flex;justify-content:space-between;gap:12px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;">
+              <span style="color:#8C8D92;">· Подмосковье</span><span style="color:#E62B53;">Птицеводство</span>
+            </div>
+            <h3 class="display" style="font-size:22px;letter-spacing:-.01em;color:#0E0E10;margin:12px 0 8px;font-weight:700;">Окская птицефабрика</h3>
+            <p style="margin:0;font-size:14px;line-height:1.6;color:#5B5C61;">Контроль микроклимата в птичниках и состояния насосных: SMS и e-mail при выходе за уставки, удалённый доступ с ПК и смартфона.</p>
           </div>
         </div>
-      </article>
+        <div class="mon-prj-card">
+          <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:#EDEBE6;">
+            <img src="assets/ohlazhdenie/1ak-GROUP.png" alt="Черкизово" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentNode.style.background='repeating-linear-gradient(45deg,#EDEBE6 0 10px,#E3E1DA 10px 20px)';" />
+          </div>
+          <div style="padding:22px 26px 28px;">
+            <div style="display:flex;justify-content:space-between;gap:12px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;">
+              <span style="color:#8C8D92;">· Тамбовская обл.</span><span style="color:#E62B53;">Мясокомбинат</span>
+            </div>
+            <h3 class="display" style="font-size:22px;letter-spacing:-.01em;color:#0E0E10;margin:12px 0 8px;font-weight:700;">Черкизово</h3>
+            <p style="margin:0;font-size:14px;line-height:1.6;color:#5B5C61;">Диспетчеризация климатических систем и дезбарьеров в едином окне: архив показаний 12 месяцев и отчёты для аудита.</p>
+          </div>
+        </div>
+        <div class="mon-prj-card">
+          <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:#EDEBE6;">
+            <img src="assets/ohlazhdenie/ryzan.png" alt="Завод Лоджикруф" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentNode.style.background='repeating-linear-gradient(45deg,#EDEBE6 0 10px,#E3E1DA 10px 20px)';" />
+          </div>
+          <div style="padding:22px 26px 28px;">
+            <div style="display:flex;justify-content:space-between;gap:12px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;">
+              <span style="color:#8C8D92;">· Рязань</span><span style="color:#E62B53;">Стройиндустрия</span>
+            </div>
+            <h3 class="display" style="font-size:22px;letter-spacing:-.01em;color:#0E0E10;margin:12px 0 8px;font-weight:700;">Завод Лоджикруф (ТехноНИКОЛЬ)</h3>
+            <p style="margin:0;font-size:14px;line-height:1.6;color:#5B5C61;">Мониторинг форсированного испарения и метеоусловий: автоостановка при сильном ветре, журнал наработки агрегатов.</p>
+          </div>
+        </div>
+      </div>
+      <button id="monPrjPrev" type="button" aria-label="Назад" style="position:absolute;left:-14px;top:36%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:#0E0E10;border:0;color:#fff;cursor:pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button id="monPrjNext" type="button" aria-label="Вперёд" style="position:absolute;right:-14px;top:36%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:#0E0E10;border:0;color:#fff;cursor:pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:22px;">
+      <div id="monPrjDash" style="display:flex;gap:6px;align-items:center;"></div>
+      <div id="monPrjCount" style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:#8C8D92;">01 / 02</div>
     </div>
   </div>
 </section>
 
-<!-- ===== INDUSTRIES TAPE ===== -->
-<section class="bg-card border-y hairline">
-  <div class="py-7">
-    <div class="container-x flex items-center gap-6 mb-4">
+<section class="s" style="background:#0E0E10;padding:88px 0;">
+  <div class="container-x">
+    <div class="flex items-center gap-3 mb-4">
       <span class="brand-bar w-6 h-[2px]"></span>
-      <span class="mono text-[11px] tracking-[.2em] uppercase text-steel">Где применяется</span>
+      <span class="label-eyebrow" style="color:rgba(255,255,255,.55);">№ 04 / Заявка</span>
     </div>
-    <div class="overflow-hidden relative">
-      <div class="tape whitespace-nowrap text-[20px] md:text-[26px] display tracking-tighter text-ink/85">
-        <span>Промышленные цеха</span><span class="brand-text">●</span>
-        <span>Складские комплексы</span><span class="brand-text">●</span>
-        <span>Карьеры и ГОКи</span><span class="brand-text">●</span>
-        <span>Цементные заводы</span><span class="brand-text">●</span>
-        <span>Автомобильные заводы</span><span class="brand-text">●</span>
-        <span>Тепличные комбинаты</span><span class="brand-text">●</span>
-        <span>КПП и погранпереходы</span><span class="brand-text">●</span>
-        <span>Порты и терминалы</span><span class="brand-text">●</span>
-        <span>Серверные и ЦОД</span><span class="brand-text">●</span>
-        <span>Пищевые производства</span><span class="brand-text">●</span>
-        <span>Промышленные цеха</span><span class="brand-text">●</span>
-        <span>Складские комплексы</span><span class="brand-text">●</span>
-        <span>Карьеры и ГОКи</span><span class="brand-text">●</span>
-        <span>Цементные заводы</span><span class="brand-text">●</span>
-        <span>Автомобильные заводы</span><span class="brand-text">●</span>
-        <span>Тепличные комбинаты</span><span class="brand-text">●</span>
-        <span>КПП и погранпереходы</span><span class="brand-text">●</span>
-        <span>Порты и терминалы</span><span class="brand-text">●</span>
-        <span>Серверные и ЦОД</span><span class="brand-text">●</span>
-        <span>Пищевые производства</span><span class="brand-text">●</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== SYSTEM COMPOSITION ===== -->
-<section class="s bg-paper">
-  <div class="container-x">
-    <div class="grid-12 mb-14">
-      <div class="col-span-12 md:col-span-5">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 04 / Состав системы</span>
-        </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Что входит<br/>в систему</h2>
-      </div>
-      <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
-        <p class="text-[17px] text-steel leading-[1.55] max-w-[520px]">
-          Полный комплекс — датчики, контроллер, шкаф с интерфейсом, канал связи. Поставка с готовой схемой подключения и интеграцией в существующую инфраструктуру объекта.
-        </p>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[rgba(14,14,16,0.12)] border hairline-strong">
-      <article class="bg-white p-6">
-        <div class="aspect-[5/4] mb-5 bg-card overflow-hidden"><img src="assets/index/pumps-workshop.png" class="w-full h-full object-cover"/></div>
-        <div class="mono text-[10px] uppercase tracking-[.18em] text-mute">01 / Датчики</div>
-        <h4 class="display text-[20px] tracking-tighter mt-1.5">Влажность · температура · давление</h4>
-        <p class="text-[13px] text-steel mt-2 leading-[1.55]">Распределённые точки измерения по объекту. Подключение по проводной шине или беспроводному каналу.</p>
-      </article>
-      <article class="bg-white p-6">
-        <div class="aspect-[5/4] mb-5 bg-card overflow-hidden"><img src="assets/ohlazhdenie/cabinet-control.jpg" class="w-full h-full object-cover"/></div>
-        <div class="mono text-[10px] uppercase tracking-[.18em] text-mute">02 / Контроллер</div>
-        <h4 class="display text-[20px] tracking-tighter mt-1.5">Сбор и обработка данных</h4>
-        <p class="text-[13px] text-steel mt-2 leading-[1.55]">Опрос датчиков, сравнение с уставками, формирование команд на исполнительные механизмы и тревог при отклонениях.</p>
-      </article>
-      <article class="bg-white p-6">
-        <div class="aspect-[5/4] mb-5 bg-card overflow-hidden"><img src="assets/index/cannon-spray.jpg" class="w-full h-full object-cover"/></div>
-        <div class="mono text-[10px] uppercase tracking-[.18em] text-mute">03 / Шкаф с HMI</div>
-        <h4 class="display text-[20px] tracking-tighter mt-1.5">Сенсорная панель управления</h4>
-        <p class="text-[13px] text-steel mt-2 leading-[1.55]">Локальный интерфейс на объекте — текущие показания, графики, журнал событий, ручное управление при необходимости.</p>
-      </article>
-      <article class="bg-white p-6">
-        <div class="aspect-[5/4] mb-5 bg-card overflow-hidden"><img src="assets/index/dezbarrier.png" class="w-full h-full object-cover"/></div>
-        <div class="mono text-[10px] uppercase tracking-[.18em] text-mute">04 / Канал связи</div>
-        <h4 class="display text-[20px] tracking-tighter mt-1.5">Ethernet · VPN</h4>
-        <p class="text-[13px] text-steel mt-2 leading-[1.55]">Подключение к локальной сети объекта. Для удалённого доступа — защищённый VPN-канал до сервера VIRSTON.</p>
-      </article>
-      <article class="bg-white p-6">
-        <div class="aspect-[5/4] mb-5 bg-card overflow-hidden"><img src="assets/index/auto-paint.png" class="w-full h-full object-cover"/></div>
-        <div class="mono text-[10px] uppercase tracking-[.18em] text-mute">05 / Уведомления</div>
-        <h4 class="display text-[20px] tracking-tighter mt-1.5">SMS · e-mail · push</h4>
-        <p class="text-[13px] text-steel mt-2 leading-[1.55]">Автоматическое оповещение ответственного лица при выходе параметров за допустимые границы.</p>
-      </article>
-      <article class="bg-white p-6">
-        <div class="aspect-[5/4] mb-5 bg-card overflow-hidden"><img src="assets/index/warehouse.png" class="w-full h-full object-cover"/></div>
-        <div class="mono text-[10px] uppercase tracking-[.18em] text-mute">06 / Интеграция в АСУ ТП</div>
-        <h4 class="display text-[20px] tracking-tighter mt-1.5">Modbus TCP · OPC UA</h4>
-        <p class="text-[13px] text-steel mt-2 leading-[1.55]">Передача данных в существующую SCADA-систему объекта — без дублирования инфраструктуры.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===== BENEFITS ===== -->
-<section id="cases" class="s bg-paper border-t hairline">
-  <div class="container-x">
-    <div class="grid-12 mb-12">
-      <div class="col-span-12 md:col-span-5">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 05 / Выгода и эффект</span>
-        </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Что даёт<br/>мониторинг</h2>
-      </div>
-      <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
-        <p class="text-[17px] text-steel leading-[1.55] max-w-[520px]">
-          Цифровой контроль — это снижение рисков аварий, экономия на выездах специалистов и данные для принятия решений.
-        </p>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <article class="bg-white border hairline p-7">
-        <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-4">01</div>
-        <h4 class="display text-[22px] tracking-tighter mb-2">Раннее обнаружение</h4>
-        <p class="text-[14px] text-steel leading-[1.6]">Отклонение параметра видно сразу, а не после того как оно стало проблемой на производстве.</p>
-      </article>
-      <article class="bg-white border hairline p-7">
-        <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-4">02</div>
-        <h4 class="display text-[22px] tracking-tighter mb-2">Меньше выездов</h4>
-        <p class="text-[14px] text-steel leading-[1.6]">Состояние системы видно удалённо — выезд специалиста требуется только при реальной необходимости.</p>
-      </article>
-      <article class="bg-white border hairline p-7">
-        <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-4">03</div>
-        <h4 class="display text-[22px] tracking-tighter mb-2">История для отчётности</h4>
-        <p class="text-[14px] text-steel leading-[1.6]">Журнал показаний за 30 дней — готовые данные для тендерной документации, аудита и регламентов.</p>
-      </article>
-      <article class="bg-white border hairline p-7">
-        <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-4">04</div>
-        <h4 class="display text-[22px] tracking-tighter mb-2">Продление ресурса</h4>
-        <p class="text-[14px] text-steel leading-[1.6]">Контроль наработки насосов и форсунок позволяет обслуживать оборудование по факту износа, а не по графику.</p>
-      </article>
-      <article class="bg-white border hairline p-7">
-        <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-4">05</div>
-        <h4 class="display text-[22px] tracking-tighter mb-2">Единая точка контроля</h4>
-        <p class="text-[14px] text-steel leading-[1.6]">Все системы VIRSTON на объекте — пылеподавление, увлажнение, охлаждение — в одном интерфейсе.</p>
-      </article>
-      <article class="bg-white border hairline p-7">
-        <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-4">06</div>
-        <h4 class="display text-[22px] tracking-tighter mb-2">Уведомления в реальном времени</h4>
-        <p class="text-[14px] text-steel leading-[1.6]">SMS или e-mail ответственному лицу — реакция на аварийную ситуацию занимает минуты.</p>
-      </article>
-    </div>
-
-    <div class="mt-10 flex items-center justify-between border-t hairline pt-6">
-      <span class="text-steel text-[14px]">Подберём решение мониторинга под состав оборудования вашего объекта.</span>
-      <a href="index.html#form" class="btn-secondary">Получить расчёт →</a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== COMPARE ===== -->
-<section class="s bg-ink text-white">
-  <div class="container-x">
-    <div class="grid-12 mb-14">
-      <div class="col-span-12 md:col-span-5">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-white/55">№ 06 / Сравнение</span>
-        </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter text-white">С мониторингом<br/>vs без него</h2>
-      </div>
-      <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
-        <p class="text-[17px] text-white/70 leading-[1.55] max-w-[520px]">
-          Разница не в стоимости оборудования, а в том, как быстро вы узнаёте о проблеме и сколько она успевает стоить компании.
-        </p>
-      </div>
-    </div>
-
-    <div class="border border-white/15">
-      <div class="grid grid-cols-3 text-[12px] mono uppercase tracking-[.18em] text-white/55 bg-white/[.04] border-b border-white/15">
-        <div class="p-5">Параметр</div>
-        <div class="p-5 border-l border-white/15">С мониторингом VIRSTON</div>
-        <div class="p-5 border-l border-white/15">Без мониторинга</div>
-      </div>
-      <div class="divide-y divide-white/10">
-        <div class="grid grid-cols-3"><div class="p-5 text-white/70">Обнаружение отклонения</div><div class="p-5 border-l border-white/15"><span class="display num text-[20px] brand-text">минуты</span></div><div class="p-5 border-l border-white/15"><span class="display num text-[20px] text-white/70">часы, дни</span></div></div>
-        <div class="grid grid-cols-3"><div class="p-5 text-white/70">Источник данных</div><div class="p-5 border-l border-white/15">датчики и журнал</div><div class="p-5 border-l border-white/15">визуальный осмотр</div></div>
-        <div class="grid grid-cols-3"><div class="p-5 text-white/70">Доступ к показаниям</div><div class="p-5 border-l border-white/15"><span class="brand-text">удалённо, 24/7</span></div><div class="p-5 border-l border-white/15"><span class="text-white/55">только на объекте</span></div></div>
-        <div class="grid grid-cols-3"><div class="p-5 text-white/70">История показаний</div><div class="p-5 border-l border-white/15"><span class="brand-text">30 дней</span></div><div class="p-5 border-l border-white/15"><span class="text-white/55">нет</span></div></div>
-        <div class="grid grid-cols-3"><div class="p-5 text-white/70">Плановые выезды</div><div class="p-5 border-l border-white/15">по факту необходимости</div><div class="p-5 border-l border-white/15">по фиксированному графику</div></div>
-        <div class="grid grid-cols-3"><div class="p-5 text-white/70">Отчётность и аудит</div><div class="p-5 border-l border-white/15">готовые данные</div><div class="p-5 border-l border-white/15">собираются вручную</div></div>
-        <div class="grid grid-cols-3"><div class="p-5 text-white/70">Интеграция в АСУ ТП</div><div class="p-5 border-l border-white/15"><span class="display num text-[20px]">да</span></div><div class="p-5 border-l border-white/15">недоступно</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== FAQ ===== -->
-<section class="s bg-paper">
-  <div class="container-x">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-      <div class="lg:col-span-4">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 07 / Частые вопросы</span>
-        </div>
-        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Что обычно<br/>спрашивают</h2>
-      </div>
-      <div class="lg:col-span-8">
-        <div class="border-t hairline-strong">
-          <details class="group border-b hairline-strong" open>
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Можно ли подключить мониторинг к уже установленному оборудованию?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              Да. Если на объекте уже стоят системы VIRSTON или совместимое оборудование с возможностью подключения датчиков, мониторинг добавляется без замены основного оборудования — устанавливаются датчики, контроллер и канал связи.
-            </p>
-          </details>
-          <details class="group border-b hairline-strong">
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Как происходит уведомление об аварии?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              При выходе параметра за заданные границы система отправляет уведомление ответственному лицу по SMS или e-mail. Список получателей и пороговые значения настраиваются индивидуально под объект.
-            </p>
-          </details>
-          <details class="group border-b hairline-strong">
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Можно ли интегрировать с нашей SCADA-системой?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              Да. Контроллер передаёт данные по протоколам Modbus TCP или OPC UA — это стандарт для большинства промышленных систем диспетчеризации. Интеграция обсуждается на этапе проектирования.
-            </p>
-          </details>
-          <details class="group border-b hairline-strong">
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Сколько занимает монтаж системы мониторинга?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              Для одного объекта с несколькими точками контроля — 2—5 дней включая пусконаладку. Для крупного промышленного комплекса с несколькими системами VIRSTON сроки обсуждаются индивидуально.
-            </p>
-          </details>
-          <details class="group border-b hairline-strong">
-            <summary class="flex items-center justify-between py-6">
-              <span class="display text-[20px] tracking-tighter pr-4">Безопасен ли удалённый доступ к системе?</span>
-              <span class="mono text-[20px] text-steel group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-[15px] text-steel pb-6 max-w-[640px] leading-[1.65]">
-              Удалённый доступ организован через защищённый VPN-канал, доступ только у авторизованных пользователей. Изменение критичных параметров оборудования требует дополнительного подтверждения.
-            </p>
-          </details>
+    <div class="mon-req-grid">
+      <div>
+        <h2 class="display tracking-tighter" style="font-size:clamp(30px,3.4vw,48px);line-height:1.08;margin:0 0 18px;color:#fff;">Расчёт системы<br/><span class="brand-text">мониторинга</span></h2>
+        <p style="margin:0;font-size:15px;line-height:1.65;color:rgba(255,255,255,.72);max-width:460px;">Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня.</p>
+        <div style="height:1px;background:rgba(255,255,255,.2);margin:28px 0;"></div>
+        <div class="label-eyebrow" style="margin:0 0 12px;color:rgba(255,255,255,.55);">Или напрямую</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a href="tel:+74991100080" class="display" style="font-size:22px;font-weight:700;color:#fff;text-decoration:none;">+7 (499) 110-00-80</a>
+          <a href="tel:+79253010555" class="display" style="font-size:22px;font-weight:700;color:#fff;text-decoration:none;">+7 (925) 301-05-55</a>
+          <a href="mailto:info@virston.ru" style="font-size:14px;color:rgba(255,255,255,.72);">info@virston.ru</a>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== FORM ===== -->
-<section id="form" class="s bg-ink text-white">
-  <div class="container-x">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-      <div class="lg:col-span-5">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-white/55">№ 08 / Заявка</span>
-        </div>
-        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Расчёт системы<br/>мониторинга</h2>
-        <p class="text-[16px] text-white/70 mt-6 max-w-[440px] leading-[1.55]">
-          Опишите объект — выезд на обследование, ТЗ и предварительный расчёт бесплатно. Готовое предложение в течение одного рабочего дня.
-        </p>
-        <div class="mt-10 border-t border-white/15 pt-6">
-          <div class="mono text-[11px] tracking-[.2em] uppercase text-white/55 mb-3">Или напрямую</div>
-          <a href="tel:+74991100080" class="display text-[28px] tracking-tighter block">+7 (499) 110-00-80</a>
-          <a href="mailto:info@virston.ru" class="text-[14px] text-white/85 mt-2 inline-block underline underline-offset-4">info@virston.ru</a>
-        </div>
-      </div>
-      <div class="lg:col-span-7">
-        <form class="bg-white text-ink p-8 border-l-4" style="border-left-color:var(--brand)" id="quickForm">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div class="md:col-span-2">
-              <label class="block text-[12px] mono uppercase tracking-wider text-mute mb-2">Тип объекта</label>
-              <select class="w-full p-3.5 border hairline-strong">
-                <option>Контроль влажности и температуры</option>
-                <option>Контроль систем пылеподавления</option>
-                <option>Контроль насосных установок ВД</option>
-                <option>Интеграция в существующую АСУ ТП / SCADA</option>
-                <option>Комплексный мониторинг нескольких систем</option>
-                <option>Не уверен — поможете определить</option>
-              </select>
-            </div>
-            <div class="md:col-span-2">
-              <label class="block text-[12px] mono uppercase tracking-wider text-mute mb-2">Объём и текущая температура</label>
-              <textarea rows="3" class="w-full p-3.5 border hairline-strong" placeholder="Цех 3000 м³, в летний день +34°C, нужно до +26°C. Конвейерная линия с покраской."></textarea>
-            </div>
-            <div>
-              <label class="block text-[12px] mono uppercase tracking-wider text-mute mb-2">Имя</label>
-              <input type="text" class="w-full p-3.5 border hairline-strong" placeholder="Иван Петров"/>
-            </div>
-            <div>
-              <label class="block text-[12px] mono uppercase tracking-wider text-mute mb-2">Компания</label>
-              <input type="text" class="w-full p-3.5 border hairline-strong" placeholder="ООО «…»"/>
-            </div>
-            <div>
-              <label class="block text-[12px] mono uppercase tracking-wider text-mute mb-2">Телефон *</label>
-              <input type="tel" required class="w-full p-3.5 border hairline-strong" placeholder="+7 (___) ___-__-__"/>
-            </div>
-            <div>
-              <label class="block text-[12px] mono uppercase tracking-wider text-mute mb-2">E-mail</label>
-              <input type="email" class="w-full p-3.5 border hairline-strong" placeholder="i.petrov@company.ru"/>
-            </div>
+      <form class="mon-f" style="display:block;width:100%;box-sizing:border-box;background:#fff;border-left:3px solid #E62B53;padding:28px 28px 24px;" onsubmit="event.preventDefault();var f=this;f.querySelector('.mon-f-fields').style.display='none';f.querySelector('.mon-f-ok').style.display='block';return false;">
+        <div class="mon-f-fields" style="display:block;">
+          <label class="mon-f-l" style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8C8D92;margin:0 0 6px;">Тип системы</label>
+          <select class="mon-f-input" style="display:block;width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #E3E1D9;background:#fff;font:14px 'Manrope',sans-serif;color:#0E0E10;margin:0 0 14px;">
+            <option>Пылеподавление</option><option>Увлажнение</option><option>Охлаждение</option><option>Дезбарьер</option><option>Форсированное испарение</option><option selected>Автоматизация и мониторинг</option><option>Сервис / ТО</option><option>Другое / не уверен</option>
+          </select>
+          <label class="mon-f-l" style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8C8D92;margin:0 0 6px;">Опишите объект и задачу</label>
+          <textarea class="mon-f-input" rows="3" placeholder="Тип объекта, площадь, регион, сроки." style="display:block;width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #E3E1D9;background:#fff;font:14px 'Manrope',sans-serif;color:#0E0E10;margin:0 0 14px;resize:vertical;"></textarea>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px;">
+            <div><label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8C8D92;margin:0 0 6px;">Имя и должность</label><input class="mon-f-input" type="text" placeholder="Иван Петров, главный инженер" style="display:block;width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #E3E1D9;background:#fff;font:14px 'Manrope',sans-serif;color:#0E0E10;"></div>
+            <div><label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8C8D92;margin:0 0 6px;">Компания</label><input class="mon-f-input" type="text" placeholder="ООО «...»" style="display:block;width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #E3E1D9;background:#fff;font:14px 'Manrope',sans-serif;color:#0E0E10;"></div>
           </div>
-          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-7 pt-6 border-t hairline">
-            <p class="text-[12px] text-mute leading-[1.55] max-w-[420px]">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных.</p>
-            <button type="submit" class="btn-primary self-start md:self-auto">Отправить заявку →</button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 18px;">
+            <div><label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8C8D92;margin:0 0 6px;">Телефон *</label><input class="mon-f-input" type="tel" required placeholder="+7 (___) __-__-__" style="display:block;width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #E3E1D9;background:#fff;font:14px 'Manrope',sans-serif;color:#0E0E10;"></div>
+            <div><label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8C8D92;margin:0 0 6px;">E-mail</label><input class="mon-f-input" type="email" placeholder="i.petrov@company.ru" style="display:block;width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #E3E1D9;background:#fff;font:14px 'Manrope',sans-serif;color:#0E0E10;"></div>
           </div>
-          <div id="thanks" class="hidden mt-5 p-4 bg-ink text-white">
-            <div class="display text-[18px] tracking-tighter">Принято. Спасибо.</div>
-            <p class="text-[13px] text-white/70 mt-1">Связь в течение рабочего дня.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;">
+            <p style="margin:0;font-size:12px;line-height:1.5;color:#8C8D92;max-width:420px;">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных. ООО «Инновации и Технологии» — резидент РФ.</p>
+            <button type="submit" class="mon-f-btn" style="display:inline-block;background:#E62B53;color:#fff;border:0;padding:14px 22px;font:700 14px 'Manrope',sans-serif;cursor:pointer;">Отправить заявку →</button>
           </div>
-        </form>
-      </div>
+        </div>
+        <div class="mon-f-ok" style="display:none;padding:20px 0;">
+          <div class="display" style="font-size:20px;font-weight:700;color:#0E0E10;margin:0 0 8px;">Принято. Спасибо.</div>
+          <p style="margin:0;font-size:14px;line-height:1.6;color:#5B5C61;">Связь в течение рабочего дня. Если задача срочная — позвоните <a href="tel:+74991100080" style="color:#E62B53;">+7 (499) 110-00-80</a>.</p>
+        </div>
+      </form>
     </div>
   </div>
 </section>
@@ -950,5 +663,25 @@
 })();
 </script>
   <script src="assets/shared/topbar.js" defer></script>
-</body>
+<script>
+(function(){
+  var tr=document.getElementById('monPrjTrack'); if(!tr) return;
+  var prev=document.getElementById('monPrjPrev'), next=document.getElementById('monPrjNext'),
+      cnt=document.getElementById('monPrjCount'), dash=document.getElementById('monPrjDash');
+  function step(){ var c=tr.querySelector('.mon-prj-card'); return c? c.getBoundingClientRect().width+20 : 320; }
+  function pages(){ return Math.max(1, Math.round((tr.scrollWidth-tr.clientWidth)/step())+1); }
+  function pad(n){ return (n<10?'0':'')+n; }
+  function upd(){
+    var p=pages(), cur=Math.min(p, Math.round(tr.scrollLeft/step())+1);
+    cnt.textContent=pad(cur)+' / '+pad(p);
+    if(dash.childElementCount!==p){ dash.innerHTML=''; for(var i=0;i<p;i++){ var s=document.createElement('span'); s.style.cssText='height:2px;width:24px;background:rgba(14,14,16,.22);transition:all .3s'; dash.appendChild(s); } }
+    for(var j=0;j<dash.children.length;j++){ var on=(j===cur-1); dash.children[j].style.background=on?'#E62B53':'rgba(14,14,16,.22)'; dash.children[j].style.width=on?'32px':'24px'; }
+    prev.style.opacity = tr.scrollLeft<8 ? '.4' : '1';
+    next.style.opacity = tr.scrollLeft > tr.scrollWidth-tr.clientWidth-8 ? '.4' : '1';
+  }
+  prev.addEventListener('click', function(){ tr.scrollBy({left:-step(), behavior:'smooth'}); });
+  next.addEventListener('click', function(){ tr.scrollBy({left:step(), behavior:'smooth'}); });
+  tr.addEventListener('scroll', upd); window.addEventListener('resize', upd); window.addEventListener('load', upd); upd();
+})();
+</script></body>
 </html>
