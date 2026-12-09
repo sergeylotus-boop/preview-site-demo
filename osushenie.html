@@ -207,7 +207,14 @@
   }
   @media (max-height:560px) { .hero-fit { min-height:0; } }
   @media (prefers-reduced-motion:reduce) { .hero-bgimg { animation:none; } .hero-fit .rise { animation:none; } }
-</style>
+  /* ── Испарение: карточки без вывоза/сброса/стройки ── */
+  .ev-nocell { padding:18px 20px; border:1px solid rgba(230,43,83,.45); background:#fff; }
+  .ev-nohead { display:flex; align-items:center; gap:10px; font-family:'Manrope',sans-serif;
+    font-weight:700; font-size:17px; color:#0E0E10; }
+  .ev-nohead svg { width:20px; height:20px; color:#E62B53; flex:0 0 auto; }
+  .ev-nomono { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.18em;
+    text-transform:uppercase; color:#8C8D92; margin:8px 0 6px; }
+  .ev-nodesc { font-size:13px; color:#5B5C61; line-height:1.5; margin:0; }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -354,13 +361,13 @@
       <div class="col-span-12 md:col-span-5">
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="label-eyebrow">№ 01 / Что решает система</span>
+          <span class="label-eyebrow">№ 01 / ЧТО РЕШАЕТ СИСТЕМА ИСПАРЕНИЯ</span>
         </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Влажность —<br/>скрытая угроза</h2>
+        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Избыточная вода<br/>скрытая угроза</h2>
       </div>
       <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
         <p class="text-[17px] text-steel leading-[1.55] max-w-[540px]">
-          Повышенная влажность воздуха — это коррозия металла, плесень на упаковке и стенах, слёживание сыпучих материалов и порча готовой продукции. Без контроля RH потери на складе становятся систематическими.
+          Накопление промышленных и карьерных стоков грозит прорывом дамб, штрафами и остановкой предприятия. Строительство очистных требует огромных бюджетов, а вывоз ассенизаторами обходится дорого. Системы VIRSTON BorChip утилизируют избыточную воду прямо на площадке.
         </p>
       </div>
     </div>
@@ -369,26 +376,26 @@
       <div class="p-8">
         <div class="flex items-start justify-between mb-12">
           <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">01</span>
-          <span class="display num text-[40px] brand-text">RH&gt;70%</span>
+          <span class="display num text-[40px] brand-text">×10</span>
         </div>
-        <h3 class="display text-[24px] tracking-tighter">Коррозия и плесень</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">При влажности выше 70% металл начинает корродировать за недели, на упаковке и стенах появляется плесень. Особенно критично для складов металлопроката и электроники.</p>
+        <h3 class="display text-[24px] tracking-tighter">Ускоренное испарение стоков</h3>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Мелкодисперсный распыл увеличивает площадь испарения в десятки раз: избыточные стоки и технические воды уходят в атмосферу в 10 раз быстрее естественного испарения — без строительства очистных и рейсов ассенизаторов.</p>
       </div>
       <div class="p-8">
         <div class="flex items-start justify-between mb-12">
           <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">02</span>
-          <span class="display num text-[40px] brand-text">−15%</span>
+          <span class="display num text-[40px] brand-text">СТОП</span>
         </div>
-        <h3 class="display text-[24px] tracking-tighter">Потери продукции</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Сыпучие материалы слёживаются и комкуются, бумага и картон деформируются, продукты питания теряют товарный вид. Потери на хранении растут вместе с влажностью.</p>
+        <h3 class="display text-[24px] tracking-tighter">Переполнение накопителей</h3>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Сезонные паводки и интенсивный приток технической воды быстро заполняют хвостохранилища, шламовые амбары и пруды-накопители. Превышение проектного уровня воды вынуждает предприятие снижать темпы добычи или полностью останавливать работу.</p>
       </div>
       <div class="p-8">
         <div class="flex items-start justify-between mb-12">
           <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">03</span>
-          <span class="display num text-[40px] brand-text">ГОСТ</span>
+          <span class="display num text-[40px] brand-text">ЭКО</span>
         </div>
-        <h3 class="display text-[24px] tracking-tighter">Требования к хранению</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Архивы, фармсклады и пищевые производства обязаны поддерживать нормативную влажность по ГОСТ и СанПиН. Без осушения соблюдать регламент невозможно.</p>
+        <h3 class="display text-[24px] tracking-tighter">Экологический контроль</h3>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Прорыв дамбы или несанкционированный сброс минерализованных и агрессивных вод ведут к крупным штрафам и претензиям надзорных органов. Установки VIRSTON поддерживают безопасный водный баланс без сброса стоков в окружающую среду.</p>
       </div>
     </div>
   </div>
@@ -403,11 +410,11 @@
           <span class="brand-bar w-6 h-[2px]"></span>
           <span class="label-eyebrow">№ 02 / Принцип работы</span>
         </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Воздух теряет<br/>лишнюю влагу</h2>
+        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Механическое<br/>испарение стоков</h2>
       </div>
       <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
         <p class="text-[17px] text-steel leading-[1.55] max-w-[540px]">
-          Воздух проходит через осушитель, влага конденсируется на холодном теплообменнике или поглощается адсорбентом, сухой воздух возвращается в помещение. Процесс непрерывный и полностью автоматический.
+          Насос забирает воду напрямую из пруда через систему фильтрации и подаёт на вихревые форсунки, формируя облако микрокапель. В вентиляторных моделях воздушный поток дополнительно поднимает факел вверх. Вода активно испаряется в воздухе, а остаток возвращается в периметр водоёма.
         </p>
       </div>
     </div>
@@ -416,41 +423,37 @@
       <div class="lg:col-span-7 bg-white border hairline-strong p-8 md:p-12">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">01 / Забор воздуха</div>
-            <h3 class="display text-[20px] tracking-tighter mb-2">Влажный воздух помещения</h3>
-            <p class="text-[13px] text-steel leading-[1.6]">Вентилятор прогоняет воздух из помещения через осушительный модуль с заданной производительностью.</p>
+            <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">01 / ЗАБОР И ФИЛЬТРАЦИЯ</div>
+            <h3 class="display text-[20px] tracking-tighter mb-2">Подача из пруда</h3>
+            <p class="text-[13px] text-steel leading-[1.6]">Насосный узел забирает воду напрямую из водоёма через систему фильтрации, защищающую форсунки от взвесей и механических примесей.</p>
           </div>
           <div>
-            <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">02 / Конденсация</div>
-            <h3 class="display text-[20px] tracking-tighter mb-2">Удаление влаги</h3>
-            <p class="text-[13px] text-steel leading-[1.6]">Влага оседает на холодном теплообменнике или поглощается осушающим элементом, конденсат отводится в дренаж.</p>
+            <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">02 / РАСПЫЛЕНИЕ ВОДЫ</div>
+            <h3 class="display text-[20px] tracking-tighter mb-2">Формирование тумана</h3>
+            <p class="text-[13px] text-steel leading-[1.6]">Вихревые форсунки VIRSTON разбивают воду в мелкодисперсный туман из капель 50-100 мкм, увеличивая площадь контакта с воздухом в сотни раз.</p>
           </div>
           <div>
-            <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">03 / Возврат воздуха</div>
-            <h3 class="display text-[20px] tracking-tighter mb-2">Сухой воздух обратно</h3>
-            <p class="text-[13px] text-steel leading-[1.6]">Осушенный воздух подаётся обратно в помещение. Система автоматически держит заданный уровень RH.</p>
+            <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">03 / ИСПАРЕНИЕ</div>
+            <h3 class="display text-[20px] tracking-tighter mb-2">Испарение в воздухе</h3>
+            <p class="text-[13px] text-steel leading-[1.6]">Факел поднимается напором форсунок или потоком вентилятора: до 50 % объёма испаряется в воздухе, а остаток возвращается в контур пруда.</p>
           </div>
         </div>
         <div class="dot-rule mt-10 mb-6"></div>
-        <div class="grid grid-cols-3 gap-6 text-[13px]">
-          <div><div class="mono text-[10px] uppercase tracking-[.18em] text-mute">Производительность</div><div class="display num text-[22px] mt-1">до 500 л/сутки</div><p class="text-[12px] text-steel mt-1">на единицу оборудования</p></div>
-          <div><div class="mono text-[10px] uppercase tracking-[.18em] text-mute">Точность</div><div class="display num text-[22px] mt-1">±2% RH</div><p class="text-[12px] text-steel mt-1">автоматическое поддержание</p></div>
-          <div><div class="mono text-[10px] uppercase tracking-[.18em] text-mute">Управление</div><div class="display num text-[22px] mt-1">по датчику RH</div><p class="text-[12px] text-steel mt-1">без участия персонала</p></div>
-        </div>
+        <div class="grid grid-cols-3 gap-6 text-[13px]"><div class="ev-nocell"><div class="ev-nohead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg><span>Без вывоза</span></div><div class="ev-nomono">ЭКОНОМИЯ НА ЛОГИСТИКЕ</div><p class="ev-nodesc">Никаких ассенизаторов и договоров с подрядчиками</p></div><div class="ev-nocell"><div class="ev-nohead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg><span>Без сброса</span></div><div class="ev-nomono">ЭКОЛОГИЧЕСКАЯ БЕЗОПАСНОСТЬ</div><p class="ev-nodesc">Никаких согласований и штрафов за превышение нормативов</p></div><div class="ev-nocell"><div class="ev-nohead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg><span>Без стройки</span></div><div class="ev-nomono">БЫСТРЫЙ ЗАПУСК</div><p class="ev-nodesc">Никаких капитальных затрат и новой инфраструктуры</p></div></div>
       </div>
 
       <div class="lg:col-span-5 bg-ink text-white p-8 md:p-10 flex flex-col justify-between">
         <div>
-          <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55 mb-4">Почему это нужно круглый год</div>
-          <h3 class="display text-[28px] tracking-tighter leading-[1.1]">Влажность скачет —<br/><span class="brand-text">риски не уходят</span></h3>
+          <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55 mb-4">ПОЧЕМУ ЭТО ЭФФЕКТИВНЕЕ ОЧИСТНЫХ И ВЫВОЗА</div>
+          <h3 class="display text-[28px] tracking-tighter leading-[1.1]">Водный баланс —<br/><span class="brand-text"><span style="color:#E62B53;">под полным контролем</span></span></h3>
           <p class="text-[14px] text-white/70 mt-5 leading-[1.6]">
-            Сезонные колебания влажности — весна и осень, перепады температур — приводят к точке росы внутри помещения. Конденсат на трубах, стенах и оборудовании появляется незаметно, а ущерб накапливается месяцами.
+            Естественное испарение с поверхности пруда не справляется с сезонными паводками и притоком стоков. Установки VIRSTON BorChip ускоряют процесс до 12 раз, а встроенная автоматика подстраивает факел под ветер и влажность.
           </p>
         </div>
         <ul class="mt-8 space-y-3 text-[13px]">
-          <li class="flex items-start gap-3"><span class="brand-text mono">·</span><span class="text-white/85">Защита металла, электроники и упаковки от коррозии</span></li>
-          <li class="flex items-start gap-3"><span class="brand-text mono">·</span><span class="text-white/85">Соблюдение нормативной влажности по ГОСТ и СанПиН</span></li>
-          <li class="flex items-start gap-3"><span class="brand-text mono">·</span><span class="text-white/85">Автоматическая работа без постоянного контроля персонала</span></li>
+          <li class="flex items-start gap-3"><span class="brand-text mono">·</span><span class="text-white/85">Устойчивость к агрессивным средам, солям и механическим примесям</span></li>
+          <li class="flex items-start gap-3"><span class="brand-text mono">·</span><span class="text-white/85">Автоматическая остановка при сильном ветре или высокой влажности</span></li>
+          <li class="flex items-start gap-3"><span class="brand-text mono">·</span><span class="text-white/85">Быстрый запуск без бетонирования берега и капитальных затрат</span></li>
         </ul>
       </div>
     </div>
