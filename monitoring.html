@@ -522,7 +522,7 @@
       <div>
         <h2 class="display tracking-tighter" style="font-size:clamp(30px,3.4vw,48px);line-height:1.08;margin:0 0 18px;color:#fff;">Расчёт системы<br/><span class="brand-text">мониторинга</span></h2>
         <p style="margin:0;font-size:15px;line-height:1.65;color:rgba(255,255,255,.72);max-width:460px;">Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня</p>
-        <div class="mon-req-line" style="height:1px;background:rgba(255,255,255,.2);margin:28px 0;"></div>
+        <div class="req-hairline" style="height:1px;background:rgba(255,255,255,.22);margin:28px 0;"></div>
         <div class="label-eyebrow" style="margin:0 0 12px;color:rgba(255,255,255,.55);">Или напрямую</div>
         <div style="display:flex;flex-direction:column;gap:6px;">
           <a href="tel:+74991100080" class="display" style="font-size:22px;font-weight:700;color:#fff;text-decoration:none;">+7 (499) 110-00-80</a>
@@ -682,5 +682,26 @@
   next.addEventListener('click', function(){ tr.scrollBy({left:step(), behavior:'smooth'}); });
   tr.addEventListener('scroll', upd); window.addEventListener('resize', upd); window.addEventListener('load', upd); upd();
 })();
-</script></body>
+</script><script>
+/* req-line-align: серая линия заявки — до середины красной полоски формы по горизонтали и по вертикали */
+(function(){
+  function align(){
+    var d = document.querySelector('.req-hairline'); if(!d) return;
+    var sec = d.closest('section') || document;
+    var f = sec.querySelector('form'); if(!f) return;
+    d.style.transform = 'none';
+    if(window.innerWidth < 1024){ d.style.width=''; d.style.marginRight='0'; return; }
+    var dr = d.getBoundingClientRect(), fr = f.getBoundingClientRect();
+    var bw = parseFloat(getComputedStyle(f).borderLeftWidth) || 0;
+    var w = (fr.left + bw/2) - dr.left;
+    if(w > 0){ d.style.width = w + 'px'; d.style.marginRight = '0'; }
+    var dy = (fr.top + fr.height/2) - (dr.top + dr.height/2);
+    d.style.transform = 'translateY(' + dy + 'px)';
+  }
+  window.addEventListener('resize', align);
+  window.addEventListener('load', align);
+  align();
+})();
+</script>
+</body>
 </html>

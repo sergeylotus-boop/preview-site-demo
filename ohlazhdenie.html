@@ -786,7 +786,8 @@
           Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня</p>
 
         <div class="mt-10 border-t hairline pt-6" style="width: 600px">
-          <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">Или напрямую</div>
+          <div class="req-hairline" style="height:1px;background:rgba(255,255,255,.22);margin:28px 0;"></div>
+        <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">Или напрямую</div>
           <a href="tel:+74991100080" class="display text-[28px] tracking-tighter block" style="font-size: 28px; width: 327px">+7 (499) 110-00-80</a>
           <a href="tel:+79253010555" class="display mt-3 text-[28px] tracking-tighter block text-steel">+7 (925) 301-05-55</a>
           <a href="mailto:info@virston.ru" class="text-[14px] text-ink mt-2 inline-block underline underline-offset-4">info@virston.ru</a>
@@ -986,5 +987,26 @@
   buildDots();
   go(0);
 })();
-</script></body>
+</script><script>
+/* req-line-align: серая линия заявки — до середины красной полоски формы по горизонтали и по вертикали */
+(function(){
+  function align(){
+    var d = document.querySelector('.req-hairline'); if(!d) return;
+    var sec = d.closest('section') || document;
+    var f = sec.querySelector('form'); if(!f) return;
+    d.style.transform = 'none';
+    if(window.innerWidth < 1024){ d.style.width=''; d.style.marginRight='0'; return; }
+    var dr = d.getBoundingClientRect(), fr = f.getBoundingClientRect();
+    var bw = parseFloat(getComputedStyle(f).borderLeftWidth) || 0;
+    var w = (fr.left + bw/2) - dr.left;
+    if(w > 0){ d.style.width = w + 'px'; d.style.marginRight = '0'; }
+    var dy = (fr.top + fr.height/2) - (dr.top + dr.height/2);
+    d.style.transform = 'translateY(' + dy + 'px)';
+  }
+  window.addEventListener('resize', align);
+  window.addEventListener('load', align);
+  align();
+})();
+</script>
+</body>
 </html>
