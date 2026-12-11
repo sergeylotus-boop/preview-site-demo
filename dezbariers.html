@@ -380,8 +380,9 @@
   .prj-arrow:hover { background:#E62B53; border-color:#E62B53; }
   .prj-arrow.is-disabled { opacity:.35; pointer-events:none; }
   @media (max-width:1099px) { .prj-arrow.left { left:8px; } .prj-arrow.right { right:8px; } }  /* ── без hover-теней и подъёма на карточках ── */
-  [class*="card"]:hover, [class*="prj"]:hover, [class*="prod"]:hover,
-  [class*="bnf"]:hover, [class*="tile"]:hover, .mon-b-card:hover {
+  [class*="card"]:hover:not(button):not(a), [class*="prj-card"]:hover:not(button):not(a),
+  [class*="prod-card"]:hover:not(button):not(a), [class*="bnf"]:hover:not(button):not(a),
+  [class*="tile"]:hover:not(button):not(a), .mon-b-card:hover:not(button):not(a) {
     box-shadow:none !important; transform:none !important;
   }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
@@ -477,8 +478,7 @@
         <span class="hero-line" style="color: rgb(224, 92, 120)">дезинфекции</span>
       </h1>
       <p class="hero-lead max-w-[560px] text-white/80 leading-[1.55] rise d3">
-        Проектируем и производим автоматические дезбарьеры и дезинфекционные рамки ТМ VIRSTON для обработки грузового и легкового автотранспорта. Доказанная эффективность: полная обработка кузова, колёсных арок и днища за 15-20 секунд. Работают круглый год при температуре до −30 °C.
-      </p>
+        Проектируем и производим автоматические дезбарьеры и дезинфекционные рамки ТМ VIRSTON для обработки грузового и легкового автотранспорта. Доказанная эффективность: полная обработка кузова, колёсных арок и днища за 15-20 секунд. Работают круглый год при температуре до −30 °C</p>
       <div class="hero-actions flex flex-wrap items-center gap-3 rise d4">
         <a href="index.html#form" class="btn-primary !text-[14px]">
           Запросить расчёт
@@ -491,11 +491,11 @@
     <aside class="hero-app rise d5">
       <div class="app-label">Применимость</div>
       <ol>
-        <li><span class="n" style="color:#E62B53;">01</span><span>Свинокомплексы и птицефабрики</span></li>
-        <li><span class="n" style="color:#E62B53;">02</span><span>Молочные фермы и комплексы КРС</span></li>
-        <li><span class="n" style="color:#E62B53;">03</span><span>Мясокомбинаты и пищепром</span></li>
-        <li><span class="n" style="color:#E62B53;">04</span><span>Комбикормовые заводы и элеваторы</span></li>
-        <li><span class="n" style="color:#E62B53;">05</span><span>Таможенные терминалы и границы, КПП</span></li>
+        <li><span class="n" style="color:#E62B53;color:#E62B53;">01</span><span>Свинокомплексы и птицефабрики</span></li>
+        <li><span class="n" style="color:#E62B53;color:#E62B53;">02</span><span>Молочные фермы и комплексы КРС</span></li>
+        <li><span class="n" style="color:#E62B53;color:#E62B53;">03</span><span>Мясокомбинаты и пищепром</span></li>
+        <li><span class="n" style="color:#E62B53;color:#E62B53;">04</span><span>Комбикормовые заводы и элеваторы</span></li>
+        <li><span class="n" style="color:#E62B53;color:#E62B53;">05</span><span>Таможенные терминалы и границы, КПП</span></li>
         <li><span class="n" style="color:inherit;">05</span><span>Логистические центры и полигоны</span></li>
       </ol>
     </aside>
@@ -540,8 +540,7 @@
       </div>
       <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
         <p class="text-[17px] text-steel leading-[1.55] max-w-[540px]">
-          До 80% вспышек АЧС, гриппа птиц и ящура связаны с перемещением автотранспорта между объектами. Необработанный кузов, колесные арки и днище превращают каждый рейс в риск остановки предприятия. Дезбарьеры и рамки VIRSTON обеспечивают и гарантируют круговую дезинфекцию транспорта на въезде.
-        </p>
+          До 80% вспышек АЧС, гриппа птиц и ящура связаны с перемещением автотранспорта между объектами. Необработанный кузов, колесные арки и днище превращают каждый рейс в риск остановки предприятия. Дезбарьеры и рамки VIRSTON обеспечивают и гарантируют круговую дезинфекцию транспорта на въезде</p>
       </div>
     </div>
 
@@ -552,7 +551,7 @@
           <span class="display num text-[40px] brand-text">АЧС</span>
         </div>
         <h3 class="display text-[24px] tracking-tighter">Африканская чума свиней</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Вирус сохраняется на поверхности транспортного средства до 60 суток. Прорыв инфекции грозит карантином, потерей поголовья и многомиллионными убытками. Дезрамка VIRSTON обеззараживает транспортное средство за 15 секунд.</p>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Вирус сохраняется на поверхности транспортного средства до 60 суток. Прорыв инфекции грозит карантином, потерей поголовья и многомиллионными убытками. Дезрамка VIRSTON обеззараживает транспортное средство за 15 секунд</p>
       </div>
       <div class="p-8">
         <div class="flex items-start justify-between mb-12">
@@ -560,7 +559,7 @@
           <span class="display num text-[40px] brand-text">H5</span>
         </div>
         <h3 class="display text-[24px] tracking-tighter">Высокопатогенный грипп птиц</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Ветнадзор ЕАЭС обязывает проводить санитарную обработку всего въезжающего транспорта на птицефабриках. Нарушение регламента ведёт к отзыву ветеринарного свидетельства / ветеринарного сертификата и полной блокировке отгрузок.</p>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Ветнадзор ЕАЭС обязывает проводить санитарную обработку всего въезжающего транспорта на птицефабриках. Нарушение регламента ведёт к отзыву ветеринарного свидетельства / ветеринарного сертификата и полной блокировке отгрузок</p>
       </div>
       <div class="p-8">
         <div class="flex items-start justify-between mb-12">
@@ -568,7 +567,7 @@
           <span class="display num text-[40px] brand-text">ТР ТС</span>
         </div>
         <h3 class="display text-[24px] tracking-tighter">Пищевая и биобезопасность</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Техрегламент ТР ТС 021/2011 и ветеринарно-санитарные правила требуют обязательной дезинфекции автотранспорта на пищевых и перерабатывающих заводах. Системы VIRSTON обеспечивают строгое соблюдение норм.</p>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Техрегламент ТР ТС 021/2011 и ветеринарно-санитарные правила требуют обязательной дезинфекции автотранспорта на пищевых и перерабатывающих заводах. Системы VIRSTON обеспечивают строгое соблюдение норм</p>
       </div>
     </div>
   </div>
@@ -588,8 +587,7 @@
       </div>
       <div class="col-span-12 md:col-span-5 md:col-start-8 self-end">
         <p class="text-[16px] text-steel leading-[1.6]">
-          Конструкция дезбарьера VIRSTON объединяет 9 функциональных узлов — от станции водоподготовки и точного дозирования раствора до арочного контура с форсунками и системы зимней продувки. На схеме показано расположение элементов комплекса.
-        </p>
+          Конструкция дезбарьера VIRSTON объединяет 9 функциональных узлов — от станции водоподготовки и точного дозирования раствора до арочного контура с форсунками и системы зимней продувки. На схеме показано расположение элементов комплекса</p>
       </div>
     </div>
 
@@ -659,8 +657,7 @@
       <div class="col-span-12 md:col-span-5 md:col-start-8 self-end">
         <p class="text-[16px] text-white/70 leading-[1.6]">
           Дезбарьеры и портальные системы на свиноводческих, птицеводческих, мясных и хлебопекарных
-          предприятиях и на погранпереходах. Четыре объекта в слайдере, знаковый — ниже.
-        </p>
+          предприятиях и на погранпереходах. Четыре объекта в слайдере, знаковый — ниже</p>
       </div>
     </div>
 
@@ -674,7 +671,7 @@
             <div class="prj-body">
               <div class="prj-top"><span class="loc">· Минская обл.</span><span class="tag">Свиноводство</span></div>
               <div class="prj-name">AO «BAUER TECHNICS A.S»</div>
-              <p class="prj-desc">Парный портал DB-Pro на въезде в санитарную зону. Греющий кабель магистрали, журнал событий в АРМ.</p>
+              <p class="prj-desc">Парный портал DB-Pro на въезде в санитарную зону. Греющий кабель магистрали, журнал событий в АРМ</p>
             </div>
           </article>
           <article class="prj-card">
@@ -682,7 +679,7 @@
             <div class="prj-body">
               <div class="prj-top"><span class="loc">· Подмосковье</span><span class="tag">Птицеводство</span></div>
               <div class="prj-name">Окская птицефабрика</div>
-              <p class="prj-desc">Промышленная DB-Industrial, интеграция в АСУ предприятия. Замена устаревших систем низкого давления.</p>
+              <p class="prj-desc">Промышленная DB-Industrial, интеграция в АСУ предприятия. Замена устаревших систем низкого давления</p>
             </div>
           </article>
           <article class="prj-card">
@@ -690,7 +687,7 @@
             <div class="prj-body">
               <div class="prj-top"><span class="loc">· Тамбовская обл.</span><span class="tag">Мясокомбинат</span></div>
               <div class="prj-name">Черкизово</div>
-              <p class="prj-desc">Тройная арка на въезде в производственный кластер. Раздельное управление линиями для сырья и готовой продукции.</p>
+              <p class="prj-desc">Тройная арка на въезде в производственный кластер. Раздельное управление линиями для сырья и готовой продукции</p>
             </div>
           </article>
           <article class="prj-card">
@@ -698,7 +695,7 @@
             <div class="prj-body">
               <div class="prj-top"><span class="loc">· Липецкая обл.</span><span class="tag">Хлебокомбинат</span></div>
               <div class="prj-name">ОАО «Колос», Елецкий КХП</div>
-              <p class="prj-desc">Дезинфекция транспорта на въезде в комбинат хлебопродуктов. Арочный портал с дозирующим узлом.</p>
+              <p class="prj-desc">Дезинфекция транспорта на въезде в комбинат хлебопродуктов. Арочный портал с дозирующим узлом</p>
             </div>
           </article>
         </div>
@@ -719,8 +716,7 @@
         <p class="kpp-text">
           Проектирование и монтаж 5-портальной системы дезинфекции транспорта. Раздельные линии
           для лёгкого и грузового потоков, контроль фургонов, режим круглосуточной работы
-          при перепадах −30…+40°C.
-        </p>
+          при перепадах −30…+40°C</p>
         <div class="kpp-stats">
           <div><div class="l">Порталов</div><div class="v display num">5</div></div>
           <div><div class="l">Режим</div><div class="v display num">24/7</div></div>
@@ -745,8 +741,7 @@
       </div>
       <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
         <p class="text-[17px] text-steel leading-[1.55] max-w-[520px]">
-          5-портальная система дезинфекции транспорта на крупнейшем автомобильном погранпереходе Казахстана. Работа в режиме 24/7.
-        </p>
+          5-портальная система дезинфекции транспорта на крупнейшем автомобильном погранпереходе Казахстана. Работа в режиме 24/7</p>
       </div>
     </div>
 
@@ -785,8 +780,7 @@
         </div>
         <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Расчёт системы<br/>под вашу задачу</h2>
         <p class="text-[16px] text-steel mt-6 max-w-[440px] leading-[1.55]">
-          Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня.
-        </p>
+          Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня</p>
 
         <div class="mt-10 border-t hairline pt-6" style="width: 600px">
           <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">Или напрямую</div>
@@ -832,12 +826,12 @@
             </div>
           </div>
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-7 pt-6 border-t hairline">
-            <p class="text-[12px] text-mute leading-[1.55] max-w-[440px]">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных. ООО «Инновации и Технологии» — резидент РФ.</p>
+            <p class="text-[12px] text-mute leading-[1.55] max-w-[440px]">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных. ООО «Инновации и Технологии» — резидент РФ</p>
             <button type="submit" class="btn-primary self-start md:self-auto">Отправить заявку →</button>
           </div>
           <div id="thanks" class="hidden mt-5 p-4 bg-ink text-white">
-            <div class="display text-[18px] tracking-tighter">Принято. Спасибо.</div>
-            <p class="text-[13px] text-white/70 mt-1">Связь в течение рабочего дня. Если задача срочная — позвоните +7 (499) 110-00-80.</p>
+            <div class="display text-[18px] tracking-tighter">Принято. Спасибо</div>
+            <p class="text-[13px] text-white/70 mt-1">Связь в течение рабочего дня. Если задача срочная — позвоните +7 (499) 110-00-80</p>
           </div>
         </form>
       </div>
@@ -852,8 +846,7 @@
       <div class="md:col-span-4">
         <img src="assets/shared/logo.png" alt="VIRSTON" class="h-8 w-auto" style="mix-blend-mode:screen" />
         <p class="text-white/70 text-[14px] mt-6 max-w-[320px] leading-[1.6]">
-          Российский производитель промышленных систем высокого давления. Производство — Минск. Работаем с 2008 года.
-        </p>
+          Российский производитель промышленных систем высокого давления. Производство — Минск. Работаем с 2008 года</p>
       </div>
       <div class="md:col-span-2">
         <div class="mono text-[10px] tracking-[.2em] uppercase text-white/45 mb-4">Решения</div>

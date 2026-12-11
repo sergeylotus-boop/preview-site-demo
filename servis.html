@@ -270,6 +270,11 @@
   }
   @media (max-width:767px) {
     .hero-fit .hero-title { font-size:clamp(28px,7.6vw,40px); }
+  }  /* ── без hover-теней и подъёма на карточках ── */
+  [class*="card"]:hover:not(button):not(a), [class*="prj-card"]:hover:not(button):not(a),
+  [class*="prod-card"]:hover:not(button):not(a), [class*="bnf"]:hover:not(button):not(a),
+  [class*="tile"]:hover:not(button):not(a), .mon-b-card:hover:not(button):not(a) {
+    box-shadow:none !important; transform:none !important;
   }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
@@ -402,8 +407,7 @@
       <div class="md:col-span-4">
         <img src="assets/shared/logo.png" alt="VIRSTON" class="h-8 w-auto" style="mix-blend-mode:screen" />
         <p class="text-white/70 text-[14px] mt-6 max-w-[320px] leading-[1.6]">
-          Российский производитель промышленных систем высокого давления. Производство — Минск. Работаем с 2008 года.
-        </p>
+          Российский производитель промышленных систем высокого давления. Производство — Минск. Работаем с 2008 года</p>
       </div>
       <div class="md:col-span-2">
         <div class="mono text-[10px] tracking-[.2em] uppercase text-white/45 mb-4">Решения</div>

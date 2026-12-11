@@ -223,8 +223,9 @@
   .mon-b-head > *, .mon-b-grid > * { min-width:0; }
   .mon-b-card { min-width:0; overflow-wrap:break-word; }
   .mon-b-head p { overflow-wrap:break-word; }  /* ── без hover-теней и подъёма на карточках ── */
-  [class*="card"]:hover, [class*="prj"]:hover, [class*="prod"]:hover,
-  [class*="bnf"]:hover, [class*="tile"]:hover, .mon-b-card:hover {
+  [class*="card"]:hover:not(button):not(a), [class*="prj-card"]:hover:not(button):not(a),
+  [class*="prod-card"]:hover:not(button):not(a), [class*="bnf"]:hover:not(button):not(a),
+  [class*="tile"]:hover:not(button):not(a), .mon-b-card:hover:not(button):not(a) {
     box-shadow:none !important; transform:none !important;
   }  /* ── monitoring: joined cards 01 ── */
   .mon-b-grid > .mon-b-card + .mon-b-card { border-left:1px solid #E3E1D9; }
@@ -339,8 +340,7 @@
         <span class="hero-line" style="color: rgb(224, 92, 120)">мониторинг</span>
       </h1>
       <p class="hero-lead max-w-[600px] text-white/80 leading-[1.55] rise d3">
-        Непрерывный мониторинг и удалённое управление оборудованием VIRSTON и сторонних производителей — контроль влажности, температуры, запылённости и давления в реальном времени. Дистанционный доступ, архив событий и интеграция в АСУ ТП предприятия.
-      </p>
+        Непрерывный мониторинг и удалённое управление оборудованием VIRSTON и сторонних производителей — контроль влажности, температуры, запылённости и давления в реальном времени. Дистанционный доступ, архив событий и интеграция в АСУ ТП предприятия</p>
       <div class="hero-actions flex flex-wrap items-center gap-3 rise d4">
         <a href="index.html#form" class="btn-primary !text-[14px]">
           Запросить расчёт
@@ -353,12 +353,12 @@
     <aside class="hero-app rise d5">
       <div class="app-label">ЧТО КОНТРОЛИРУЕМ</div>
       <ol>
-        <li><span class="n" style="color:#E62B53;">01</span><span>Влажность и температуру в зонах объекта</span></li>
-        <li><span class="n" style="color:#E62B53;">02</span><span>Запылённость воздуха и метеоусловия</span></li>
-        <li><span class="n" style="color:#E62B53;">03</span><span>Давление в магистралях и трубопроводах</span></li>
-        <li><span class="n" style="color:#E62B53;">04</span><span>Режимы работы насосных и климатических систем</span></li>
-        <li><span class="n" style="color:#E62B53;">05</span><span>Расход воды, энергии и наработку агрегатов</span></li>
-        <li><span class="n" style="color:#E62B53;">06</span><span>Аварийные события и отклонения от норм</span></li>
+        <li><span class="n" style="color:#E62B53;color:#E62B53;">01</span><span>Влажность и температуру в зонах объекта</span></li>
+        <li><span class="n" style="color:#E62B53;color:#E62B53;">02</span><span>Запылённость воздуха и метеоусловия</span></li>
+        <li><span class="n" style="color:#E62B53;color:#E62B53;">03</span><span>Давление в магистралях и трубопроводах</span></li>
+        <li><span class="n" style="color:#E62B53;color:#E62B53;">04</span><span>Режимы работы насосных и климатических систем</span></li>
+        <li><span class="n" style="color:#E62B53;color:#E62B53;">05</span><span>Расход воды, энергии и наработку агрегатов</span></li>
+        <li><span class="n" style="color:#E62B53;color:#E62B53;">06</span><span>Аварийные события и отклонения от норм</span></li>
       </ol>
     </aside>
   </div>
@@ -402,8 +402,7 @@
       </div>
       <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
         <p class="text-[17px] text-steel leading-[1.55] max-w-[540px]">
-          Каждая функция автоматизированного мониторинга VIRSTON закрывает конкретную задачу эксплуатации — от защиты дорогостоящих насосов от аварий до сокращения затрат на обслуживание оборудования VIRSTON и сторонних систем.
-        </p>
+          Каждая функция автоматизированного мониторинга VIRSTON закрывает конкретную задачу эксплуатации — от защиты дорогостоящих насосов от аварий до сокращения затрат на обслуживание оборудования VIRSTON и сторонних систем</p>
       </div>
     </div>
 
@@ -414,7 +413,7 @@
           <span class="display num text-[40px] brand-text">24/7</span>
         </div>
         <h3 class="display text-[24px] tracking-tighter">Непрерывный опрос датчиков</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Система круглосуточно отслеживает температуру, влажность, запылённость и давление в реальном времени — это позволяет заметить отклонения до сбоя в цеху и полностью исключить ручные обходы.</p>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Система круглосуточно отслеживает температуру, влажность, запылённость и давление в реальном времени — это позволяет заметить отклонения до сбоя в цеху и полностью исключить ручные обходы</p>
       </div>
       <div class="p-8">
         <div class="flex items-start justify-between mb-12">
@@ -422,7 +421,7 @@
           <span class="display num text-[40px] brand-text">−70 %</span>
         </div>
         <h3 class="display text-[24px] tracking-tighter">Удалённая диагностика и доступ</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Инженер видит состояние агрегатов и историю событий дистанционно с ПК или смартфона, благодаря чему количество выездов на объект снижается до 70 %, а реакция на сбой занимает минуты.</p>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Инженер видит состояние агрегатов и историю событий дистанционно с ПК или смартфона, благодаря чему количество выездов на объект снижается до 70 %, а реакция на сбой занимает минуты</p>
       </div>
       <div class="p-8">
         <div class="flex items-start justify-between mb-12">
@@ -430,7 +429,7 @@
           <span class="display num text-[40px] brand-text">1 ОКНО</span>
         </div>
         <h3 class="display text-[24px] tracking-tighter">Интеграция в единую сеть</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Платформа объединяет установки VIRSTON и стороннее оборудование в общий контур АСУ ТП, избавляя предприятие от разрозненных пультов и упрощая контроль всех систем.</p>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Платформа объединяет установки VIRSTON и стороннее оборудование в общий контур АСУ ТП, избавляя предприятие от разрозненных пультов и упрощая контроль всех систем</p>
       </div>
     </div>
     <div aria-hidden="true" style="height:1px;background:rgba(14,14,16,.14);margin-top:64px;"></div>
@@ -449,8 +448,7 @@
         <h2 class="display tracking-tighter" style="color:#0E0E10;font-size:clamp(34px,4vw,56px);line-height:1.05;margin:0;">Выполненные<br/>проекты</h2>
       </div>
       <p style="margin:0;color:#5B5C61;font-size:16px;line-height:1.6;max-width:560px;">
-        Системы автоматизации и визуализации процессов VIRSTON на действующих предприятиях. Удобные операторские панели позволяют в реальном времени контролировать работу конвейерных линий, узлов, климатических параметров и аварийных событий.
-      </p>
+        Системы автоматизации и визуализации процессов VIRSTON на действующих предприятиях. Удобные операторские панели позволяют в реальном времени контролировать работу конвейерных линий, узлов, климатических параметров и аварийных событий</p>
     </div>
 
     <div style="position:relative;">
@@ -464,7 +462,7 @@
               <span style="color:#8C8D92;">· Лунинец</span><span style="color:#E62B53;">ТЭЦ</span>
             </div>
             <h3 class="display" style="font-size:22px;letter-spacing:-.01em;color:#0E0E10;margin:12px 0 8px;font-weight:700;">Брестэнерго, Лунинецская ТЭЦ</h3>
-            <p style="margin:0;font-size:14px;line-height:1.6;color:#5B5C61;">Операторские панели и контроль параметров котлоагрегатов: температура и давление в контурах, состояние насосов и дымососов, журнал аварийных событий и интеграция в АСУ ТП станции.</p>
+            <p style="margin:0;font-size:14px;line-height:1.6;color:#5B5C61;">Операторские панели и контроль параметров котлоагрегатов: температура и давление в контурах, состояние насосов и дымососов, журнал аварийных событий и интеграция в АСУ ТП станции</p>
           </div>
         </div>
         <div class="mon-prj-card">
@@ -476,7 +474,7 @@
               <span style="color:#8C8D92;">· Орша</span><span style="color:#E62B53;">Печать</span>
             </div>
             <h3 class="display" style="font-size:22px;letter-spacing:-.01em;color:#0E0E10;margin:12px 0 8px;font-weight:700;">Орша, Капскам</h3>
-            <p style="margin:0;font-size:14px;line-height:1.6;color:#5B5C61;">Операторские панели на печатных линиях: контроль скорости полотна, температуры сушил и влажности в цехе, журнал остановок и интеграция в АСУ ТП фабрики.</p>
+            <p style="margin:0;font-size:14px;line-height:1.6;color:#5B5C61;">Операторские панели на печатных линиях: контроль скорости полотна, температуры сушил и влажности в цехе, журнал остановок и интеграция в АСУ ТП фабрики</p>
           </div>
         </div>
         <div class="mon-prj-card">
@@ -488,7 +486,7 @@
               <span style="color:#8C8D92;">· Логойск</span><span style="color:#E62B53;">Печать</span>
             </div>
             <h3 class="display" style="font-size:22px;letter-spacing:-.01em;color:#0E0E10;margin:12px 0 8px;font-weight:700;">Логойск, Полипринт</h3>
-            <p style="margin:0;font-size:14px;line-height:1.6;color:#5B5C61;">Визуализация работы печатного и лакировального оборудования: состояние узлов, расход материалов, аварийные события и удалённый доступ для технологов.</p>
+            <p style="margin:0;font-size:14px;line-height:1.6;color:#5B5C61;">Визуализация работы печатного и лакировального оборудования: состояние узлов, расход материалов, аварийные события и удалённый доступ для технологов</p>
           </div>
         </div>
         <div class="mon-prj-card">
@@ -500,7 +498,7 @@
               <span style="color:#8C8D92;">· Иваново</span><span style="color:#E62B53;">Текстиль</span>
             </div>
             <h3 class="display" style="font-size:22px;letter-spacing:-.01em;color:#0E0E10;margin:12px 0 8px;font-weight:700;">Иваново, Ткацкий цех</h3>
-            <p style="margin:0;font-size:14px;line-height:1.6;color:#5B5C61;">Мониторинг микроклимата ткацкого цеха: влажность и температура по зонам, состояние станков и наработка узлов, журнал событий с передачей в АСУ ТП.</p>
+            <p style="margin:0;font-size:14px;line-height:1.6;color:#5B5C61;">Мониторинг микроклимата ткацкого цеха: влажность и температура по зонам, состояние станков и наработка узлов, журнал событий с передачей в АСУ ТП</p>
           </div>
         </div>
       </div>
@@ -523,7 +521,7 @@
     <div class="mon-req-grid">
       <div>
         <h2 class="display tracking-tighter" style="font-size:clamp(30px,3.4vw,48px);line-height:1.08;margin:0 0 18px;color:#fff;">Расчёт системы<br/><span class="brand-text">мониторинга</span></h2>
-        <p style="margin:0;font-size:15px;line-height:1.65;color:rgba(255,255,255,.72);max-width:460px;">Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня.</p>
+        <p style="margin:0;font-size:15px;line-height:1.65;color:rgba(255,255,255,.72);max-width:460px;">Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня</p>
         <div class="mon-req-line" style="height:1px;background:rgba(255,255,255,.2);margin:28px 0;"></div>
         <div class="label-eyebrow" style="margin:0 0 12px;color:rgba(255,255,255,.55);">Или напрямую</div>
         <div style="display:flex;flex-direction:column;gap:6px;">
@@ -549,13 +547,13 @@
             <div><label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8C8D92;margin:0 0 6px;">E-mail</label><input class="mon-f-input" type="email" placeholder="i.petrov@company.ru" style="display:block;width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #E3E1D9;background:#fff;font:14px 'Manrope',sans-serif;color:#0E0E10;"></div>
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;">
-            <p style="margin:0;font-size:12px;line-height:1.5;color:#8C8D92;max-width:420px;">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных. ООО «Инновации и Технологии» — резидент РФ.</p>
+            <p style="margin:0;font-size:12px;line-height:1.5;color:#8C8D92;max-width:420px;">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных. ООО «Инновации и Технологии» — резидент РФ</p>
             <button type="submit" class="mon-f-btn" style="display:inline-block;background:#E62B53;color:#fff;border:0;padding:14px 22px;font:700 14px 'Manrope',sans-serif;cursor:pointer;">Отправить заявку →</button>
           </div>
         </div>
         <div class="mon-f-ok" style="display:none;padding:20px 0;">
-          <div class="display" style="font-size:20px;font-weight:700;color:#0E0E10;margin:0 0 8px;">Принято. Спасибо.</div>
-          <p style="margin:0;font-size:14px;line-height:1.6;color:#5B5C61;">Связь в течение рабочего дня. Если задача срочная — позвоните <a href="tel:+74991100080" style="color:#E62B53;">+7 (499) 110-00-80</a>.</p>
+          <div class="display" style="font-size:20px;font-weight:700;color:#0E0E10;margin:0 0 8px;">Принято. Спасибо</div>
+          <p style="margin:0;font-size:14px;line-height:1.6;color:#5B5C61;">Связь в течение рабочего дня. Если задача срочная — позвоните <a href="tel:+74991100080" style="color:#E62B53;">+7 (499) 110-00-80</a></p>
         </div>
       </form>
     </div>
@@ -569,8 +567,7 @@
       <div class="md:col-span-4">
         <img src="assets/shared/logo.png" alt="VIRSTON" class="h-8 w-auto" style="mix-blend-mode:screen" />
         <p class="text-white/70 text-[14px] mt-6 max-w-[320px] leading-[1.6]">
-          Российский производитель промышленных систем высокого давления. Производство — Минск. Работаем с 2008 года.
-        </p>
+          Российский производитель промышленных систем высокого давления. Производство — Минск. Работаем с 2008 года</p>
       </div>
       <div class="md:col-span-2">
         <div class="mono text-[10px] tracking-[.2em] uppercase text-white/45 mb-4">Решения</div>

@@ -220,8 +220,9 @@
   .evf-btn:hover { background:#C81F45; }    /* ── Испарение: разделительная линия дотянута до формы ── */
   .ev-divider-ext { margin-right:-48px; }
   @media (max-width:1023px) { .ev-divider-ext { margin-right:0; } }  /* ── без hover-теней и подъёма на карточках ── */
-  [class*="card"]:hover, [class*="prj"]:hover, [class*="prod"]:hover,
-  [class*="bnf"]:hover, [class*="tile"]:hover, .mon-b-card:hover {
+  [class*="card"]:hover:not(button):not(a), [class*="prj-card"]:hover:not(button):not(a),
+  [class*="prod-card"]:hover:not(button):not(a), [class*="bnf"]:hover:not(button):not(a),
+  [class*="tile"]:hover:not(button):not(a), .mon-b-card:hover:not(button):not(a) {
     box-shadow:none !important; transform:none !important;
   }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
@@ -313,8 +314,7 @@
       </div>
       <h1 class="hero-title display text-white rise d2"><span>Системы форсированного</span> <span>испарения</span></h1>
       <p class="hero-lead max-w-[600px] text-white/80 leading-[1.55] rise d3">
-        Проектируем и производим плавучие и наземные установки VIRSTON BorChip. Ускоряем испарение промышленных стоков и технических вод до 12 раз без строительства очистных и вывоза ассенизаторами. Работают с кислой, щелочной и высокоминерализованной водой.
-      </p>
+        Проектируем и производим плавучие и наземные установки VIRSTON BorChip. Ускоряем испарение промышленных стоков и технических вод до 12 раз без строительства очистных и вывоза ассенизаторами. Работают с кислой, щелочной и высокоминерализованной водой</p>
       <div class="hero-actions flex flex-wrap items-center gap-3 rise d4">
         <a href="index.html#form" class="btn-primary !text-[14px]">
           Запросить расчёт
@@ -327,12 +327,12 @@
     <aside class="hero-app rise d5">
       <div class="app-label">Применимость</div>
       <ol>
-        <li><span class="n" style="color:#E62B53;">01</span><span>ГОК, карьеры и хвостохранилища</span></li>
-        <li><span class="n" style="color:#E62B53;">02</span><span>Нефтегаз и шламовые амбары</span></li>
-        <li><span class="n" style="color:#E62B53;">03</span><span>Химическая промышленность</span></li>
-        <li><span class="n" style="color:#E62B53;">04</span><span>Водоканалы и иловые карты</span></li>
-        <li><span class="n" style="color:#E62B53;">05</span><span>Полигоны ТКО и фильтратные пруды</span></li>
-        <li><span class="n" style="color:#E62B53;">06</span><span>Энергетика и золошлакоотвалы</span></li>
+        <li><span class="n" style="color:#E62B53;color:#E62B53;">01</span><span>ГОК, карьеры и хвостохранилища</span></li>
+        <li><span class="n" style="color:#E62B53;color:#E62B53;">02</span><span>Нефтегаз и шламовые амбары</span></li>
+        <li><span class="n" style="color:#E62B53;color:#E62B53;">03</span><span>Химическая промышленность</span></li>
+        <li><span class="n" style="color:#E62B53;color:#E62B53;">04</span><span>Водоканалы и иловые карты</span></li>
+        <li><span class="n" style="color:#E62B53;color:#E62B53;">05</span><span>Полигоны ТКО и фильтратные пруды</span></li>
+        <li><span class="n" style="color:#E62B53;color:#E62B53;">06</span><span>Энергетика и золошлакоотвалы</span></li>
       </ol>
     </aside>
   </div>
@@ -376,8 +376,7 @@
       </div>
       <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
         <p class="text-[17px] text-steel leading-[1.55] max-w-[540px]">
-          Накопление промышленных и карьерных стоков грозит прорывом дамб, штрафами и остановкой предприятия. Строительство очистных требует огромных бюджетов, а вывоз ассенизаторами обходится дорого. Системы VIRSTON BorChip утилизируют избыточную воду прямо на площадке.
-        </p>
+          Накопление промышленных и карьерных стоков грозит прорывом дамб, штрафами и остановкой предприятия. Строительство очистных требует огромных бюджетов, а вывоз ассенизаторами обходится дорого. Системы VIRSTON BorChip утилизируют избыточную воду прямо на площадке</p>
       </div>
     </div>
 
@@ -388,7 +387,7 @@
           <span class="display num text-[40px] brand-text">×10</span>
         </div>
         <h3 class="display text-[24px] tracking-tighter">Ускоренное испарение стоков</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Мелкодисперсный распыл увеличивает площадь испарения в десятки раз: избыточные стоки и технические воды уходят в атмосферу в 10 раз быстрее естественного испарения — без строительства очистных и рейсов ассенизаторов.</p>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Мелкодисперсный распыл увеличивает площадь испарения в десятки раз: избыточные стоки и технические воды уходят в атмосферу в 10 раз быстрее естественного испарения — без строительства очистных и рейсов ассенизаторов</p>
       </div>
       <div class="p-8">
         <div class="flex items-start justify-between mb-12">
@@ -396,7 +395,7 @@
           <span class="display num text-[40px] brand-text">СТОП</span>
         </div>
         <h3 class="display text-[24px] tracking-tighter">Переполнение накопителей</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Сезонные паводки и интенсивный приток технической воды быстро заполняют хвостохранилища, шламовые амбары и пруды-накопители. Превышение проектного уровня воды вынуждает предприятие снижать темпы добычи или полностью останавливать работу.</p>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Сезонные паводки и интенсивный приток технической воды быстро заполняют хвостохранилища, шламовые амбары и пруды-накопители. Превышение проектного уровня воды вынуждает предприятие снижать темпы добычи или полностью останавливать работу</p>
       </div>
       <div class="p-8">
         <div class="flex items-start justify-between mb-12">
@@ -404,7 +403,7 @@
           <span class="display num text-[40px] brand-text">ЭКО</span>
         </div>
         <h3 class="display text-[24px] tracking-tighter">Экологический контроль</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Прорыв дамбы или несанкционированный сброс минерализованных и агрессивных вод ведут к крупным штрафам и претензиям надзорных органов. Установки VIRSTON поддерживают безопасный водный баланс без сброса стоков в окружающую среду.</p>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Прорыв дамбы или несанкционированный сброс минерализованных и агрессивных вод ведут к крупным штрафам и претензиям надзорных органов. Установки VIRSTON поддерживают безопасный водный баланс без сброса стоков в окружающую среду</p>
       </div>
     </div>
   </div>
@@ -423,8 +422,7 @@
       </div>
       <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
         <p class="text-[17px] text-steel leading-[1.55] max-w-[540px]">
-          Насос забирает воду напрямую из пруда через систему фильтрации и подаёт на вихревые форсунки, формируя облако микрокапель. В вентиляторных моделях воздушный поток дополнительно поднимает факел вверх. Вода активно испаряется в воздухе, а остаток возвращается в периметр водоёма.
-        </p>
+          Насос забирает воду напрямую из пруда через систему фильтрации и подаёт на вихревые форсунки, формируя облако микрокапель. В вентиляторных моделях воздушный поток дополнительно поднимает факел вверх. Вода активно испаряется в воздухе, а остаток возвращается в периметр водоёма</p>
       </div>
     </div>
 
@@ -434,17 +432,17 @@
           <div>
             <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">01 / ЗАБОР И ФИЛЬТРАЦИЯ</div>
             <h3 class="display text-[20px] tracking-tighter mb-2">Подача из пруда</h3>
-            <p class="text-[13px] text-steel leading-[1.6]">Насосный узел забирает воду напрямую из водоёма через систему фильтрации, защищающую форсунки от взвесей и механических примесей.</p>
+            <p class="text-[13px] text-steel leading-[1.6]">Насосный узел забирает воду напрямую из водоёма через систему фильтрации, защищающую форсунки от взвесей и механических примесей</p>
           </div>
           <div>
             <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">02 / РАСПЫЛЕНИЕ ВОДЫ</div>
             <h3 class="display text-[20px] tracking-tighter mb-2">Формирование тумана</h3>
-            <p class="text-[13px] text-steel leading-[1.6]">Вихревые форсунки VIRSTON разбивают воду в мелкодисперсный туман из капель 50-100 мкм, увеличивая площадь контакта с воздухом в сотни раз.</p>
+            <p class="text-[13px] text-steel leading-[1.6]">Вихревые форсунки VIRSTON разбивают воду в мелкодисперсный туман из капель 50-100 мкм, увеличивая площадь контакта с воздухом в сотни раз</p>
           </div>
           <div>
             <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">03 / ИСПАРЕНИЕ</div>
             <h3 class="display text-[20px] tracking-tighter mb-2">Испарение в воздухе</h3>
-            <p class="text-[13px] text-steel leading-[1.6]">Факел поднимается напором форсунок или потоком вентилятора: до 50 % объёма испаряется в воздухе, а остаток возвращается в контур пруда.</p>
+            <p class="text-[13px] text-steel leading-[1.6]">Факел поднимается напором форсунок или потоком вентилятора: до 50 % объёма испаряется в воздухе, а остаток возвращается в контур пруда</p>
           </div>
         </div>
         <div class="dot-rule mt-10 mb-6"></div>
@@ -456,8 +454,7 @@
           <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55 mb-4">ПОЧЕМУ ЭТО ЭФФЕКТИВНЕЕ ОЧИСТНЫХ И ВЫВОЗА</div>
           <h3 class="display text-[28px] tracking-tighter leading-[1.1]">Водный баланс —<br/><span class="brand-text"><span style="color:#E62B53;">под полным контролем</span></span></h3>
           <p class="text-[14px] text-white/70 mt-5 leading-[1.6]">
-            Естественное испарение с поверхности пруда не справляется с сезонными паводками и притоком стоков. Установки VIRSTON BorChip ускоряют процесс до 12 раз, а встроенная автоматика подстраивает факел под ветер и влажность.
-          </p>
+            Естественное испарение с поверхности пруда не справляется с сезонными паводками и притоком стоков. Установки VIRSTON BorChip ускоряют процесс до 12 раз, а встроенная автоматика подстраивает факел под ветер и влажность</p>
         </div>
         <ul class="mt-8 space-y-3 text-[13px]">
           <li class="flex items-start gap-3"><span class="brand-text mono">·</span><span class="text-white/85">Устойчивость к агрессивным средам, солям и механическим примесям</span></li>
@@ -482,8 +479,7 @@
       </div>
       <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
         <p class="text-[17px] text-steel leading-[1.55] max-w-[520px]">
-          Форсированное испарение — это не временная мера, а управляемый инструмент контроля водного баланса без строительства очистных и постоянных расходов на вывоз стоков.
-        </p>
+          Форсированное испарение — это не временная мера, а управляемый инструмент контроля водного баланса без строительства очистных и постоянных расходов на вывоз стоков</p>
       </div>
     </div>
 
@@ -491,32 +487,32 @@
       <article class="bg-white border hairline p-7">
         <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-4">01</div>
         <h4 class="display text-[22px] tracking-tighter mb-2">Отказ от вывоза ассенизаторами</h4>
-        <p class="text-[14px] text-steel leading-[1.6]">Стоки утилизируются прямо на территории предприятия — вы исключаете регулярные затраты на откачку, спецтехнику и услуги подрядчиков.</p>
+        <p class="text-[14px] text-steel leading-[1.6]">Стоки утилизируются прямо на территории предприятия — вы исключаете регулярные затраты на откачку, спецтехнику и услуги подрядчиков</p>
       </article>
       <article class="bg-white border hairline p-7">
         <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-4">02</div>
         <h4 class="display text-[22px] tracking-tighter mb-2">Экономия на капитальном строительстве</h4>
-        <p class="text-[14px] text-steel leading-[1.6]">Не нужно возводить дорогие очистные сооружения, копать новые пруды-накопители и согласовывать сложные строительные проекты.</p>
+        <p class="text-[14px] text-steel leading-[1.6]">Не нужно возводить дорогие очистные сооружения, копать новые пруды-накопители и согласовывать сложные строительные проекты</p>
       </article>
       <article class="bg-white border hairline p-7">
         <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-4">03</div>
         <h4 class="display text-[22px] tracking-tighter mb-2">Защита от переполнения и аварий</h4>
-        <p class="text-[14px] text-steel leading-[1.6]">Контроль уровня воды в прудах-накопителях, шламовых амбарах и отстойниках при интенсивном притоке стоков и паводках — без риска перелива и аварийных ситуаций.</p>
+        <p class="text-[14px] text-steel leading-[1.6]">Контроль уровня воды в прудах-накопителях, шламовых амбарах и отстойниках при интенсивном притоке стоков и паводках — без риска перелива и аварийных ситуаций</p>
       </article>
       <article class="bg-white border hairline p-7">
         <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-4">04</div>
         <h4 class="display text-[22px] tracking-tighter mb-2">Нулевой сброс и отсутствие штрафов</h4>
-        <p class="text-[14px] text-steel leading-[1.6]">Утилизация избыточной влаги методом испарения избавляет от необходимости сбрасывать сточные воды в природные водоёмы и проходить сложные согласования.</p>
+        <p class="text-[14px] text-steel leading-[1.6]">Утилизация избыточной влаги методом испарения избавляет от необходимости сбрасывать сточные воды в природные водоёмы и проходить сложные согласования</p>
       </article>
       <article class="bg-white border hairline p-7">
         <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-4">05</div>
         <h4 class="display text-[22px] tracking-tighter mb-2">Работа с любой сложной водой</h4>
-        <p class="text-[14px] text-steel leading-[1.6]">Вихревые форсунки VIRSTON не забиваются солями и взвесями, перерабатывая кислые, щелочные и высокоминерализованные стоки.</p>
+        <p class="text-[14px] text-steel leading-[1.6]">Вихревые форсунки VIRSTON не забиваются солями и взвесями, перерабатывая кислые, щелочные и высокоминерализованные стоки</p>
       </article>
       <article class="bg-white border hairline p-7">
         <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-4">06</div>
         <h4 class="display text-[22px] tracking-tighter mb-2">Быстрый запуск и низкий расход энергии</h4>
-        <p class="text-[14px] text-steel leading-[1.6]">Установка на понтоне или на берегу вводится в работу за один день, потребляя от 7 кВт электроэнергии без затрат на топливо.</p>
+        <p class="text-[14px] text-steel leading-[1.6]">Установка на понтоне или на берегу вводится в работу за один день, потребляя от 7 кВт электроэнергии без затрат на топливо</p>
       </article>
     </div>
 
@@ -538,8 +534,7 @@
         </div>
         <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Расчёт системы<br/>испарения</h2>
         <p class="text-[16px] text-white/70 mt-6 max-w-[440px] leading-[1.55]">
-          Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня.
-        </p>
+          Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня</p>
         <div class="ev-divider-ext mt-10 border-t border-white/15 pt-6">
           <div class="ev-divider-ext mono text-[11px] tracking-[.2em] uppercase text-white/55 mb-3">Или напрямую</div>
           <a href="tel:+74991100080" class="display text-[28px] tracking-tighter block">+7 (499) 110-00-80</a>
@@ -565,13 +560,13 @@
       <div><label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8C8D92;margin:0 0 6px;">E-mail</label><input class="evf-input" type="email" placeholder="i.petrov@company.ru" style="display:block;width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #E3E1D9;background:#fff;font:14px 'Manrope',sans-serif;color:#0E0E10;"></div>
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;">
-      <p style="margin:0;font-size:12px;line-height:1.5;color:#8C8D92;max-width:420px;">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных. ООО «Инновации и Технологии» — резидент РФ.</p>
+      <p style="margin:0;font-size:12px;line-height:1.5;color:#8C8D92;max-width:420px;">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных. ООО «Инновации и Технологии» — резидент РФ</p>
       <button type="submit" class="evf-btn" style="display:inline-block;background:#E62B53;color:#fff;border:0;padding:14px 22px;font:700 14px 'Manrope',sans-serif;cursor:pointer;">Отправить заявку →</button>
     </div>
   </div>
   <div class="evf-ok" style="display:none;padding:20px 0;">
-    <div style="font:700 20px 'Manrope',sans-serif;color:#0E0E10;margin:0 0 8px;">Принято. Спасибо.</div>
-    <p style="margin:0;font-size:14px;line-height:1.6;color:#5B5C61;">Связь в течение рабочего дня. Если задача срочная — позвоните <a href="tel:+74991100080" style="color:#E62B53;">+7 (499) 110-00-80</a>.</p>
+    <div style="font:700 20px 'Manrope',sans-serif;color:#0E0E10;margin:0 0 8px;">Принято. Спасибо</div>
+    <p style="margin:0;font-size:14px;line-height:1.6;color:#5B5C61;">Связь в течение рабочего дня. Если задача срочная — позвоните <a href="tel:+74991100080" style="color:#E62B53;">+7 (499) 110-00-80</a></p>
   </div>
 </form>
       </div>
@@ -586,8 +581,7 @@
       <div class="md:col-span-4">
         <img src="assets/shared/logo.png" alt="VIRSTON" class="h-8 w-auto" style="mix-blend-mode:screen" />
         <p class="text-white/70 text-[14px] mt-6 max-w-[320px] leading-[1.6]">
-          Российский производитель промышленных систем высокого давления. Производство — Минск. Работаем с 2008 года.
-        </p>
+          Российский производитель промышленных систем высокого давления. Производство — Минск. Работаем с 2008 года</p>
       </div>
       <div class="md:col-span-2">
         <div class="mono text-[10px] tracking-[.2em] uppercase text-white/45 mb-4">Решения</div>

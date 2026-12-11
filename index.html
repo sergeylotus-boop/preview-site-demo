@@ -303,7 +303,12 @@
     .hero-lead { font-size:15px; }
   }
   @media (max-height:560px){ .hero-fit { min-height:0; } }
-</style>
+  /* ── без hover-теней и подъёма на карточках ── */
+  [class*="card"]:hover:not(button):not(a), [class*="prj-card"]:hover:not(button):not(a),
+  [class*="prod-card"]:hover:not(button):not(a), [class*="bnf"]:hover:not(button):not(a),
+  [class*="tile"]:hover:not(button):not(a), .mon-b-card:hover:not(button):not(a) {
+    box-shadow:none !important; transform:none !important;
+  }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="density-spacious antialiased">
@@ -399,8 +404,7 @@
         <span class="hero-line" style="color: rgb(224, 92, 120)">под ключ</span>
       </h1>
       <p class="hero-lead max-w-[540px] text-white/80 leading-[1.55]">
-        Проектируем, изготавливаем и вводим в эксплуатацию системы пылеподавления, увлажнения, охлаждения и дезинфекции для промышленных объектов в России, Беларуси и Казахстане.
-      </p>
+        Проектируем, изготавливаем и вводим в эксплуатацию системы пылеподавления, увлажнения, охлаждения и дезинфекции для промышленных объектов в России, Беларуси и Казахстане</p>
       <div class="hero-actions flex flex-wrap items-center gap-3">
         <a href="index.html#form" class="btn-primary !text-[14px]">
           Получить расчёт
@@ -518,7 +522,7 @@
             
           </div>
           <h3 class="display text-[26px] tracking-tighter">Системы<br/>пылеподавления</h3>
-          <p class="text-[14px] text-steel mt-3 leading-[1.6]">Решения для осаждения пылевых частиц, нейтрализации загрязнений и очистки воздуха с помощью форсуночных систем и пушек ТМ VIRSTON на промышленных объектах.</p>
+          <p class="text-[14px] text-steel mt-3 leading-[1.6]">Решения для осаждения пылевых частиц, нейтрализации загрязнений и очистки воздуха с помощью форсуночных систем и пушек ТМ VIRSTON на промышленных объектах</p>
           <div class="mt-auto pt-6"><a href="pylepodavlenie.html" class="btn-primary">Подробнее →</a></div>
         </div>
       </div>
@@ -530,7 +534,7 @@
             
           </div>
           <h3 class="display text-[26px] tracking-tighter">Системы<br/>увлажнения</h3>
-          <p class="text-[14px] text-steel mt-3 leading-[1.6]">Решения для поддержания микроклимата, устранения статического электричества, подавления пыли и охлаждения воздуха в производственных цехах.</p>
+          <p class="text-[14px] text-steel mt-3 leading-[1.6]">Решения для поддержания микроклимата, устранения статического электричества, подавления пыли и охлаждения воздуха в производственных цехах</p>
           <div class="mt-auto pt-6"><a href="uvlazhnenie.html" class="btn-primary">Подробнее →</a></div>
         </div>
       </div>
@@ -542,7 +546,7 @@
             
           </div>
           <h3 class="display text-[26px] tracking-tighter">Дезбарьеры</h3>
-          <p class="text-[14px] text-steel mt-3 leading-[1.6]">Решения для высококачественной обработки автотранспорта направленным аэрозолем с целью предотвращения заноса инфекций на предприятия.</p>
+          <p class="text-[14px] text-steel mt-3 leading-[1.6]">Решения для высококачественной обработки автотранспорта направленным аэрозолем с целью предотвращения заноса инфекций на предприятия</p>
           <div class="mt-auto pt-6"><a href="dezbariers.html" class="btn-primary">Подробнее →</a></div>
         </div>
       </div>
@@ -554,7 +558,7 @@
             
           </div>
           <h3 class="display text-[26px] tracking-tighter">Системы форсированного<br/>испарения</h3>
-          <p class="text-[14px] text-steel mt-3 leading-[1.6]">Решения для управления водными рисками, мониторинга и контроля уровня воды, предотвращения аварийных сбросов и переливов на промышленных предприятиях.</p>
+          <p class="text-[14px] text-steel mt-3 leading-[1.6]">Решения для управления водными рисками, мониторинга и контроля уровня воды, предотвращения аварийных сбросов и переливов на промышленных предприятиях</p>
           <div class="mt-auto pt-6"><a href="osushenie.html" class="btn-primary">Подробнее →</a></div>
         </div>
       </div>
@@ -566,7 +570,7 @@
             
           </div>
           <h3 class="display text-[26px] tracking-tighter">Системы охлаждения<br/>для автопрома</h3>
-          <p class="text-[14px] text-steel mt-3 leading-[1.6]">Решения для охлаждения кузовных деталей с целью минимизации образования кратеров при последующей окраске.</p>
+          <p class="text-[14px] text-steel mt-3 leading-[1.6]">Решения для охлаждения кузовных деталей с целью минимизации образования кратеров при последующей окраске</p>
           <div class="mt-auto pt-6"><a href="ohlazhdenie.html" class="btn-primary">Подробнее →</a></div>
         </div>
       </div>
@@ -578,7 +582,7 @@
             
           </div>
           <h3 class="display text-[26px] tracking-tighter">Автоматизированный<br/>мониторинг</h3>
-          <p class="text-[14px] text-steel mt-3 leading-[1.6]">Решения для непрерывного контроля параметров технологических процессов на промышленных объектах.</p>
+          <p class="text-[14px] text-steel mt-3 leading-[1.6]">Решения для непрерывного контроля параметров технологических процессов на промышленных объектах</p>
           <div class="mt-auto pt-6"><a href="monitoring.html" class="btn-primary">Подробнее →</a></div>
         </div>
       </div>
@@ -598,7 +602,7 @@
         <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Прямой производитель</h2>
       </div>
       <div class="col-span-12 md:col-span-7 md:col-start-6 self-end">
-        <p class="text-[18px] text-steel leading-[1.55] max-w-[560px]">Конструкторско-технологический отдел разрабатывает решение под техническое задание заказчика.<br/>Производство — на собственных мощностях.<br/>Единый исполнитель на протяжении всего жизненного цикла.</p>
+        <p class="text-[18px] text-steel leading-[1.55] max-w-[560px]">Конструкторско-технологический отдел разрабатывает решение под техническое задание заказчика.<br/>Производство — на собственных мощностях.<br/>Единый исполнитель на протяжении всего жизненного цикла</p>
       </div>
     </div>
 
@@ -610,7 +614,7 @@
           <svg width="40" height="40" viewBox="0 0 40 40" class="text-ink"><rect x="6" y="14" width="28" height="20" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M6 22h28M14 14V6h12v8" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
         </div>
         <h3 class="display text-[22px] tracking-tighter">Производство полного цикла</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Разработка конструкторской документации, проектирование и полный цикл изготовления оборудования на собственных производственных мощностях: металлообработка, сварка, сборка, окраска, пусконаладка. Контроль качества на каждом этапе.</p>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Разработка конструкторской документации, проектирование и полный цикл изготовления оборудования на собственных производственных мощностях: металлообработка, сварка, сборка, окраска, пусконаладка. Контроль качества на каждом этапе</p>
         <div class="absolute left-0 bottom-0 brand-bar h-[3px] w-0 group-hover:w-full transition-all duration-500"></div>
       </div>
       <div class="p-8 group relative">
@@ -619,7 +623,7 @@
           <svg width="40" height="40" viewBox="0 0 40 40" class="text-ink"><circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M14 20l4 4 8-8" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
         </div>
         <h3 class="display text-[22px] tracking-tighter">Комплекс под ключ</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Мы берём на себя все этапы — от идеи до ввода в эксплуатацию. Заказчику не нужно искать подрядчиков: один договор, одна команда, единая ответственность.</p>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Мы берём на себя все этапы — от идеи до ввода в эксплуатацию. Заказчику не нужно искать подрядчиков: один договор, одна команда, единая ответственность</p>
         <div class="absolute left-0 bottom-0 brand-bar h-[3px] w-0 group-hover:w-full transition-all duration-500"></div>
       </div>
       <div class="p-8 group relative">
@@ -628,7 +632,7 @@
           <svg width="40" height="40" viewBox="0 0 40 40" class="text-ink"><path d="M8 8h10v10H8zM22 8h10v10H22zM8 22h10v10H8zM22 22h10v10H22z" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M14 18v4M28 18v4M18 14h4M18 28h4" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
         </div>
         <h3 class="display text-[22px] tracking-tighter">Нестандартные решения</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Адаптация оборудования под нестандартные размеры, технологическую специфику и существующие системы автоматизации. Разработка под конкретные условия эксплуатации.</p>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Адаптация оборудования под нестандартные размеры, технологическую специфику и существующие системы автоматизации. Разработка под конкретные условия эксплуатации</p>
         <div class="absolute left-0 bottom-0 brand-bar h-[3px] w-0 group-hover:w-full transition-all duration-500"></div>
       </div>
       <div class="p-8 group relative">
@@ -637,7 +641,7 @@
           <svg width="40" height="40" viewBox="0 0 40 40" class="text-ink"><path d="M20 4l13 6v10c0 8-5.5 14-13 16-7.5-2-13-8-13-16V10l13-6z" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M14 20l4 4 8-8" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
         </div>
         <h3 class="display text-[22px] tracking-tighter">Документация</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Полный пакет разрешительной документации: сертификаты ЕАС и РСТ, протоколы испытаний, санитарно-эпидемиологические заключения. Готовое решение для тендерных процедур и проектных организаций.</p>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Полный пакет разрешительной документации: сертификаты ЕАС и РСТ, протоколы испытаний, санитарно-эпидемиологические заключения. Готовое решение для тендерных процедур и проектных организаций</p>
         <div class="absolute left-0 bottom-0 brand-bar h-[3px] w-0 group-hover:w-full transition-all duration-500"></div>
       </div>
     </div>
@@ -659,8 +663,7 @@
       </div>
       <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
         <p class="text-[17px] text-white/70 leading-[1.55] max-w-[520px]">
-          5 этапов под одним договором. Без передачи объекта между подрядчиками — все компетенции в одной команде.
-        </p>
+          5 этапов под одним договором. Без передачи объекта между подрядчиками — все компетенции в одной команде</p>
       </div>
     </div>
 
@@ -669,31 +672,31 @@
         <div class="display text-[64px] num leading-none brand-text">01</div>
         <div class="mono text-[10px] tracking-[.2em] uppercase text-white/55 mt-2">Сегодня</div>
         <h4 class="display text-[20px] tracking-tighter mt-5">Заявка</h4>
-        <p class="text-[13px] text-white/65 mt-2 leading-[1.55]">Запрос с сайта или звонок. Связываемся в течение рабочего дня.</p>
+        <p class="text-[13px] text-white/65 mt-2 leading-[1.55]">Запрос с сайта или звонок. Связываемся в течение рабочего дня</p>
       </li>
       <li class="bg-ink p-7 relative">
         <div class="display text-[64px] num leading-none brand-text">02</div>
         <div class="mono text-[10px] tracking-[.2em] uppercase text-white/55 mt-2">+ 1—5 дней</div>
         <h4 class="display text-[20px] tracking-tighter mt-5">Обследование</h4>
-        <p class="text-[13px] text-white/65 mt-2 leading-[1.55]">Выезд на объект, замеры, ТЗ и предпроектный расчёт.</p>
+        <p class="text-[13px] text-white/65 mt-2 leading-[1.55]">Выезд на объект, замеры, ТЗ и предпроектный расчёт</p>
       </li>
       <li class="bg-ink p-7 relative">
         <div class="display text-[64px] num leading-none brand-text">03</div>
-        <div class="mono text-[10px] tracking-[.2em] uppercase text-white/55 mt-2">+ 3—8 нед.</div>
+        <div class="mono text-[10px] tracking-[.2em] uppercase text-white/55 mt-2">+ 3—8 нед</div>
         <h4 class="display text-[20px] tracking-tighter mt-5">Производство</h4>
-        <p class="text-[13px] text-white/65 mt-2 leading-[1.55]">Изготовление на собственных мощностях. Сроки и стоимость зафиксированы в договоре.</p>
+        <p class="text-[13px] text-white/65 mt-2 leading-[1.55]">Изготовление на собственных мощностях. Сроки и стоимость зафиксированы в договоре</p>
       </li>
       <li class="bg-ink p-7 relative">
         <div class="display text-[64px] num leading-none brand-text">04</div>
-        <div class="mono text-[10px] tracking-[.2em] uppercase text-white/55 mt-2">+ 1—4 нед.</div>
+        <div class="mono text-[10px] tracking-[.2em] uppercase text-white/55 mt-2">+ 1—4 нед</div>
         <h4 class="display text-[20px] tracking-tighter mt-5">Монтаж и пуск</h4>
-        <p class="text-[13px] text-white/65 mt-2 leading-[1.55]">Аттестованные специалисты. Пусконаладка и обучение персонала заказчика.</p>
+        <p class="text-[13px] text-white/65 mt-2 leading-[1.55]">Аттестованные специалисты. Пусконаладка и обучение персонала заказчика</p>
       </li>
       <li class="bg-ink p-7 relative">
         <div class="display text-[64px] num leading-none brand-text">05</div>
         <div class="mono text-[10px] tracking-[.2em] uppercase text-white/55 mt-2">18 мес. + далее</div>
         <h4 class="display text-[20px] tracking-tighter mt-5">Сервис</h4>
-        <p class="text-[13px] text-white/65 mt-2 leading-[1.55]">Гарантийное обслуживание, постгарантийный ремонт, ТО и поставка комплектующих.</p>
+        <p class="text-[13px] text-white/65 mt-2 leading-[1.55]">Гарантийное обслуживание, постгарантийный ремонт, ТО и поставка комплектующих</p>
       </li>
     </ol>
   </div>
@@ -710,8 +713,7 @@
         </div>
         <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Расчёт системы<br/>под вашу задачу</h2>
         <p class="text-[16px] text-steel mt-6 max-w-[440px] leading-[1.55]">
-          Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня.
-        </p>
+          Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня</p>
 
         <div class="mt-10 border-t hairline pt-6" style="width: 600px">
           <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">Или напрямую</div>
@@ -757,12 +759,12 @@
             </div>
           </div>
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-7 pt-6 border-t hairline">
-            <p class="text-[12px] text-mute leading-[1.55] max-w-[440px]">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных. ООО «Инновации и Технологии» — резидент РФ.</p>
+            <p class="text-[12px] text-mute leading-[1.55] max-w-[440px]">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных. ООО «Инновации и Технологии» — резидент РФ</p>
             <button type="submit" class="btn-primary self-start md:self-auto">Отправить заявку →</button>
           </div>
           <div id="thanks" class="hidden mt-5 p-4 bg-ink text-white">
-            <div class="display text-[18px] tracking-tighter">Принято. Спасибо.</div>
-            <p class="text-[13px] text-white/70 mt-1">Связь в течение рабочего дня. Если задача срочная — позвоните +7 (499) 110-00-80.</p>
+            <div class="display text-[18px] tracking-tighter">Принято. Спасибо</div>
+            <p class="text-[13px] text-white/70 mt-1">Связь в течение рабочего дня. Если задача срочная — позвоните +7 (499) 110-00-80</p>
           </div>
         </form>
       </div>
@@ -777,8 +779,7 @@
       <div class="md:col-span-4">
         <img src="assets/shared/logo.png" alt="VIRSTON" class="h-8 w-auto" style="mix-blend-mode:screen" />
         <p class="text-white/70 text-[14px] mt-6 max-w-[320px] leading-[1.6]">
-          Российский производитель промышленных систем высокого давления. Производство — Минск. Работаем с 2008 года.
-        </p>
+          Российский производитель промышленных систем высокого давления. Производство — Минск. Работаем с 2008 года</p>
       </div>
       <div class="md:col-span-2">
         <div class="mono text-[10px] tracking-[.2em] uppercase text-white/45 mb-4">Решения</div>

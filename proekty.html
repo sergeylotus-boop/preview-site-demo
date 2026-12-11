@@ -281,7 +281,12 @@
   #form.form-dark select {
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230E0E10' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
     background-repeat:no-repeat; background-position:right 16px center; background-size:12px 8px; }
-  #form.form-dark select option { color:#0E0E10; background:#fff; }</style>
+  #form.form-dark select option { color:#0E0E10; background:#fff; }  /* ── без hover-теней и подъёма на карточках ── */
+  [class*="card"]:hover:not(button):not(a), [class*="prj-card"]:hover:not(button):not(a),
+  [class*="prod-card"]:hover:not(button):not(a), [class*="bnf"]:hover:not(button):not(a),
+  [class*="tile"]:hover:not(button):not(a), .mon-b-card:hover:not(button):not(a) {
+    box-shadow:none !important; transform:none !important;
+  }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -374,8 +379,7 @@
       <p class="hero-lead text-white/80 leading-[1.55] rise d3">
         120+ реализованных систем в России, Беларуси и Казахстане. Промышленные предприятия,
         КПП, цементные заводы, металлургия, агро- и пищевой сектор.
-        Подборка ниже фильтруется по направлению и стране.
-      </p>
+        Подборка ниже фильтруется по направлению и стране</p>
       <div class="hero-actions flex flex-wrap items-center gap-3 rise d4">
         <a href="index.html#form" class="btn-primary !text-[14px]">
           Получить расчёт
@@ -547,7 +551,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>2022 · Магнитогорск</span><span class="brand-text">Металлургия</span></div>
             <h4 class="display text-[20px] tracking-tighter">ММК</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Пушки S60 на участках передела. Снижение PM10 ~85%.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Пушки S60 на участках передела. Снижение PM10 ~85%</p>
           </div>
         </article>
 
@@ -556,7 +560,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>2023 · Тамань</span><span class="brand-text">Порт</span></div>
             <h4 class="display text-[20px] tracking-tighter">ОТЭКО-Портсервис</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Стационарные и мобильные пушки на перегрузке серы.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Стационарные и мобильные пушки на перегрузке серы</p>
           </div>
         </article>
 
@@ -565,7 +569,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>· Курская обл.</span><span class="brand-text">ГОК</span></div>
             <h4 class="display text-[20px] tracking-tighter">Михайловский ГОК · Металлоинвест</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Две очереди системы пылеподавления на узлах дробления и сортировки руды.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Две очереди системы пылеподавления на узлах дробления и сортировки руды</p>
           </div>
         </article>
 
@@ -574,7 +578,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>· Краснодарский край</span><span class="brand-text">Цемент</span></div>
             <h4 class="display text-[20px] tracking-tighter">Аккерман Цемент · Верхнебаканский</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Пушки T60 на узлах перегрузки клинкера. Зимнее исполнение, ПАВ-дозатор.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Пушки T60 на узлах перегрузки клинкера. Зимнее исполнение, ПАВ-дозатор</p>
           </div>
         </article>
 
@@ -583,7 +587,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>· Владивосток</span><span class="brand-text">Порт</span></div>
             <h4 class="display text-[20px] tracking-tighter">Владивостокский МРП</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Мобильные пушки S30 для пылеподавления на причалах и складах сыпучих грузов.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Мобильные пушки S30 для пылеподавления на причалах и складах сыпучих грузов</p>
           </div>
         </article>
 
@@ -592,7 +596,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>· Казахстан</span><span class="brand-text">Золотодобыча</span></div>
             <h4 class="display text-[20px] tracking-tighter">АК «Алтыналмас»</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Пушки T60 на участках открытых работ карьера. Удалённое управление.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Пушки T60 на участках открытых работ карьера. Удалённое управление</p>
           </div>
         </article>
 
@@ -601,7 +605,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>· Молодечно, BY</span><span class="brand-text">Деревообработка</span></div>
             <h4 class="display text-[20px] tracking-tighter">«МолодечноМебель»</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Форсуночная система над участками шлифовки. Древесная пыль — критично для класса пожара.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Форсуночная система над участками шлифовки. Древесная пыль — критично для класса пожара</p>
           </div>
         </article>
 
@@ -610,7 +614,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>· Витебская обл., BY</span><span class="brand-text">Торф</span></div>
             <h4 class="display text-[20px] tracking-tighter">УП «Витебскоблгаз»</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Торфопереработка. Пылеподавление с применением ПАВ.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Торфопереработка. Пылеподавление с применением ПАВ</p>
           </div>
         </article>
 
@@ -620,7 +624,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>· Московская обл.</span><span class="brand-text">Текстиль</span></div>
             <h4 class="display text-[20px] tracking-tighter">«Красная поляна»</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Хлопкопрядильная фабрика. Увлажнение для производства тканей, удержание RH 60—65%.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Хлопкопрядильная фабрика. Увлажнение для производства тканей, удержание RH 60—65%</p>
           </div>
         </article>
 
@@ -629,7 +633,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>· Минск, BY</span><span class="brand-text">Фарма</span></div>
             <h4 class="display text-[20px] tracking-tighter">УП «Минскинтеркапс»</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Увлажнение готовой продукции (таблетки). Стабилизация условий хранения.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Увлажнение готовой продукции (таблетки). Стабилизация условий хранения</p>
           </div>
         </article>
 
@@ -638,7 +642,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>· Заславль, BY</span><span class="brand-text">Деревообработка</span></div>
             <h4 class="display text-[20px] tracking-tighter">ИУП «КОСВИК»</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Увлажнение цеха деревообработки. Снижение брака на гигроскопичных материалах.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Увлажнение цеха деревообработки. Снижение брака на гигроскопичных материалах</p>
           </div>
         </article>
 
@@ -647,7 +651,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>· Шаховская</span><span class="brand-text">Тепличный</span></div>
             <h4 class="display text-[20px] tracking-tighter">Эко-ферма «Рябинки»</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Увлажнение и капельный полив в теплице. Контроль RH для рассады.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Увлажнение и капельный полив в теплице. Контроль RH для рассады</p>
           </div>
         </article>
 
@@ -656,7 +660,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>· Осиповичи, BY</span><span class="brand-text">Промышленность</span></div>
             <h4 class="display text-[20px] tracking-tighter">ТехноНиколь</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Увлажнение производственной зоны. Стабилизация технологического процесса.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Увлажнение производственной зоны. Стабилизация технологического процесса</p>
           </div>
         </article>
 
@@ -665,7 +669,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>· Щёлково</span><span class="brand-text">Промышленность</span></div>
             <h4 class="display text-[20px] tracking-tighter">ООО «ПЕТРОЛЕКС»</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Промышленная система увлажнения цеха. Удержание заданной влажности 24/7.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Промышленная система увлажнения цеха. Удержание заданной влажности 24/7</p>
           </div>
         </article>
 
@@ -675,7 +679,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>2015 · Калуга</span><span class="brand-text">Автопром</span></div>
             <h4 class="display text-[20px] tracking-tighter">Volkswagen Group Rus</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Технопарк «Грабцево». Адиабатическое охлаждение кузовов перед покраской.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Технопарк «Грабцево». Адиабатическое охлаждение кузовов перед покраской</p>
           </div>
         </article>
 
@@ -684,7 +688,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>2015 · Сестрорецк</span><span class="brand-text">Автопром</span></div>
             <h4 class="display text-[20px] tracking-tighter">Hyundai Motor Manufacturing</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Охлаждение производственного участка и кузовов авто.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Охлаждение производственного участка и кузовов авто</p>
           </div>
         </article>
 
@@ -693,7 +697,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>· Калуга</span><span class="brand-text">Автопром</span></div>
             <h4 class="display text-[20px] tracking-tighter">ФОЛЬКСВАГЕН Груп Рус»</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Охлаждение кузовов автомобилей перед покраской. Снижение температуры на 8—15°C.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Охлаждение кузовов автомобилей перед покраской. Снижение температуры на 8—15°C</p>
           </div>
         </article>
 
@@ -702,7 +706,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>· Гродненская обл., BY</span><span class="brand-text">HoReCa</span></div>
             <h4 class="display text-[20px] tracking-tighter">База отдыха «Привал»</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Охлаждение зон отдыха на открытом воздухе.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Охлаждение зон отдыха на открытом воздухе</p>
           </div>
         </article>
 
@@ -711,7 +715,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>· Одинцово · Алушта</span><span class="brand-text">HoReCa</span></div>
             <h4 class="display text-[20px] tracking-tighter">Кафе «Leroy» · открытое кафе</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Адиабатическое охлаждение зон обслуживания.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Адиабатическое охлаждение зон обслуживания</p>
           </div>
         </article>
 
@@ -721,7 +725,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>2018 · Казахстан</span><span class="brand-text">КПП</span></div>
             <h4 class="display text-[20px] tracking-tighter">КПП «Нур Жолы» — «Хоргос»</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">5-портальная система дезинфекции транспорта на границе Казахстана и Китая. Знаковый объект.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">5-портальная система дезинфекции транспорта на границе Казахстана и Китая. Знаковый объект</p>
           </div>
         </article>
 
@@ -730,7 +734,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>· Топканово</span><span class="brand-text">Мясопереработка</span></div>
             <h4 class="display text-[20px] tracking-tighter">Мясокомбинат «Черкизово»</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Дезбарьер на въезде. Санитарная обработка автотранспорта.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Дезбарьер на въезде. Санитарная обработка автотранспорта</p>
           </div>
         </article>
 
@@ -739,7 +743,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>· Борисовский р-н, BY</span><span class="brand-text">Свинокомплекс</span></div>
             <h4 class="display text-[20px] tracking-tighter">AO «BAUER TECHNICS»</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Свинокомплекс. Арочный дезбарьер с зимним исполнением.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Свинокомплекс. Арочный дезбарьер с зимним исполнением</p>
           </div>
         </article>
 
@@ -748,7 +752,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>· Елец</span><span class="brand-text">Хлебокомбинат</span></div>
             <h4 class="display text-[20px] tracking-tighter">ОАО «Колос», Елецкий КХП</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Дезинфекция транспорта на въезде в комбинат хлебопродуктов.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Дезинфекция транспорта на въезде в комбинат хлебопродуктов</p>
           </div>
         </article>
 
@@ -757,7 +761,7 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-[11px] mono tracking-wider text-mute uppercase mb-3"><span>· Рязанская обл.</span><span class="brand-text">Птицефабрика</span></div>
             <h4 class="display text-[20px] tracking-tighter">ЗАО «Окская птицефабрика»</h4>
-            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Арочный дезбарьер на КПП. Биозащита производства.</p>
+            <p class="text-[13px] text-steel mt-2 leading-[1.55]">Арочный дезбарьер на КПП. Биозащита производства</p>
           </div>
         </article>
 
@@ -765,8 +769,8 @@
 
       <!-- Empty -->
       <div id="empty" class="hidden mt-10 border hairline-strong p-10 text-center">
-        <div class="display text-[24px] tracking-tighter">По выбранным фильтрам — пусто.</div>
-        <p class="text-[14px] text-steel mt-2">Сбросьте фильтры или свяжитесь — подберём релевантные кейсы под вашу отрасль.</p>
+        <div class="display text-[24px] tracking-tighter">По выбранным фильтрам — пусто</div>
+        <p class="text-[14px] text-steel mt-2">Сбросьте фильтры или свяжитесь — подберём релевантные кейсы под вашу отрасль</p>
         <button class="btn-secondary mt-5" onclick="resetFilters()">Сбросить фильтры</button>
       </div>
 
@@ -788,8 +792,7 @@
         </div>
         <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Расчёт системы<br/>под вашу задачу</h2>
         <p class="text-[16px] text-steel mt-6 max-w-[440px] leading-[1.55]">
-          Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня.
-        </p>
+          Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня</p>
 
         <div class="mt-10 border-t hairline pt-6" style="width: 600px">
           <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">Или напрямую</div>
@@ -835,12 +838,12 @@
             </div>
           </div>
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-7 pt-6 border-t hairline">
-            <p class="text-[12px] text-mute leading-[1.55] max-w-[440px]">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных. ООО «Инновации и Технологии» — резидент РФ.</p>
+            <p class="text-[12px] text-mute leading-[1.55] max-w-[440px]">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных. ООО «Инновации и Технологии» — резидент РФ</p>
             <button type="submit" class="btn-primary self-start md:self-auto">Отправить заявку →</button>
           </div>
           <div id="thanks" class="hidden mt-5 p-4 bg-ink text-white">
-            <div class="display text-[18px] tracking-tighter">Принято. Спасибо.</div>
-            <p class="text-[13px] text-white/70 mt-1">Связь в течение рабочего дня. Если задача срочная — позвоните +7 (499) 110-00-80.</p>
+            <div class="display text-[18px] tracking-tighter">Принято. Спасибо</div>
+            <p class="text-[13px] text-white/70 mt-1">Связь в течение рабочего дня. Если задача срочная — позвоните +7 (499) 110-00-80</p>
           </div>
         </form>
       </div>
@@ -852,8 +855,7 @@
       <div class="md:col-span-4">
         <img src="assets/shared/logo.png" alt="VIRSTON" class="h-8 w-auto" style="mix-blend-mode:screen" />
         <p class="text-white/70 text-[14px] mt-6 max-w-[320px] leading-[1.6]">
-          Российский производитель промышленных систем высокого давления. Производство — Минск. Работаем с 2008 года.
-        </p>
+          Российский производитель промышленных систем высокого давления. Производство — Минск. Работаем с 2008 года</p>
       </div>
       <div class="md:col-span-2">
         <div class="mono text-[10px] tracking-[.2em] uppercase text-white/45 mb-4">Решения</div>

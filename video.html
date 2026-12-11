@@ -323,6 +323,11 @@
   @media (max-width:639px) {
     .vgrid { grid-template-columns:1fr; }
     .vmetrics { grid-template-columns:1fr; }
+  }  /* ── без hover-теней и подъёма на карточках ── */
+  [class*="card"]:hover:not(button):not(a), [class*="prj-card"]:hover:not(button):not(a),
+  [class*="prod-card"]:hover:not(button):not(a), [class*="bnf"]:hover:not(button):not(a),
+  [class*="tile"]:hover:not(button):not(a), .mon-b-card:hover:not(button):not(a) {
+    box-shadow:none !important; transform:none !important;
   }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
@@ -412,8 +417,7 @@
       </div>
       <h1 class="hero-title display text-white rise d2">Видео VIRSTON.<br/>Реальная работа систем</h1>
       <p class="hero-lead text-white/80 leading-[1.55] rise d3">
-        Короткие ролики с реальных объектов: пуск, рабочий цикл, полевые условия. Подборка ниже фильтруется по направлению, как в плейлисте проектов.
-      </p>
+        Короткие ролики с реальных объектов: пуск, рабочий цикл, полевые условия. Подборка ниже фильтруется по направлению, как в плейлисте проектов</p>
       <div class="hero-actions flex flex-wrap items-center gap-3 rise d4">
         <a href="index.html#form" class="btn-primary !text-[14px]">
           Получить расчёт
@@ -484,7 +488,7 @@
         <div class="vbody">
           <div class="vtop"><span class="loc">2023 · Тамань</span><span class="tag">Порт</span></div>
           <div class="vname">ОТЭКО-Портсервис: пушки на перегрузке серы</div>
-          <p class="vdesc">Стационарные и мобильные пушки S60 на перегрузке. Контроль концентрации после пуска системы.</p>
+          <p class="vdesc">Стационарные и мобильные пушки S60 на перегрузке. Контроль концентрации после пуска системы</p>
         </div>
       </article>
       <article class="vcard" data-vdir="dust">
@@ -495,7 +499,7 @@
         <div class="vbody">
           <div class="vtop"><span class="loc">2022 · Магнитогорск</span><span class="tag">Металлургия</span></div>
           <div class="vname">ММК: пушки S60 на участках передела</div>
-          <p class="vdesc">Запуск пушек на перегрузке сырья. Снижение PM10 ~85% по данным замеров на границе санзоны.</p>
+          <p class="vdesc">Запуск пушек на перегрузке сырья. Снижение PM10 ~85% по данным замеров на границе санзоны</p>
         </div>
       </article>
       <article class="vcard" data-vdir="humid">
@@ -506,7 +510,7 @@
         <div class="vbody">
           <div class="vtop"><span class="loc">· Молодечно, BY</span><span class="tag">Деревообработка</span></div>
           <div class="vname">МолодечноМебель: туман над шлифовкой</div>
-          <p class="vdesc">Стационарная форсуночная система, зоны RH 58—62%. Съёмка в рабочую смену, без постановки.</p>
+          <p class="vdesc">Стационарная форсуночная система, зоны RH 58—62%. Съёмка в рабочую смену, без постановки</p>
         </div>
       </article>
       <article class="vcard" data-vdir="humid">
@@ -517,7 +521,7 @@
         <div class="vbody">
           <div class="vtop"><span class="loc">· Витебск, BY</span><span class="tag">Текстиль</span></div>
           <div class="vname">Льнокомбинат: удержание RH в прядильном цехе</div>
-          <p class="vdesc">RH 65—70%, снижение обрывности нити и статики. Кадры с ткацких станков и зон увлажнения.</p>
+          <p class="vdesc">RH 65—70%, снижение обрывности нити и статики. Кадры с ткацких станков и зон увлажнения</p>
         </div>
       </article>
       <article class="vcard" data-vdir="cool">
@@ -528,7 +532,7 @@
         <div class="vbody">
           <div class="vtop"><span class="loc">2015 · Калуга</span><span class="tag">Автопром</span></div>
           <div class="vname">Volkswagen Group Rus: адиабатика над линией покраски</div>
-          <p class="vdesc">Удержание ΔT ~10°C и RH 55±5% летом. Съёмка над конвейером кузовов в рабочий такт линии.</p>
+          <p class="vdesc">Удержание ΔT ~10°C и RH 55±5% летом. Съёмка над конвейером кузовов в рабочий такт линии</p>
         </div>
       </article>
       <article class="vcard" data-vdir="cool">
@@ -539,7 +543,7 @@
         <div class="vbody">
           <div class="vtop"><span class="loc">2015 · Сестрорецк</span><span class="tag">Автопром</span></div>
           <div class="vname">Hyundai: охлаждение кузовов перед покраской</div>
-          <p class="vdesc">Адиабатическая система вместо кондиционирования цеха. Кадры производственного участка и постов.</p>
+          <p class="vdesc">Адиабатическая система вместо кондиционирования цеха. Кадры производственного участка и постов</p>
         </div>
       </article>
       <article class="vcard" data-vdir="dez">
@@ -550,7 +554,7 @@
         <div class="vbody">
           <div class="vtop"><span class="loc">2018 · Хоргос, KZ</span><span class="tag">КПП</span></div>
           <div class="vname">КПП «Нур Жолы»: цикл 5-портальной дезинфекции</div>
-          <p class="vdesc">Работа 24/7 при −30…+40°C. Полный цикл порталов на грузовом потоке без остановки транспорта.</p>
+          <p class="vdesc">Работа 24/7 при −30…+40°C. Полный цикл порталов на грузовом потоке без остановки транспорта</p>
         </div>
       </article>
       <article class="vcard" data-vdir="dez">
@@ -561,14 +565,13 @@
         <div class="vbody">
           <div class="vtop"><span class="loc">· Тамбовская обл.</span><span class="tag">Мясопереработка</span></div>
           <div class="vname">Черкизово: цикл дезбарьера на въезде кластера</div>
-          <p class="vdesc">Тройная арка, раздельные линии сырья и готовой продукции. Проезд без остановки потока.</p>
+          <p class="vdesc">Тройная арка, раздельные линии сырья и готовой продукции. Проезд без остановки потока</p>
         </div>
       </article>
     </div>
 
     <div class="vempty" id="vempty" style="display:none">
-      По этому направлению ролики ещё монтируются. Сбросьте фильтр или напишите — пришлём ссылку на нужный ролик лично.
-    </div>
+      По этому направлению ролики ещё монтируются. Сбросьте фильтр или напишите — пришлём ссылку на нужный ролик лично</div>
   </div>
 </section>
 
@@ -606,8 +609,7 @@
         </div>
         <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Расчёт системы<br/>под вашу задачу</h2>
         <p class="text-[16px] text-steel mt-6 max-w-[440px] leading-[1.55]">
-          Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня.
-        </p>
+          Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня</p>
 
         <div class="mt-10 border-t hairline pt-6" style="width: 600px">
           <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">Или напрямую</div>
@@ -653,12 +655,12 @@
             </div>
           </div>
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-7 pt-6 border-t hairline">
-            <p class="text-[12px] text-mute leading-[1.55] max-w-[440px]">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных. ООО «Инновации и Технологии» — резидент РФ.</p>
+            <p class="text-[12px] text-mute leading-[1.55] max-w-[440px]">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных. ООО «Инновации и Технологии» — резидент РФ</p>
             <button type="submit" class="btn-primary self-start md:self-auto">Отправить заявку →</button>
           </div>
           <div id="thanks" class="hidden mt-5 p-4 bg-ink text-white">
-            <div class="display text-[18px] tracking-tighter">Принято. Спасибо.</div>
-            <p class="text-[13px] text-white/70 mt-1">Связь в течение рабочего дня. Если задача срочная — позвоните +7 (499) 110-00-80.</p>
+            <div class="display text-[18px] tracking-tighter">Принято. Спасибо</div>
+            <p class="text-[13px] text-white/70 mt-1">Связь в течение рабочего дня. Если задача срочная — позвоните +7 (499) 110-00-80</p>
           </div>
         </form>
       </div>
@@ -670,8 +672,7 @@
       <div class="md:col-span-4">
         <img src="assets/shared/logo.png" alt="VIRSTON" class="h-8 w-auto" style="mix-blend-mode:screen" />
         <p class="text-white/70 text-[14px] mt-6 max-w-[320px] leading-[1.6]">
-          Российский производитель промышленных систем высокого давления. Производство — Минск. Работаем с 2008 года.
-        </p>
+          Российский производитель промышленных систем высокого давления. Производство — Минск. Работаем с 2008 года</p>
       </div>
       <div class="md:col-span-2">
         <div class="mono text-[10px] tracking-[.2em] uppercase text-white/45 mb-4">Решения</div>

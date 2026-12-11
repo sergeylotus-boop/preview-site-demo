@@ -375,8 +375,9 @@
   .app-photo { position:relative; overflow:hidden; aspect-ratio:16/9; }
   .app-photo img { position:absolute; inset:0; width:100%; height:100%;
     object-fit:cover; object-position:center; display:block; }  /* ── без hover-теней и подъёма на карточках ── */
-  [class*="card"]:hover, [class*="prj"]:hover, [class*="prod"]:hover,
-  [class*="bnf"]:hover, [class*="tile"]:hover, .mon-b-card:hover {
+  [class*="card"]:hover:not(button):not(a), [class*="prj-card"]:hover:not(button):not(a),
+  [class*="prod-card"]:hover:not(button):not(a), [class*="bnf"]:hover:not(button):not(a),
+  [class*="tile"]:hover:not(button):not(a), .mon-b-card:hover:not(button):not(a) {
     box-shadow:none !important; transform:none !important;
   }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
@@ -472,8 +473,7 @@
         <span class="hero-line" style="color: rgb(224, 92, 120)">воздуха</span>
       </h1>
       <p class="hero-lead max-w-[600px] text-white/80 leading-[1.55] rise d3">
-        Промышленные системы адиабатического охлаждения воздуха ТМ VIRSTON. Снижаем температуру в цехах и на производственных площадках на 5–7 °C за счёт поглощения тепла при мгновенном испарении мелкодисперсного тумана — без сырости, конденсата, фреона и компрессоров. Энергопотребление в 10 раз ниже промышленных кондиционеров.
-      </p>
+        Промышленные системы адиабатического охлаждения воздуха ТМ VIRSTON. Снижаем температуру в цехах и на производственных площадках на 5–7 °C за счёт поглощения тепла при мгновенном испарении мелкодисперсного тумана — без сырости, конденсата, фреона и компрессоров. Энергопотребление в 10 раз ниже промышленных кондиционеров</p>
       <div class="hero-actions flex flex-wrap items-center gap-3 rise d4">
         <a href="index.html#form" class="btn-primary !text-[14px]">
           Запросить расчёт
@@ -484,11 +484,11 @@
     <aside class="hero-app rise d5">
       <div class="app-label">Применимость</div>
       <ol>
-        <li><span class="n" style="color:#E62B53;">01</span><span>Автопром и окрасочные камеры</span></li>
-        <li><span class="n" style="color:#E62B53;">02</span><span>Металлургия и литейные цеха</span></li>
-        <li><span class="n" style="color:#E62B53;">03</span><span>Металлообработка и сварка</span></li>
-        <li><span class="n" style="color:#E62B53;">04</span><span>Литьё пластика</span></li>
-        <li><span class="n" style="color:#E62B53;">05</span><span>Чиллеры, градирни и драйкулеры</span></li>
+        <li><span class="n" style="color:#E62B53;color:#E62B53;">01</span><span>Автопром и окрасочные камеры</span></li>
+        <li><span class="n" style="color:#E62B53;color:#E62B53;">02</span><span>Металлургия и литейные цеха</span></li>
+        <li><span class="n" style="color:#E62B53;color:#E62B53;">03</span><span>Металлообработка и сварка</span></li>
+        <li><span class="n" style="color:#E62B53;color:#E62B53;">04</span><span>Литьё пластика</span></li>
+        <li><span class="n" style="color:#E62B53;color:#E62B53;">05</span><span>Чиллеры, градирни и драйкулеры</span></li>
       </ol>
     </aside>
     </div>
@@ -536,8 +536,7 @@
       </div>
       <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
         <p class="text-[17px] text-steel leading-[1.55] max-w-[540px]">
-          Перегрев в цеху приводит к браку на окрасочных и сборочных линиях, падению выработки персонала и перегреву электроники. Обычные кондиционеры не справляются с большими объёмами воздуха и требуют огромных затрат на электроэнергию. Адиабатические системы VIRSTON решают эту задачу без компрессоров и лишних энергозатрат.
-        </p>
+          Перегрев в цеху приводит к браку на окрасочных и сборочных линиях, падению выработки персонала и перегреву электроники. Обычные кондиционеры не справляются с большими объёмами воздуха и требуют огромных затрат на электроэнергию. Адиабатические системы VIRSTON решают эту задачу без компрессоров и лишних энергозатрат</p>
       </div>
     </div>
 
@@ -548,7 +547,7 @@
           <span class="display num text-[40px] brand-text">+34 °C</span>
         </div>
         <h3 class="display text-[24px] tracking-tighter">Брак на окраске и сушке</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">При температуре выше +30 °C на окрасочных участках возникают «шагрень», подтёки и дефекты покрытия, а в сушильных камерах сбивается режим полимеризации. Локальное охлаждение VIRSTON удерживает стабильный микроклимат в зоне нанесения.</p>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">При температуре выше +30 °C на окрасочных участках возникают «шагрень», подтёки и дефекты покрытия, а в сушильных камерах сбивается режим полимеризации. Локальное охлаждение VIRSTON удерживает стабильный микроклимат в зоне нанесения</p>
       </div>
       <div class="p-8">
         <div class="flex items-start justify-between mb-12">
@@ -556,7 +555,7 @@
           <span class="display num text-[40px] brand-text">−30 %</span>
         </div>
         <h3 class="display text-[24px] tracking-tighter">Производительность</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">При работе в жару свыше +28 °C производительность персонала падает на 20–30 %, а санитарные нормы требуют сокращения смен и длительных перерывов. Охлаждение воздуха на 5–7 °C возвращает комфортные условия труда и штатный темп работы.</p>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">При работе в жару свыше +28 °C производительность персонала падает на 20–30 %, а санитарные нормы требуют сокращения смен и длительных перерывов. Охлаждение воздуха на 5–7 °C возвращает комфортные условия труда и штатный темп работы</p>
       </div>
       <div class="p-8">
         <div class="flex items-start justify-between mb-12">
@@ -564,7 +563,7 @@
           <span class="display num text-[40px] brand-text">×10</span>
         </div>
         <h3 class="display text-[24px] tracking-tighter">Затраты на охлаждение</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Промышленное кондиционирование цеха площадью 1000 м² требует 80–120 кВт холодильной мощности и высоких расходов на электричество каждое лето. Адиабатические комплексы VIRSTON снижают энергопотребление в 10 раз при сопоставимом эффекте.</p>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Промышленное кондиционирование цеха площадью 1000 м² требует 80–120 кВт холодильной мощности и высоких расходов на электричество каждое лето. Адиабатические комплексы VIRSTON снижают энергопотребление в 10 раз при сопоставимом эффекте</p>
       </div>
     </div>
   </div>
@@ -583,8 +582,7 @@
       </div>
       <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
         <p class="text-[17px] text-steel leading-[1.55] max-w-[540px]">
-          Адиабатический процесс — испарение воды без подвода тепла извне. Насосная станция VIRSTON распыляет воду в микрокапли размером 5–15 мкм, которые мгновенно испаряются и забирают из воздуха 2430 кДж тепловой энергии на каждый литр воды.
-        </p>
+          Адиабатический процесс — испарение воды без подвода тепла извне. Насосная станция VIRSTON распыляет воду в микрокапли размером 5–15 мкм, которые мгновенно испаряются и забирают из воздуха 2430 кДж тепловой энергии на каждый литр воды</p>
       </div>
     </div>
 
@@ -711,8 +709,7 @@
       </div>
       <div class="col-span-12 md:col-span-5 md:col-start-8 self-end">
         <p class="text-[16px] text-white/70 leading-[1.6]">
-          Показательные проекты адиабатического охлаждения в автопроме и других отраслях промышленности. Многие системы введены в эксплуатацию несколько лет назад и бесперебойно работают на предприятиях до сих пор. Полный список объектов — в разделе «Проекты».
-        </p>
+          Показательные проекты адиабатического охлаждения в автопроме и других отраслях промышленности. Многие системы введены в эксплуатацию несколько лет назад и бесперебойно работают на предприятиях до сих пор. Полный список объектов — в разделе «Проекты»</p>
       </div>
     </div>
 
@@ -725,7 +722,7 @@
             <div class="prj-body">
               <div class="prj-top"><span class="loc">· Калуга</span><span class="tag">Автопром</span></div>
               <div class="prj-name">Автозавод АГР (экс-Volkswagen Group Rus)</div>
-              <p class="prj-desc">Охлаждение кузовов автомобилей перед покраской. Снижение температуры на 5–7 °C, стабильное качество лакокрасочного покрытия.</p>
+              <p class="prj-desc">Охлаждение кузовов автомобилей перед покраской. Снижение температуры на 5–7 °C, стабильное качество лакокрасочного покрытия</p>
             </div>
           </article>
       <article class="prj-card">
@@ -733,7 +730,7 @@
             <div class="prj-body">
               <div class="prj-top"><span class="loc">· Сестрорецк</span><span class="tag">Автопром</span></div>
               <div class="prj-name">Автозавод АГР (экс-Hyundai Motor Manufacturing)</div>
-              <p class="prj-desc">Охлаждение производственного участка и кузовов авто. Адиабатическая система вместо энергоёмкого кондиционирования цеха.</p>
+              <p class="prj-desc">Охлаждение производственного участка и кузовов авто. Адиабатическая система вместо энергоёмкого кондиционирования цеха</p>
             </div>
           </article>
       <article class="prj-card">
@@ -749,7 +746,7 @@
             <div class="prj-body">
               <div class="prj-top"><span class="loc">· Рязань</span><span class="tag">Стройиндустрия</span></div>
               <div class="prj-name">Завод Лоджикруф (ТехноНИКОЛЬ)</div>
-              <p class="prj-desc">Охлаждение цеха с высокими тепловыделениями на 5 °C и здоровый микроклимат для сотрудников. Верхний контур распыления нейтрализует тепло от технологических линий без следов влаги на продукции и оборудовании.</p>
+              <p class="prj-desc">Охлаждение цеха с высокими тепловыделениями на 5 °C и здоровый микроклимат для сотрудников. Верхний контур распыления нейтрализует тепло от технологических линий без следов влаги на продукции и оборудовании</p>
             </div>
           </article>
       <article class="prj-card">
@@ -757,7 +754,7 @@
             <div class="prj-body">
               <div class="prj-top"><span class="loc">· Белоозёрск</span><span class="tag">Металлургия</span></div>
               <div class="prj-name">Белинвестторг-Сплав (1AK-GROUP)</div>
-              <p class="prj-desc">Локальное адиабатическое охлаждение плавильного цеха. Система снижает тепловую нагрузку в горячей зоне и даёт дополнительный эффект пылеподавления без попадания влаги на оборудование.</p>
+              <p class="prj-desc">Локальное адиабатическое охлаждение плавильного цеха. Система снижает тепловую нагрузку в горячей зоне и даёт дополнительный эффект пылеподавления без попадания влаги на оборудование</p>
             </div>
           </article></div>
       </div>
@@ -786,8 +783,7 @@
         </div>
         <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Расчёт системы<br/>под вашу задачу</h2>
         <p class="text-[16px] text-steel mt-6 max-w-[440px] leading-[1.55]">
-          Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня.
-        </p>
+          Опишите объект и задачу — подготовим техническое решение и предварительную стоимость в течение одного рабочего дня</p>
 
         <div class="mt-10 border-t hairline pt-6" style="width: 600px">
           <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">Или напрямую</div>
@@ -833,12 +829,12 @@
             </div>
           </div>
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-7 pt-6 border-t hairline">
-            <p class="text-[12px] text-mute leading-[1.55] max-w-[440px]">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных. ООО «Инновации и Технологии» — резидент РФ.</p>
+            <p class="text-[12px] text-mute leading-[1.55] max-w-[440px]">Нажимая «Отправить», вы соглашаетесь с политикой обработки персональных данных. ООО «Инновации и Технологии» — резидент РФ</p>
             <button type="submit" class="btn-primary self-start md:self-auto">Отправить заявку →</button>
           </div>
           <div id="thanks" class="hidden mt-5 p-4 bg-ink text-white">
-            <div class="display text-[18px] tracking-tighter">Принято. Спасибо.</div>
-            <p class="text-[13px] text-white/70 mt-1">Связь в течение рабочего дня. Если задача срочная — позвоните +7 (499) 110-00-80.</p>
+            <div class="display text-[18px] tracking-tighter">Принято. Спасибо</div>
+            <p class="text-[13px] text-white/70 mt-1">Связь в течение рабочего дня. Если задача срочная — позвоните +7 (499) 110-00-80</p>
           </div>
         </form>
       </div>
@@ -853,8 +849,7 @@
       <div class="md:col-span-4">
         <img src="assets/shared/logo.png" alt="VIRSTON" class="h-8 w-auto" style="mix-blend-mode:screen" />
         <p class="text-white/70 text-[14px] mt-6 max-w-[320px] leading-[1.6]">
-          Российский производитель промышленных систем высокого давления. Производство — Минск. Работаем с 2008 года.
-        </p>
+          Российский производитель промышленных систем высокого давления. Производство — Минск. Работаем с 2008 года</p>
       </div>
       <div class="md:col-span-2">
         <div class="mono text-[10px] tracking-[.2em] uppercase text-white/45 mb-4">Решения</div>
