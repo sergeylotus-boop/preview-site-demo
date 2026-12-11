@@ -372,7 +372,9 @@
     .uvl-adv-grid { grid-template-columns:1fr; }
     .uvl-adv-cell { border-left:0; border-top:1px solid rgba(14,14,16,.18); }
     .uvl-adv-cell:first-child { border-top:0; }
-  }</style>
+  }  /* ── uvlazhnenie: отступ между иконкой и текстом в преимуществах ── */
+  .uvl-adv-cell > *:first-child { margin-bottom:18px; }
+  .uvl-adv-cell > *:has(> svg) { margin-bottom:18px; }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
