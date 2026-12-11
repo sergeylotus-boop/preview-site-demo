@@ -361,6 +361,17 @@
   [class*="card"]:hover, [class*="prj"]:hover, [class*="prod"]:hover,
   [class*="bnf"]:hover, [class*="tile"]:hover, .mon-b-card:hover {
     box-shadow:none !important; transform:none !important;
+  }  /* ── uvlazhnenie: преимущества единым блоком + динамическая линия ── */
+  .uvl-adv-grid { display:grid; grid-template-columns:repeat(5,1fr); background:#fff; border:1px solid rgba(14,14,16,.18); }
+  .uvl-adv-cell { position:relative; padding:28px 24px 34px; border-left:1px solid rgba(14,14,16,.18); min-width:0; }
+  .uvl-adv-cell:first-child { border-left:0; }
+  .uvl-adv-cell::after { content:''; position:absolute; left:0; right:0; bottom:0; height:2px; background:#E62B53;
+    transform:scaleX(0); transform-origin:left; transition:transform .35s ease; }
+  .uvl-adv-cell:hover::after { transform:scaleX(1); }
+  @media (max-width:1023px) {
+    .uvl-adv-grid { grid-template-columns:1fr; }
+    .uvl-adv-cell { border-left:0; border-top:1px solid rgba(14,14,16,.18); }
+    .uvl-adv-cell:first-child { border-top:0; }
   }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
@@ -636,7 +647,7 @@
           <span class="brand-bar w-6 h-[2px]"></span>
           <span class="label-eyebrow">№ 03 / Преимущества адиабатического увлажнения</span>
         </div>
-        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Эффект от внедрения<br/>систем увлажнения</h2>
+        <h2 class="display text-[40px] md:text-[56px] tracking-tighter">Эффект от внедрения<br/><span style="color:#E62B53;">систем увлажнения</span></h2>
       </div>
       <div class="col-span-12 md:col-span-5 md:col-start-8 self-end">
         <p class="text-[16px] text-steel leading-[1.6]">
@@ -645,34 +656,35 @@
       </div>
     </div>
 
-    <div class="bnf-grid">
-      <div class="bnf-card">
+    <div class="uvl-adv-grid">
+      <div class="uvl-adv-cell">
         <div class="bnf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.6-3 7.6-7 9-4-1.4-7-4.4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
         <div class="bnf-title">Стабильное качество продукции</div>
         <p class="bnf-text">Исключает рассыхание, коробление и усушку гигроскопичных материалов. Поддержание влажности 55–70% снижает процент производственного брака в течение всего года.</p>
       </div>
-      <div class="bnf-card">
+      <div class="uvl-adv-cell">
         <div class="bnf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
         <div class="bnf-title">Минимальный расход энергии</div>
         <p class="bnf-text">Система работает без нагрева воды, компрессоров и вентиляторов. Затраты идут только на работу насоса высокого давления — от 1,5 до 4,0 кВт.</p>
       </div>
-      <div class="bnf-card">
+      <div class="uvl-adv-cell">
         <div class="bnf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 14V5a2 2 0 0 0-4 0v9a4 4 0 1 0 4 0z"/><path d="M12 9v5"/></svg></div>
         <div class="bnf-title">Охлаждение воздуха в жару</div>
         <p class="bnf-text">Испарение микрокапель поглощает избыточное тепло в цехе, снижая температуру на 5–7 °C без кондиционеров и поддерживая требования охраны труда.</p>
       </div>
-      <div class="bnf-card">
+      <div class="uvl-adv-cell">
         <div class="bnf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M18 16l.9 2.1L21 19l-2.1.9L18 22l-.9-2.1L15 19l2.1-.9L18 16z"/></svg></div>
         <div class="bnf-title">Защита от электростатики</div>
         <p class="bnf-text">Устраняет статический заряд на линиях печати, перемотки, фасовки и сборки электроники — меньше остановок оборудования и слипания материалов.</p>
       </div>
-      <div class="bnf-card">
+      <div class="uvl-adv-cell">
         <div class="bnf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h8"/></svg></div>
         <div class="bnf-title">Снижение запылённости воздуха</div>
         <p class="bnf-text">Мелкодисперсный туман связывает витающую пыль в рабочей зоне без образования конденсата и луж, защищая узлы станков и дыхательные пути сотрудников.</p>
       </div>
-    </div>
-  </div>
+      </div></p>
+      </div>
+      
 </section>
 
 <!-- ===== SYSTEM COMPOSITION ===== -->
