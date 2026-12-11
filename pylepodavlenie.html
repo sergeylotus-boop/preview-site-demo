@@ -379,7 +379,11 @@
     font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.14em;
     text-transform:uppercase; color:#9A9B9F; }  /* ── Карусели: клип на обёртке, а не на движущемся треке ── */
   .pgal { overflow:hidden; }
-  .pgal-track { overflow:visible; }</style>
+  .pgal-track { overflow:visible; }  /* ── без hover-теней и подъёма на карточках ── */
+  [class*="card"]:hover, [class*="prj"]:hover, [class*="prod"]:hover,
+  [class*="bnf"]:hover, [class*="tile"]:hover, .mon-b-card:hover {
+    box-shadow:none !important; transform:none !important;
+  }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -487,12 +491,12 @@
     <aside class="hero-app rise d5">
       <div class="app-label">Применимость</div>
       <ol>
-        <li><span class="n" style="color:inherit;">01</span><span>Чёрная и цветная металлургия</span></li>
-        <li><span class="n" style="color:inherit;">02</span><span>ГОК, карьеры и шлаковые отвалы</span></li>
-        <li><span class="n" style="color:inherit;">03</span><span>Шихтовые и угольные склады</span></li>
-        <li><span class="n" style="color:inherit;">04</span><span>Перевалка и вагоноопрокидыватели</span></li>
-        <li><span class="n" style="color:inherit;">05</span><span>Конвейеры и дробильные комплексы</span></li>
-        <li><span class="n" style="color:inherit;">06</span><span>Порты и погрузка судов</span></li>
+        <li><span class="n" style="color:#E62B53;">01</span><span>Чёрная и цветная металлургия</span></li>
+        <li><span class="n" style="color:#E62B53;">02</span><span>ГОК, карьеры и шлаковые отвалы</span></li>
+        <li><span class="n" style="color:#E62B53;">03</span><span>Шихтовые и угольные склады</span></li>
+        <li><span class="n" style="color:#E62B53;">04</span><span>Перевалка и вагоноопрокидыватели</span></li>
+        <li><span class="n" style="color:#E62B53;">05</span><span>Конвейеры и дробильные комплексы</span></li>
+        <li><span class="n" style="color:#E62B53;">06</span><span>Порты и погрузка судов</span></li>
       </ol>
     </aside>
   </div>

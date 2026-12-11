@@ -219,7 +219,11 @@
   .evf-input::placeholder { color:#A9AAB0; }
   .evf-btn:hover { background:#C81F45; }    /* ── Испарение: разделительная линия дотянута до формы ── */
   .ev-divider-ext { margin-right:-48px; }
-  @media (max-width:1023px) { .ev-divider-ext { margin-right:0; } }</style>
+  @media (max-width:1023px) { .ev-divider-ext { margin-right:0; } }  /* ── без hover-теней и подъёма на карточках ── */
+  [class*="card"]:hover, [class*="prj"]:hover, [class*="prod"]:hover,
+  [class*="bnf"]:hover, [class*="tile"]:hover, .mon-b-card:hover {
+    box-shadow:none !important; transform:none !important;
+  }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -323,12 +327,12 @@
     <aside class="hero-app rise d5">
       <div class="app-label">Применимость</div>
       <ol>
-        <li><span class="n" style="color:inherit;">01</span><span>ГОК, карьеры и хвостохранилища</span></li>
-        <li><span class="n" style="color:inherit;">02</span><span>Нефтегаз и шламовые амбары</span></li>
-        <li><span class="n" style="color:inherit;">03</span><span>Химическая промышленность</span></li>
-        <li><span class="n" style="color:inherit;">04</span><span>Водоканалы и иловые карты</span></li>
-        <li><span class="n" style="color:inherit;">05</span><span>Полигоны ТКО и фильтратные пруды</span></li>
-        <li><span class="n" style="color:inherit;">06</span><span>Энергетика и золошлакоотвалы</span></li>
+        <li><span class="n" style="color:#E62B53;">01</span><span>ГОК, карьеры и хвостохранилища</span></li>
+        <li><span class="n" style="color:#E62B53;">02</span><span>Нефтегаз и шламовые амбары</span></li>
+        <li><span class="n" style="color:#E62B53;">03</span><span>Химическая промышленность</span></li>
+        <li><span class="n" style="color:#E62B53;">04</span><span>Водоканалы и иловые карты</span></li>
+        <li><span class="n" style="color:#E62B53;">05</span><span>Полигоны ТКО и фильтратные пруды</span></li>
+        <li><span class="n" style="color:#E62B53;">06</span><span>Энергетика и золошлакоотвалы</span></li>
       </ol>
     </aside>
   </div>
