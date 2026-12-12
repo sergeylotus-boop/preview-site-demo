@@ -426,7 +426,9 @@
     content:''; position:absolute; inset:0; border:2px solid #E62B53;
     opacity:0; transition:opacity .2s ease; pointer-events:none; z-index:6;
   }
-  .pyl-joined .sol2-card:hover::after, .pyl-model-card:hover::after { opacity:1; }</style>
+  .pyl-joined .sol2-card:hover::after, .pyl-model-card:hover::after { opacity:1; }  /* ── модельный ряд без белой полосы ── */
+  .pyl-models-grid { padding:0 !important; }
+  div:has(> .pyl-models-grid) { padding:0 !important; background:transparent !important; }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -620,22 +622,22 @@
         <div class="pyl-models-grid prod-grid prod-grid-3">
       <div class="pyl-model-card prod-card">
         <div class="pgal"><div class="pgal-track"><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 20 · фото 1"><img src="assets/pylepodavlenie/cannon-t20.png" alt="VIRSTON 20" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div></div></div>
-        <div class="prod-name">VIRSTON 20 (серия до 20 м)</div>
+        <div class="prod-name">VIRSTON 20</div>
         <p class="prod-desc"><span class="prod-sub">Пушка пылеподавления VIRSTON серии 20</span>Дальность факела до 20 м, компактный корпус на колёсном шасси. Оптимальна для локальных зон: закрытых цехов, узлов пересыпки, стройплощадок и небольших складов</p>
       </div>
       <div class="pyl-model-card prod-card">
         <div class="pgal"><div class="pgal-track"><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 30 · фото 1"><img src="assets/pylepodavlenie/cannon-s30.png" alt="VIRSTON 30" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 30 · фото 2"><img src="assets/pylepodavlenie/cannon-s30-1.png" alt="VIRSTON 30" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div></div><div class="pgal-nav"><button type="button" class="pgal-btn prev" aria-label="Предыдущее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="pgal-dots"><span class="pgal-dot on"></span><span class="pgal-dot"></span></div><button type="button" class="pgal-btn next" aria-label="Следующее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
-        <div class="prod-name">VIRSTON 30 (серия до 30 м)</div>
+        <div class="prod-name">VIRSTON 30</div>
         <p class="prod-desc"><span class="prod-sub">Пушки пылеподавления VIRSTON серии 30</span>Дальностью факела до 30 м. Оснащаются дистанционным пультом и системой обогрева для работы в зимнем и летнем режимах. Варианты исполнения: стальная колонна и колёсное шасси</p>
       </div>
       <div class="pyl-model-card prod-card">
         <div class="pgal"><div class="pgal-track"><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 60 · фото 1"><img src="assets/pylepodavlenie/cannon-t60.png" alt="VIRSTON 60" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 60 · фото 2"><img src="assets/pylepodavlenie/cannon-t60-1.png" alt="VIRSTON 60" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div></div><div class="pgal-nav"><button type="button" class="pgal-btn prev" aria-label="Предыдущее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="pgal-dots"><span class="pgal-dot on"></span><span class="pgal-dot"></span></div><button type="button" class="pgal-btn next" aria-label="Следующее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
-        <div class="prod-name">VIRSTON 60 (серия до 70 м)</div>
+        <div class="prod-name">VIRSTON 60</div>
         <p class="prod-desc"><span class="prod-sub">Пушки пылеподавления VIRSTON серии 60</span>Мощные установки с дальностью факела до 70 м для крупных металлургических складов, портовых терминалов и карьеров. Формируют плотный водяной туман, устойчивый к боковому ветру. Оснащаются дистанционным пультом и системой обогрева для работы в летнем и зимнем режимах. Выпускаются в двух исполнениях: на стальной колонне и на мобильном колёсном шасси</p>
       </div>
       <div class="pyl-model-card prod-card">
         <div class="pgal"><div class="pgal-track"><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 80 · фото 1"><img src="assets/pylepodavlenie/cannon-t60.png" alt="VIRSTON 80" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 80 · фото 2"><img src="assets/pylepodavlenie/cannon-t60-1.png" alt="VIRSTON 80" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div></div><div class="pgal-nav"><button type="button" class="pgal-btn prev" aria-label="Предыдущее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="pgal-dots"><span class="pgal-dot on"></span><span class="pgal-dot"></span></div><button type="button" class="pgal-btn next" aria-label="Следующее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
-        <div class="prod-name">VIRSTON 80 (серия до 100 м)</div>
+        <div class="prod-name">VIRSTON 80</div>
         <p class="prod-desc"><span class="prod-sub">Пушки пылеподавления VIRSTON серии 80</span>Сверхдальнобойные установки с дальностью факела до 100 м для глубоких карьеров, шлаковых отвалов, морских портов и открытых складов ГОК. Создают мощный поток водяного тумана, устойчивый к сильным ветровым нагрузкам. Оснащаются пультом ДУ и системой обогрева для работы в летнем и зимнем режимах. Выпускаются на стальной колонне и на мобильном колёсном шасси</p>
       </div>
       <div class="pyl-model-card prod-card">
