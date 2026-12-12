@@ -384,7 +384,49 @@
   [class*="prod-card"]:hover:not(button):not(a), [class*="bnf"]:hover:not(button):not(a),
   [class*="tile"]:hover:not(button):not(a), .mon-b-card:hover:not(button):not(a) {
     box-shadow:none !important; transform:none !important;
-  }</style>
+  }  /* ── пылеподавление: два типа единым блоком v2 ── */
+  .pyl2-cell > * { border:0 !important; background:transparent !important; box-shadow:none !important; margin:0 !important; }
+  .pyl2-cell + .pyl2-cell { border-left:1px solid rgba(14,14,16,.18); }
+  .pyl2-cell { outline:2px solid transparent; outline-offset:-2px; transition:outline-color .2s ease; }
+  .pyl2-cell:hover { outline-color:#E62B53; z-index:1; }
+  @media (max-width:1023px) {
+    .pyl2-grid { grid-template-columns:1fr !important; }
+    .pyl2-cell + .pyl2-cell { border-left:0; border-top:1px solid rgba(14,14,16,.18); }
+  }  /* ── pyl2 photo ── */
+  .pyl2-photo { width:100%; background-repeat:no-repeat; }
+  .pyl2-cell { overflow:hidden; }  /* ── pyl joined sol2: единый блок без зазора + красная рамка по ховеру ── */
+  .pyl-joined { display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid rgba(14,14,16,.18); background:#fff; }
+  .pyl-joined .sol2-card { position:relative; min-width:0; border:0 !important; margin:0 !important; background:transparent !important; box-shadow:none !important;
+    outline:2px solid transparent; outline-offset:-2px; transition:outline-color .2s ease; }
+  .pyl-joined .sol2-card + .sol2-card { border-left:1px solid rgba(14,14,16,.18) !important; }
+  .pyl-joined .sol2-card:hover { outline-color:#E62B53; z-index:1; }
+  .pyl-joined .sol2-photo { aspect-ratio:16/10; overflow:hidden; border-bottom:1px solid rgba(14,14,16,.18); background:#EDEBE6; }
+  .pyl-joined .sol2-photo img { display:block; width:100%; height:100%; object-fit:cover; }
+  @media (max-width:1023px) {
+    .pyl-joined { grid-template-columns:1fr; }
+    .pyl-joined .sol2-card + .sol2-card { border-left:0 !important; border-top:1px solid rgba(14,14,16,.18) !important; }
+  }  /* ── пылеподавление: модельный ряд единым блоком ── */
+  .pyl-models-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0 !important; background:#fff !important; border:1px solid rgba(14,14,16,.18); }
+  .pyl-models-grid[hidden] { display:none !important; }
+  .pyl-model-card { position:relative; min-width:0; background:#fff !important; margin:0 !important; box-shadow:none !important;
+    border:0 !important; border-left:1px solid rgba(14,14,16,.18) !important; border-top:1px solid rgba(14,14,16,.18) !important;
+    outline:2px solid transparent; outline-offset:-2px; transition:outline-color .2s ease; }
+  .pyl-model-card:nth-child(3n+1) { border-left:0 !important; }
+  .pyl-model-card:nth-child(-n+3) { border-top:0 !important; }
+  .pyl-model-card:hover { outline-color:#E62B53; z-index:1; }
+  @media (max-width:1023px) {
+    .pyl-models-grid { grid-template-columns:1fr; }
+    .pyl-model-card { border-left:0 !important; }
+    .pyl-model-card:nth-child(-n+3) { border-top:1px solid rgba(14,14,16,.18) !important; }
+    .pyl-model-card:first-child { border-top:0 !important; }
+  }  /* ── красная рамка поверх фото: оба блока пылеподавления ── */
+  .pyl-joined .sol2-card, .pyl-model-card { outline:none !important; }
+  .pyl-joined .sol2-card:hover, .pyl-model-card:hover { outline-color:transparent !important; }
+  .pyl-joined .sol2-card::after, .pyl-model-card::after {
+    content:''; position:absolute; inset:0; border:2px solid #E62B53;
+    opacity:0; transition:opacity .2s ease; pointer-events:none; z-index:6;
+  }
+  .pyl-joined .sol2-card:hover::after, .pyl-model-card:hover::after { opacity:1; }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -462,7 +504,7 @@
   <div class="hero-top relative container-x flex items-center justify-between gap-4 flex-wrap text-white/70 mono text-[11px] tracking-[.2em] uppercase">
     <span class="rise d1">RU / 01 ⟶ ПЫЛЕПОДАВЛЕНИЕ</span>
     <div class="hero-badges rise d1">
-      
+    
     </div>
   </div>
 
@@ -505,13 +547,13 @@
     <div class="container-x grid grid-cols-2 md:grid-cols-4">
       <div class="hero-metric pr-6 border-r border-white/10">
         <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[01] СНИЖЕНИЕ ЗАПЫЛЁННОСТИ</div>
-        <div class="metric-num display num mt-1 leading-none">до 90<span class="text-[18px] text-white/65 ml-2">%</span></div>
+        <div class="metric-num display num mt-1 leading-none"><span class="text-[18px] text-white/65 mr-2">до</span>90<span class="text-[18px] text-white/65 ml-2">%</span></div>
         <div class="text-[12px] text-white/65 mt-1">принцип агломерации</div>
       </div>
       <div class="hero-metric px-6 md:border-r border-white/10">
         <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[02] ДАЛЬНОСТЬ РАСПЫЛЕНИЯ</div>
         <div class="metric-num display num mt-1 leading-none"><span class="text-[18px] text-white/65 mr-2">до</span>100<span class="text-[18px] text-white/65 ml-2">м</span></div>
-        <div class="text-[12px] text-white/65 mt-1">VIRSTON S20 · S30 · S60 · S90</div>
+        <div class="text-[12px] text-white/65 mt-1">VIRSTON S20 · S30 · S60 · S80</div>
       </div>
       <div class="hero-metric px-6 border-t border-white/10 md:border-t-0 border-r md:border-r border-white/10">
         <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[03] РЕАЛИЗОВАННЫЕ ОБЪЕКТЫ</div>
@@ -520,7 +562,7 @@
       </div>
       <div class="hero-metric px-6 border-t border-white/10 md:border-t-0">
         <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[04] ГАРАНТИЯ ПРОИЗВОДИТЕЛЯ</div>
-        <div class="metric-num display num mt-1 leading-none">до 24<span class="text-[18px] text-white/65 ml-2">мес.</span></div>
+        <div class="metric-num display num mt-1 leading-none"><span class="text-[18px] text-white/65 mr-2">до</span>24<span class="text-[18px] text-white/65 ml-2">мес.</span></div>
         <div class="text-[12px] text-white/65 mt-1">оборудование ТМ VIRSTON</div>
       </div>
     </div>
@@ -536,8 +578,8 @@
       <span class="label-eyebrow">№ 01 / ДВА ТИПА СИСТЕМ ПЫЛЕПОДАВЛЕНИЯ</span>
     </div>
 
-    <div class="sol2-grid">
-      <div class="sol2-card">
+    <div class="sol2-grid pyl-joined">
+      <div class="sol2-card pyl2-cell">
         <div class="sol2-photo"><img src="assets/pylepodavlenie/cannon-1.png" alt="Пушка пылеподавления VIRSTON в работе" /></div>
         <div class="sol2-body">
           <div class="sol2-title">Пушки пылеподавления</div>
@@ -550,8 +592,7 @@
           </div>
         </div>
       </div>
-
-      <div class="sol2-card">
+      <div class="sol2-card pyl2-cell">
         <div class="sol2-photo"><img src="assets/pylepodavlenie/image%2032.png" alt="Форсуночная система пылеподавления над конвейером" /></div>
         <div class="sol2-body">
           <div class="sol2-title">Форсуночные системы пылеподавления</div>
@@ -576,37 +617,36 @@
           </div>
           <button type="button" class="rev-collapse" data-panel="rev-cannons">Свернуть ↑</button>
         </div>
-        <div class="prod-grid prod-grid-3">
-          <div class="prod-card">
+        <div class="pyl-models-grid prod-grid prod-grid-3">
+      <div class="pyl-model-card prod-card">
         <div class="pgal"><div class="pgal-track"><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 20 · фото 1"><img src="assets/pylepodavlenie/cannon-t20.png" alt="VIRSTON 20" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div></div></div>
         <div class="prod-name">VIRSTON 20 (серия до 20 м)</div>
         <p class="prod-desc"><span class="prod-sub">Пушка пылеподавления VIRSTON серии 20</span>Дальность факела до 20 м, компактный корпус на колёсном шасси. Оптимальна для локальных зон: закрытых цехов, узлов пересыпки, стройплощадок и небольших складов</p>
       </div>
-      <div class="prod-card">
+      <div class="pyl-model-card prod-card">
         <div class="pgal"><div class="pgal-track"><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 30 · фото 1"><img src="assets/pylepodavlenie/cannon-s30.png" alt="VIRSTON 30" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 30 · фото 2"><img src="assets/pylepodavlenie/cannon-s30-1.png" alt="VIRSTON 30" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div></div><div class="pgal-nav"><button type="button" class="pgal-btn prev" aria-label="Предыдущее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="pgal-dots"><span class="pgal-dot on"></span><span class="pgal-dot"></span></div><button type="button" class="pgal-btn next" aria-label="Следующее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
         <div class="prod-name">VIRSTON 30 (серия до 30 м)</div>
         <p class="prod-desc"><span class="prod-sub">Пушки пылеподавления VIRSTON серии 30</span>Дальностью факела до 30 м. Оснащаются дистанционным пультом и системой обогрева для работы в зимнем и летнем режимах. Варианты исполнения: стальная колонна и колёсное шасси</p>
       </div>
-      <div class="prod-card">
+      <div class="pyl-model-card prod-card">
         <div class="pgal"><div class="pgal-track"><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 60 · фото 1"><img src="assets/pylepodavlenie/cannon-t60.png" alt="VIRSTON 60" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 60 · фото 2"><img src="assets/pylepodavlenie/cannon-t60-1.png" alt="VIRSTON 60" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div></div><div class="pgal-nav"><button type="button" class="pgal-btn prev" aria-label="Предыдущее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="pgal-dots"><span class="pgal-dot on"></span><span class="pgal-dot"></span></div><button type="button" class="pgal-btn next" aria-label="Следующее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
         <div class="prod-name">VIRSTON 60 (серия до 70 м)</div>
         <p class="prod-desc"><span class="prod-sub">Пушки пылеподавления VIRSTON серии 60</span>Мощные установки с дальностью факела до 70 м для крупных металлургических складов, портовых терминалов и карьеров. Формируют плотный водяной туман, устойчивый к боковому ветру. Оснащаются дистанционным пультом и системой обогрева для работы в летнем и зимнем режимах. Выпускаются в двух исполнениях: на стальной колонне и на мобильном колёсном шасси</p>
       </div>
-      <div class="prod-card">
+      <div class="pyl-model-card prod-card">
         <div class="pgal"><div class="pgal-track"><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 80 · фото 1"><img src="assets/pylepodavlenie/cannon-t60.png" alt="VIRSTON 80" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 80 · фото 2"><img src="assets/pylepodavlenie/cannon-t60-1.png" alt="VIRSTON 80" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div></div><div class="pgal-nav"><button type="button" class="pgal-btn prev" aria-label="Предыдущее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="pgal-dots"><span class="pgal-dot on"></span><span class="pgal-dot"></span></div><button type="button" class="pgal-btn next" aria-label="Следующее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
         <div class="prod-name">VIRSTON 80 (серия до 100 м)</div>
         <p class="prod-desc"><span class="prod-sub">Пушки пылеподавления VIRSTON серии 80</span>Сверхдальнобойные установки с дальностью факела до 100 м для глубоких карьеров, шлаковых отвалов, морских портов и открытых складов ГОК. Создают мощный поток водяного тумана, устойчивый к сильным ветровым нагрузкам. Оснащаются пультом ДУ и системой обогрева для работы в летнем и зимнем режимах. Выпускаются на стальной колонне и на мобильном колёсном шасси</p>
       </div>
-      <div class="prod-card">
+      <div class="pyl-model-card prod-card">
         <div class="pgal"><div class="pgal-track"><div class="pgal-slide"><div class="prod-photo" data-ph="Мобильная станция VIRSTON · фото 1"><img src="assets/pylepodavlenie/cannon-mobile-1.png" alt="Мобильная станция VIRSTON" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div><div class="pgal-slide"><div class="prod-photo" data-ph="Мобильная станция VIRSTON · фото 2"><img src="assets/pylepodavlenie/cannon-mobile-2.png" alt="Мобильная станция VIRSTON" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div><div class="pgal-slide"><div class="prod-photo" data-ph="Мобильная станция VIRSTON · фото 3"><img src="assets/pylepodavlenie/cannon-mobile-3.png" alt="Мобильная станция VIRSTON" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div></div><div class="pgal-nav"><button type="button" class="pgal-btn prev" aria-label="Предыдущее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="pgal-dots"><span class="pgal-dot on"></span><span class="pgal-dot"></span><span class="pgal-dot"></span></div><button type="button" class="pgal-btn next" aria-label="Следующее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
         <div class="prod-name">VIRSTON — мобильные спецмодификации</div>
         <p class="prod-desc"><span class="prod-sub">Мобильная станция VIRSTON (на прицепе / шасси)</span>Полностью автономный комплекс на базе пушки VIRSTON с ёмкостью для воды и дизель-генератором. Позволяет подавлять пыль на удалённых участках карьеров, технологических дорог, шлаковых отвалов и открытых складов без подключения к электросети и водопроводу. Оснащается пультом ДУ и системой обогрева. Исполнение: на прицепе или автомобильном шасси</p>
       </div>
-      <div class="prod-card">
+      <div class="pyl-model-card prod-card">
         <div class="pgal"><div class="pgal-track"><div class="pgal-slide"><div class="prod-photo" data-ph="Станция VIRSTON специсполнения · фото 1"><img src="assets/pylepodavlenie/cannon-stat.png" alt="Станция VIRSTON специсполнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div><div class="pgal-slide"><div class="prod-photo" data-ph="Станция VIRSTON специсполнения · фото 2"><img src="assets/pylepodavlenie/cannon-stat-2.png" alt="Станция VIRSTON специсполнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div></div><div class="pgal-nav"><button type="button" class="pgal-btn prev" aria-label="Предыдущее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="pgal-dots"><span class="pgal-dot on"></span><span class="pgal-dot"></span></div><button type="button" class="pgal-btn next" aria-label="Следующее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
         <div class="prod-name">VIRSTON — стационарные спецмодификации</div>
         <p class="prod-desc"><span class="prod-sub">Станции VIRSTON специального исполнения (на блок боксе / на мачте)</span>Стационарные комплексы VIRSTON в специальном исполнении разработаны для непрерывной работы в сложных климатических и производственных условиях, а также для увеличения зоны охвата на крупных промышленных площадках. Индивидуальная компоновка позволяет интегрировать оборудование в инфраструктуру объекта без потери полезной рабочей площади</p>
-      </div>
         </div>
       </div>
     </div>
