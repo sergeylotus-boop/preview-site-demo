@@ -428,7 +428,13 @@
   }
   .pyl-joined .sol2-card:hover::after, .pyl-model-card:hover::after { opacity:1; }  /* ── модельный ряд без белой полосы ── */
   .pyl-models-grid { padding:0 !important; }
-  div:has(> .pyl-models-grid) { padding:0 !important; background:transparent !important; }</style>
+  div:has(> .pyl-models-grid) { padding:0 !important; background:transparent !important; }  /* ── rev-toggle-rebind styles ── */
+  .rev-panel { display:none; }
+  .rev-panel.open { display:block !important; }
+  .sol2-toggle .chev { transition:transform .25s ease; }
+  .sol2-toggle.is-open .chev { transform:rotate(180deg); }  /* ── rev-open-v3: раскрытие панелей без схлопывания внутренности ── */
+  .rev-panel.open { display:block !important; grid-template-rows:1fr !important; }
+  .rev-panel.open .rev-inner { max-height:none !important; overflow:visible !important; height:auto !important; opacity:1 !important; visibility:visible !important; }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -1160,6 +1166,56 @@
   window.addEventListener('resize', align);
   window.addEventListener('load', align);
   align();
+})();
+</script>
+
+
+
+<script>
+/* rev-toggle-v4: эксклюзивное раскрытие — только своя панель на каждую кнопку */
+(function(){
+  function apply(p, open){
+    p.classList.toggle('open', open);
+    p.dataset.virstonOpen = open ? '1' : '0';
+    p.style.display = open ? 'block' : 'none';
+    if (open) { p.removeAttribute('hidden'); } else { p.setAttribute('hidden', ''); }
+    p.setAttribute('aria-hidden', open ? 'false' : 'true');
+    var inner = p.querySelector('.rev-inner');
+    if (inner) {
+      inner.style.maxHeight = open ? 'none' : '0';
+      inner.style.height = open ? 'auto' : '0';
+      inner.style.overflow = open ? 'visible' : 'hidden';
+      inner.style.opacity = open ? '1' : '0';
+      inner.style.visibility = open ? 'visible' : 'hidden';
+    }
+    document.querySelectorAll('.sol2-toggle[data-panel="' + p.id + '"]').forEach(function(b){
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      b.classList.toggle('is-open', open);
+    });
+  }
+  function openOnly(p){
+    var anc = p.parentElement.closest ? p.parentElement.closest('.rev-panel') : null;
+    if (anc) { anc.parentNode.insertBefore(p, anc.nextSibling); }
+    document.querySelectorAll('.rev-panel').forEach(function(o){ if (o !== p) apply(o, false); });
+    apply(p, true);
+  }
+  function bind(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var id = btn.getAttribute('data-panel');
+      var p = id && document.getElementById(id);
+      if (!p) return;
+      if (btn.classList.contains('rev-collapse')) { apply(p, false); return; }
+      if (p.dataset.virstonOpen === '1') { apply(p, false); } else { openOnly(p); }
+      if (p.dataset.virstonOpen === '1') setTimeout(function(){ p.scrollIntoView({behavior:'smooth', block:'nearest'}); }, 60);
+    });
+  }
+  document.querySelectorAll('.rev-panel').forEach(function(p){ apply(p, false); });
+  document.querySelectorAll('.sol2-toggle, .rev-collapse').forEach(function(btn){
+    var clone = btn.cloneNode(true);
+    btn.parentNode.replaceChild(clone, btn);
+    bind(clone);
+  });
 })();
 </script>
 </body>
