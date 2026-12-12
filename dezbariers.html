@@ -384,7 +384,12 @@
   [class*="prod-card"]:hover:not(button):not(a), [class*="bnf"]:hover:not(button):not(a),
   [class*="tile"]:hover:not(button):not(a), .mon-b-card:hover:not(button):not(a) {
     box-shadow:none !important; transform:none !important;
-  }</style>
+  }  /* ── dezbariers: красная полоса снизу карточки по ховеру (как в эффекте внедрения увлажнения) ── */
+  .dez-adv-cell { position:relative; }
+  .dez-adv-cell::after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px;
+    background:#E62B53; transform:scaleX(0); transform-origin:left center;
+    transition:transform .28s ease; pointer-events:none; z-index:2; }
+  .dez-adv-cell:hover::after { transform:scaleX(1); }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -541,7 +546,7 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 border hairline-strong divide-y md:divide-y-0 md:divide-x divide-[rgba(14,14,16,0.18)] bg-white">
-      <div class="p-8">
+      <div class="p-8 dez-adv-cell">
         <div class="flex items-start justify-between mb-12" style="justify-content:flex-end;">
           
           <span class="display num text-[40px] brand-text">АЧС</span>
@@ -549,7 +554,7 @@
         <h3 class="display text-[24px] tracking-tighter">Африканская чума свиней</h3>
         <p class="text-[14px] text-steel mt-3 leading-[1.6]">Вирус сохраняется на поверхности транспортного средства до 60 суток. Прорыв инфекции грозит карантином, потерей поголовья и многомиллионными убытками. Дезрамка VIRSTON обеззараживает транспортное средство за 15 секунд</p>
       </div>
-      <div class="p-8">
+      <div class="p-8 dez-adv-cell">
         <div class="flex items-start justify-between mb-12" style="justify-content:flex-end;">
           
           <span class="display num text-[40px] brand-text">H5</span>
@@ -557,7 +562,7 @@
         <h3 class="display text-[24px] tracking-tighter">Высокопатогенный грипп птиц</h3>
         <p class="text-[14px] text-steel mt-3 leading-[1.6]">Ветнадзор ЕАЭС обязывает проводить санитарную обработку всего въезжающего транспорта на птицефабриках. Нарушение регламента ведёт к отзыву ветеринарного свидетельства / ветеринарного сертификата и полной блокировке отгрузок</p>
       </div>
-      <div class="p-8">
+      <div class="p-8 dez-adv-cell">
         <div class="flex items-start justify-between mb-12" style="justify-content:flex-end;">
           
           <span class="display num text-[40px] brand-text">ТР ТС</span>
