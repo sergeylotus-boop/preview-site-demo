@@ -434,7 +434,51 @@
   .sol2-toggle .chev { transition:transform .25s ease; }
   .sol2-toggle.is-open .chev { transform:rotate(180deg); }  /* ── rev-open-v3: раскрытие панелей без схлопывания внутренности ── */
   .rev-panel.open { display:block !important; grid-template-rows:1fr !important; }
-  .rev-panel.open .rev-inner { max-height:none !important; overflow:visible !important; height:auto !important; opacity:1 !important; visibility:visible !important; }</style>
+  .rev-panel.open .rev-inner { max-height:none !important; overflow:visible !important; height:auto !important; opacity:1 !important; visibility:visible !important; }  /* ── пылеподавление: точки применения единым блоком ── */
+  .pyl-noz-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0 !important; background:#fff !important;
+    border:1px solid rgba(14,14,16,.18); padding:0 !important; }
+  .pyl-noz-card { position:relative; min-width:0; background:#fff !important; margin:0 !important; box-shadow:none !important;
+    border:0 !important; border-left:1px solid rgba(14,14,16,.18) !important; border-top:1px solid rgba(14,14,16,.18) !important;
+    padding:20px 20px 24px !important; }
+  .pyl-noz-card:nth-child(3n+1) { border-left:0 !important; }
+  .pyl-noz-card:nth-child(-n+3) { border-top:0 !important; }
+  .pyl-noz-card .prod-photo { aspect-ratio:4/3; overflow:hidden; background:#EDEBE6; }
+  .pyl-noz-card .prod-photo img { display:block; width:100%; height:100%; object-fit:cover; }
+  .pyl-noz-card::after { content:''; position:absolute; inset:0; border:2px solid #E62B53;
+    opacity:0; transition:opacity .2s ease; pointer-events:none; z-index:6; }
+  .pyl-noz-card:hover::after { opacity:1; }
+  @media (max-width:1023px) {
+    .pyl-noz-grid { grid-template-columns:1fr; }
+    .pyl-noz-card { border-left:0 !important; }
+    .pyl-noz-card:nth-child(-n+3) { border-top:1px solid rgba(14,14,16,.18) !important; }
+    .pyl-noz-card:first-child { border-top:0 !important; }
+  }  /* ── pyl align v2: только блок точек применения (кнопки Проекты) ── */
+  .pyl-noz-card { display:flex; flex-direction:column; }
+  .pyl-noz-card .prod-photo { flex:0 0 auto; }
+  .pyl-noz-card .prod-body { display:flex; flex-direction:column; flex:1 1 auto; min-height:0; padding:16px 18px 16px !important; }
+  .pyl-noz-card .prod-name { margin:0 0 8px !important; }
+  .pyl-noz-card .prod-desc { margin:0 !important; flex:1 1 auto; }
+  .pyl-noz-card .prod-btn { margin:12px 0 0 !important; padding:0 !important; }  /* ── pyl left-align: текст по левой линии фото ── */
+  .pyl-noz-card .prod-body *:not(a):not(button),
+  .pyl-model-card .prod-body *:not(a):not(button),
+  .sol2-card .sol2-body *:not(a):not(button) {
+    margin-left:0 !important; margin-right:0 !important;
+    padding-left:0 !important; padding-right:0 !important;
+  }  /* ── pyl text-flush: текст карточек по левой кромке фото ── */
+  .pyl-noz-card .prod-name, .pyl-noz-card .prod-desc, .pyl-noz-card .prod-btn,
+  .pyl-model-card .prod-name, .pyl-model-card .prod-desc,
+  .sol2-card .sol2-title, .sol2-card .sol2-text, .sol2-card .sol2-btn {
+    padding-left:0 !important; padding-right:0 !important;
+    margin-left:0 !important; margin-right:0 !important;
+  }    /* ── nozzles-flush v3: ноль горизонтальных отступов текста, кнопка нетронута ── */
+  #rev-nozzles .prod-body,
+  #rev-nozzles .prod-body *:not(a):not(button),
+  #rev-nozzles .prod-name,
+  #rev-nozzles .prod-desc,
+  #rev-nozzles .prod-btn {
+    padding-left:0 !important; padding-right:0 !important;
+    margin-left:0 !important; margin-right:0 !important;
+  }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -587,12 +631,12 @@
     </div>
 
     <div class="sol2-grid pyl-joined">
-      <div class="sol2-card pyl2-cell">
-        <div class="sol2-photo"><img src="assets/pylepodavlenie/cannon-1.png" alt="Пушка пылеподавления VIRSTON в работе" /></div>
-        <div class="sol2-body">
-          <div class="sol2-title">Пушки пылеподавления</div>
-          <p class="sol2-text">Туманообразующие установки с дальностью распыления 20–100 м для осаждения пыли на открытых площадках, угольных складах, в карьерах и портах. Мощный вентилятор и кольцо форсунок формируют плотный мелкодисперсный туман, устойчивый к боковому ветру. Исполнение: стационарное, на шасси или прицепе, с поворотом на 340° и дистанционным управлением</p>
-          <div class="sol2-btn">
+      <div class="sol2-card pyl2-cell" style="display:flex;flex-direction:column;padding:24px;">
+        <div class="sol2-photo" style="margin:0;flex:0 0 auto;"><img src="assets/pylepodavlenie/cannon-1.png" alt="Пушка пылеподавления VIRSTON в работе" /></div>
+        <div class="sol2-body" style="display:flex;flex-direction:column;flex:1 1 auto;min-height:0;padding:18px 0 0;">
+          <div class="sol2-title" style="margin:0 0 10px;padding:0;">Пушки пылеподавления</div>
+          <p class="sol2-text" style="margin:0;padding:0;flex:1 1 auto;">Туманообразующие установки с дальностью распыления 20–100 м для осаждения пыли на открытых площадках, угольных складах, в карьерах и портах. Мощный вентилятор и кольцо форсунок формируют плотный мелкодисперсный туман, устойчивый к боковому ветру. Исполнение: стационарное, на шасси или прицепе, с поворотом на 340° и дистанционным управлением</p>
+          <div class="sol2-btn" style="margin:18px 0 0;padding:0;">
             <button type="button" class="btn-primary sol2-toggle" data-panel="rev-cannons" aria-expanded="false" aria-controls="rev-cannons">
               Подробнее
               <svg class="chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
@@ -600,12 +644,12 @@
           </div>
         </div>
       </div>
-      <div class="sol2-card pyl2-cell">
-        <div class="sol2-photo"><img src="assets/pylepodavlenie/image%2032.png" alt="Форсуночная система пылеподавления над конвейером" /></div>
-        <div class="sol2-body">
-          <div class="sol2-title">Форсуночные системы пылеподавления</div>
-          <p class="sol2-text">Стационарные комплексы туманообразования для локального подавления пыли в источнике: над конвейерами, в точках пересыпки, бункерах и вагоноопрокидывателях. Индивидуальное проектирование: магистраль точно повторяет геометрию укрытий. Опции: зимний обогрев, дозирование ПАВ, водоподготовка, датчики запылённости и интеграция в АСУ ТП</p>
-          <div class="sol2-btn">
+      <div class="sol2-card pyl2-cell" style="display:flex;flex-direction:column;padding:24px;">
+        <div class="sol2-photo" style="margin:0;flex:0 0 auto;"><img src="assets/pylepodavlenie/image%2032.png" alt="Форсуночная система пылеподавления над конвейером" /></div>
+        <div class="sol2-body" style="display:flex;flex-direction:column;flex:1 1 auto;min-height:0;padding:18px 0 0;">
+          <div class="sol2-title" style="margin:0 0 10px;padding:0;">Форсуночные системы пылеподавления</div>
+          <p class="sol2-text" style="margin:0;padding:0;flex:1 1 auto;">Стационарные комплексы туманообразования для локального подавления пыли в источнике: над конвейерами, в точках пересыпки, бункерах и вагоноопрокидывателях. Индивидуальное проектирование: магистраль точно повторяет геометрию укрытий. Опции: зимний обогрев, дозирование ПАВ, водоподготовка, датчики запылённости и интеграция в АСУ ТП</p>
+          <div class="sol2-btn" style="margin:18px 0 0;padding:0;">
             <button type="button" class="btn-primary sol2-toggle" data-panel="rev-nozzles" aria-expanded="false" aria-controls="rev-nozzles">
               Подробнее
               <svg class="chev" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
@@ -626,35 +670,35 @@
           <button type="button" class="rev-collapse" data-panel="rev-cannons">Свернуть ↑</button>
         </div>
         <div class="pyl-models-grid prod-grid prod-grid-3">
-      <div class="pyl-model-card prod-card">
-        <div class="pgal"><div class="pgal-track"><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 20 · фото 1"><img src="assets/pylepodavlenie/cannon-t20.png" alt="VIRSTON 20" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div></div></div>
-        <div class="prod-name">VIRSTON 20</div>
-        <p class="prod-desc"><span class="prod-sub">Пушка пылеподавления VIRSTON серии 20</span>Дальность факела до 20 м, компактный корпус на колёсном шасси. Оптимальна для локальных зон: закрытых цехов, узлов пересыпки, стройплощадок и небольших складов</p>
+      <div class="pyl-model-card prod-card" style="display:flex;flex-direction:column;padding:24px;">
+        <div class="pgal"><div class="pgal-track"><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 20 · фото 1" style="margin:0;flex:0 0 auto;"><img src="assets/pylepodavlenie/cannon-t20.png" alt="VIRSTON 20" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div></div></div>
+        <div class="prod-name" style="margin:18px 0 10px;padding:0;">VIRSTON 20</div>
+        <p class="prod-desc" style="margin:0;padding:0;"><span class="prod-sub" style="display:block;margin:0 0 6px;padding:0;">Пушка пылеподавления VIRSTON серии 20</span>Дальность факела до 20 м, компактный корпус на колёсном шасси. Оптимальна для локальных зон: закрытых цехов, узлов пересыпки, стройплощадок и небольших складов</p>
       </div>
-      <div class="pyl-model-card prod-card">
-        <div class="pgal"><div class="pgal-track"><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 30 · фото 1"><img src="assets/pylepodavlenie/cannon-s30.png" alt="VIRSTON 30" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 30 · фото 2"><img src="assets/pylepodavlenie/cannon-s30-1.png" alt="VIRSTON 30" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div></div><div class="pgal-nav"><button type="button" class="pgal-btn prev" aria-label="Предыдущее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="pgal-dots"><span class="pgal-dot on"></span><span class="pgal-dot"></span></div><button type="button" class="pgal-btn next" aria-label="Следующее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
-        <div class="prod-name">VIRSTON 30</div>
-        <p class="prod-desc"><span class="prod-sub">Пушки пылеподавления VIRSTON серии 30</span>Дальностью факела до 30 м. Оснащаются дистанционным пультом и системой обогрева для работы в зимнем и летнем режимах. Варианты исполнения: стальная колонна и колёсное шасси</p>
+      <div class="pyl-model-card prod-card" style="display:flex;flex-direction:column;padding:24px;">
+        <div class="pgal"><div class="pgal-track"><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 30 · фото 1" style="margin:0;flex:0 0 auto;"><img src="assets/pylepodavlenie/cannon-s30.png" alt="VIRSTON 30" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 30 · фото 2"><img src="assets/pylepodavlenie/cannon-s30-1.png" alt="VIRSTON 30" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div></div><div class="pgal-nav"><button type="button" class="pgal-btn prev" aria-label="Предыдущее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="pgal-dots"><span class="pgal-dot on"></span><span class="pgal-dot"></span></div><button type="button" class="pgal-btn next" aria-label="Следующее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
+        <div class="prod-name" style="margin:18px 0 10px;padding:0;">VIRSTON 30</div>
+        <p class="prod-desc" style="margin:0;padding:0;"><span class="prod-sub" style="display:block;margin:0 0 6px;padding:0;">Пушки пылеподавления VIRSTON серии 30</span>Дальностью факела до 30 м. Оснащаются дистанционным пультом и системой обогрева для работы в зимнем и летнем режимах. Варианты исполнения: стальная колонна и колёсное шасси</p>
       </div>
-      <div class="pyl-model-card prod-card">
-        <div class="pgal"><div class="pgal-track"><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 60 · фото 1"><img src="assets/pylepodavlenie/cannon-t60.png" alt="VIRSTON 60" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 60 · фото 2"><img src="assets/pylepodavlenie/cannon-t60-1.png" alt="VIRSTON 60" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div></div><div class="pgal-nav"><button type="button" class="pgal-btn prev" aria-label="Предыдущее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="pgal-dots"><span class="pgal-dot on"></span><span class="pgal-dot"></span></div><button type="button" class="pgal-btn next" aria-label="Следующее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
-        <div class="prod-name">VIRSTON 60</div>
-        <p class="prod-desc"><span class="prod-sub">Пушки пылеподавления VIRSTON серии 60</span>Мощные установки с дальностью факела до 70 м для крупных металлургических складов, портовых терминалов и карьеров. Формируют плотный водяной туман, устойчивый к боковому ветру. Оснащаются дистанционным пультом и системой обогрева для работы в летнем и зимнем режимах. Выпускаются в двух исполнениях: на стальной колонне и на мобильном колёсном шасси</p>
+      <div class="pyl-model-card prod-card" style="display:flex;flex-direction:column;padding:24px;">
+        <div class="pgal"><div class="pgal-track"><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 60 · фото 1" style="margin:0;flex:0 0 auto;"><img src="assets/pylepodavlenie/cannon-t60.png" alt="VIRSTON 60" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 60 · фото 2"><img src="assets/pylepodavlenie/cannon-t60-1.png" alt="VIRSTON 60" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div></div><div class="pgal-nav"><button type="button" class="pgal-btn prev" aria-label="Предыдущее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="pgal-dots"><span class="pgal-dot on"></span><span class="pgal-dot"></span></div><button type="button" class="pgal-btn next" aria-label="Следующее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
+        <div class="prod-name" style="margin:18px 0 10px;padding:0;">VIRSTON 60</div>
+        <p class="prod-desc" style="margin:0;padding:0;"><span class="prod-sub" style="display:block;margin:0 0 6px;padding:0;">Пушки пылеподавления VIRSTON серии 60</span>Мощные установки с дальностью факела до 70 м для крупных металлургических складов, портовых терминалов и карьеров. Формируют плотный водяной туман, устойчивый к боковому ветру. Оснащаются дистанционным пультом и системой обогрева для работы в летнем и зимнем режимах. Выпускаются в двух исполнениях: на стальной колонне и на мобильном колёсном шасси</p>
       </div>
-      <div class="pyl-model-card prod-card">
-        <div class="pgal"><div class="pgal-track"><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 80 · фото 1"><img src="assets/pylepodavlenie/cannon-t60.png" alt="VIRSTON 80" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 80 · фото 2"><img src="assets/pylepodavlenie/cannon-t60-1.png" alt="VIRSTON 80" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div></div><div class="pgal-nav"><button type="button" class="pgal-btn prev" aria-label="Предыдущее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="pgal-dots"><span class="pgal-dot on"></span><span class="pgal-dot"></span></div><button type="button" class="pgal-btn next" aria-label="Следующее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
-        <div class="prod-name">VIRSTON 80</div>
-        <p class="prod-desc"><span class="prod-sub">Пушки пылеподавления VIRSTON серии 80</span>Сверхдальнобойные установки с дальностью факела до 100 м для глубоких карьеров, шлаковых отвалов, морских портов и открытых складов ГОК. Создают мощный поток водяного тумана, устойчивый к сильным ветровым нагрузкам. Оснащаются пультом ДУ и системой обогрева для работы в летнем и зимнем режимах. Выпускаются на стальной колонне и на мобильном колёсном шасси</p>
+      <div class="pyl-model-card prod-card" style="display:flex;flex-direction:column;padding:24px;">
+        <div class="pgal"><div class="pgal-track"><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 80 · фото 1" style="margin:0;flex:0 0 auto;"><img src="assets/pylepodavlenie/cannon-t60.png" alt="VIRSTON 80" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div><div class="pgal-slide"><div class="prod-photo" data-ph="VIRSTON 80 · фото 2"><img src="assets/pylepodavlenie/cannon-t60-1.png" alt="VIRSTON 80" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div></div><div class="pgal-nav"><button type="button" class="pgal-btn prev" aria-label="Предыдущее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="pgal-dots"><span class="pgal-dot on"></span><span class="pgal-dot"></span></div><button type="button" class="pgal-btn next" aria-label="Следующее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
+        <div class="prod-name" style="margin:18px 0 10px;padding:0;">VIRSTON 80</div>
+        <p class="prod-desc" style="margin:0;padding:0;"><span class="prod-sub" style="display:block;margin:0 0 6px;padding:0;">Пушки пылеподавления VIRSTON серии 80</span>Сверхдальнобойные установки с дальностью факела до 100 м для глубоких карьеров, шлаковых отвалов, морских портов и открытых складов ГОК. Создают мощный поток водяного тумана, устойчивый к сильным ветровым нагрузкам. Оснащаются пультом ДУ и системой обогрева для работы в летнем и зимнем режимах. Выпускаются на стальной колонне и на мобильном колёсном шасси</p>
       </div>
-      <div class="pyl-model-card prod-card">
-        <div class="pgal"><div class="pgal-track"><div class="pgal-slide"><div class="prod-photo" data-ph="Мобильная станция VIRSTON · фото 1"><img src="assets/pylepodavlenie/cannon-mobile-1.png" alt="Мобильная станция VIRSTON" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div><div class="pgal-slide"><div class="prod-photo" data-ph="Мобильная станция VIRSTON · фото 2"><img src="assets/pylepodavlenie/cannon-mobile-2.png" alt="Мобильная станция VIRSTON" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div><div class="pgal-slide"><div class="prod-photo" data-ph="Мобильная станция VIRSTON · фото 3"><img src="assets/pylepodavlenie/cannon-mobile-3.png" alt="Мобильная станция VIRSTON" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div></div><div class="pgal-nav"><button type="button" class="pgal-btn prev" aria-label="Предыдущее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="pgal-dots"><span class="pgal-dot on"></span><span class="pgal-dot"></span><span class="pgal-dot"></span></div><button type="button" class="pgal-btn next" aria-label="Следующее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
-        <div class="prod-name">VIRSTON — мобильные спецмодификации</div>
-        <p class="prod-desc"><span class="prod-sub">Мобильная станция VIRSTON (на прицепе / шасси)</span>Полностью автономный комплекс на базе пушки VIRSTON с ёмкостью для воды и дизель-генератором. Позволяет подавлять пыль на удалённых участках карьеров, технологических дорог, шлаковых отвалов и открытых складов без подключения к электросети и водопроводу. Оснащается пультом ДУ и системой обогрева. Исполнение: на прицепе или автомобильном шасси</p>
+      <div class="pyl-model-card prod-card" style="display:flex;flex-direction:column;padding:24px;">
+        <div class="pgal"><div class="pgal-track"><div class="pgal-slide"><div class="prod-photo" data-ph="Мобильная станция VIRSTON · фото 1" style="margin:0;flex:0 0 auto;"><img src="assets/pylepodavlenie/cannon-mobile-1.png" alt="Мобильная станция VIRSTON" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div><div class="pgal-slide"><div class="prod-photo" data-ph="Мобильная станция VIRSTON · фото 2"><img src="assets/pylepodavlenie/cannon-mobile-2.png" alt="Мобильная станция VIRSTON" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div><div class="pgal-slide"><div class="prod-photo" data-ph="Мобильная станция VIRSTON · фото 3"><img src="assets/pylepodavlenie/cannon-mobile-3.png" alt="Мобильная станция VIRSTON" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div></div><div class="pgal-nav"><button type="button" class="pgal-btn prev" aria-label="Предыдущее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="pgal-dots"><span class="pgal-dot on"></span><span class="pgal-dot"></span><span class="pgal-dot"></span></div><button type="button" class="pgal-btn next" aria-label="Следующее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
+        <div class="prod-name" style="margin:18px 0 10px;padding:0;">VIRSTON — мобильные спецмодификации</div>
+        <p class="prod-desc" style="margin:0;padding:0;"><span class="prod-sub" style="display:block;margin:0 0 6px;padding:0;">Мобильная станция VIRSTON (на прицепе / шасси)</span>Полностью автономный комплекс на базе пушки VIRSTON с ёмкостью для воды и дизель-генератором. Позволяет подавлять пыль на удалённых участках карьеров, технологических дорог, шлаковых отвалов и открытых складов без подключения к электросети и водопроводу. Оснащается пультом ДУ и системой обогрева. Исполнение: на прицепе или автомобильном шасси</p>
       </div>
-      <div class="pyl-model-card prod-card">
-        <div class="pgal"><div class="pgal-track"><div class="pgal-slide"><div class="prod-photo" data-ph="Станция VIRSTON специсполнения · фото 1"><img src="assets/pylepodavlenie/cannon-stat.png" alt="Станция VIRSTON специсполнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div><div class="pgal-slide"><div class="prod-photo" data-ph="Станция VIRSTON специсполнения · фото 2"><img src="assets/pylepodavlenie/cannon-stat-2.png" alt="Станция VIRSTON специсполнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div></div><div class="pgal-nav"><button type="button" class="pgal-btn prev" aria-label="Предыдущее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="pgal-dots"><span class="pgal-dot on"></span><span class="pgal-dot"></span></div><button type="button" class="pgal-btn next" aria-label="Следующее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
-        <div class="prod-name">VIRSTON — стационарные спецмодификации</div>
-        <p class="prod-desc"><span class="prod-sub">Станции VIRSTON специального исполнения (на блок боксе / на мачте)</span>Стационарные комплексы VIRSTON в специальном исполнении разработаны для непрерывной работы в сложных климатических и производственных условиях, а также для увеличения зоны охвата на крупных промышленных площадках. Индивидуальная компоновка позволяет интегрировать оборудование в инфраструктуру объекта без потери полезной рабочей площади</p>
+      <div class="pyl-model-card prod-card" style="display:flex;flex-direction:column;padding:24px;">
+        <div class="pgal"><div class="pgal-track"><div class="pgal-slide"><div class="prod-photo" data-ph="Станция VIRSTON специсполнения · фото 1" style="margin:0;flex:0 0 auto;"><img src="assets/pylepodavlenie/cannon-stat.png" alt="Станция VIRSTON специсполнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div><div class="pgal-slide"><div class="prod-photo" data-ph="Станция VIRSTON специсполнения · фото 2"><img src="assets/pylepodavlenie/cannon-stat-2.png" alt="Станция VIRSTON специсполнения" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" /></div></div></div><div class="pgal-nav"><button type="button" class="pgal-btn prev" aria-label="Предыдущее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="pgal-dots"><span class="pgal-dot on"></span><span class="pgal-dot"></span></div><button type="button" class="pgal-btn next" aria-label="Следующее фото"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
+        <div class="prod-name" style="margin:18px 0 10px;padding:0;">VIRSTON — стационарные спецмодификации</div>
+        <p class="prod-desc" style="margin:0;padding:0;"><span class="prod-sub" style="display:block;margin:0 0 6px;padding:0;">Станции VIRSTON специального исполнения (на блок боксе / на мачте)</span>Стационарные комплексы VIRSTON в специальном исполнении разработаны для непрерывной работы в сложных климатических и производственных условиях, а также для увеличения зоны охвата на крупных промышленных площадках. Индивидуальная компоновка позволяет интегрировать оборудование в инфраструктуру объекта без потери полезной рабочей площади</p>
         </div>
       </div>
     </div>
@@ -668,53 +712,53 @@
             </div>
           <button type="button" class="rev-collapse" data-panel="rev-nozzles">Свернуть ↑</button>
         </div>
-        <div class="prod-grid prod-grid-3">
-          <div class="prod-card">
-            <div class="prod-photo"><img src="assets/pylepodavlenie/nozzle-dsk.jpg" alt="Форсуночный контур пылеподавления над дробилками и грохотами ДСК" loading="lazy" /></div>
-            <div class="prod-body">
-              <div class="prod-name">Дробильно-сортировочные комплексы</div>
-              <p class="prod-desc">Форсуночные контуры над дробилками и грохотами: туман 10–50 мкм связывает пыль в источнике, не снижая видимость и не переувлажняя продукт</p>
-              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Проекты →</a></div>
+        <div class="pyl-noz-grid prod-grid prod-grid-3">
+        <div class="pyl-noz-card prod-card" style="display:flex;flex-direction:column;padding:24px;">
+            <div class="prod-photo" style="margin:0;flex:0 0 auto;"><img src="assets/pylepodavlenie/nozzle-dsk.jpg" alt="Форсуночный контур пылеподавления над дробилками и грохотами ДСК" loading="lazy" /></div>
+            <div class="prod-body" style="display:flex;flex-direction:column;flex:1 1 auto;min-height:0;padding:18px 0 0 !important;padding-left:0 !important;padding-right:0 !important;">
+              <div class="prod-name" style="margin:0 0 10px !important;padding:0 !important;">Дробильно-сортировочные комплексы</div>
+              <p class="prod-desc" style="margin:0 !important;padding:0 !important;">Форсуночные контуры над дробилками и грохотами: туман 10–50 мкм связывает пыль в источнике, не снижая видимость и не переувлажняя продукт</p>
+              <div class="prod-btn" style="margin:18px 0 0 !important;padding:0 !important;"><a class="btn-primary" href="proekty.html">Проекты →</a></div>
             </div>
           </div>
-          <div class="prod-card">
-            <div class="prod-photo"><img src="assets/pylepodavlenie/nozzle-stacker.jpg" alt="Купол аэрозоля над точкой выгрузки стакера-ретривера" loading="lazy" /></div>
-            <div class="prod-body">
-              <div class="prod-name">Стакеры и реклаймеры</div>
-              <p class="prod-desc">Купол аэрозоля над точкой падения материала в зоне выгрузки стакера или работы реклаймера: быстрое осаждение пыли по контуру движения стрелы</p>
-              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Проекты →</a></div>
+        <div class="pyl-noz-card prod-card" style="display:flex;flex-direction:column;padding:24px;">
+            <div class="prod-photo" style="margin:0;flex:0 0 auto;"><img src="assets/pylepodavlenie/nozzle-stacker.jpg" alt="Купол аэрозоля над точкой выгрузки стакера-ретривера" loading="lazy" /></div>
+            <div class="prod-body" style="display:flex;flex-direction:column;flex:1 1 auto;min-height:0;padding:18px 0 0 !important;padding-left:0 !important;padding-right:0 !important;">
+              <div class="prod-name" style="margin:0 0 10px !important;padding:0 !important;">Стакеры и реклаймеры</div>
+              <p class="prod-desc" style="margin:0 !important;padding:0 !important;">Купол аэрозоля над точкой падения материала в зоне выгрузки стакера или работы реклаймера: быстрое осаждение пыли по контуру движения стрелы</p>
+              <div class="prod-btn" style="margin:18px 0 0 !important;padding:0 !important;"><a class="btn-primary" href="proekty.html">Проекты →</a></div>
             </div>
           </div>
-          <div class="prod-card">
-            <div class="prod-photo"><img src="assets/pylepodavlenie/nozzle-vagon.jpg" alt="Распыляющая завеса над приёмным бункером вагоноопрокидывателя" loading="lazy" /></div>
-            <div class="prod-body">
-              <div class="prod-name">Конвейеры и дробильные комплексы</div>
-              <p class="prod-desc">Равномерная завеса над приёмным бункером в момент опрокидывания вагона: локализация и осаждение пыли, снижение запылённости до нормативов</p>
-              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Проекты →</a></div>
+        <div class="pyl-noz-card prod-card" style="display:flex;flex-direction:column;padding:24px;">
+            <div class="prod-photo" style="margin:0;flex:0 0 auto;"><img src="assets/pylepodavlenie/nozzle-vagon.jpg" alt="Распыляющая завеса над приёмным бункером вагоноопрокидывателя" loading="lazy" /></div>
+            <div class="prod-body" style="display:flex;flex-direction:column;flex:1 1 auto;min-height:0;padding:18px 0 0 !important;padding-left:0 !important;padding-right:0 !important;">
+              <div class="prod-name" style="margin:0 0 10px !important;padding:0 !important;">Конвейеры и дробильные комплексы</div>
+              <p class="prod-desc" style="margin:0 !important;padding:0 !important;">Равномерная завеса над приёмным бункером в момент опрокидывания вагона: локализация и осаждение пыли, снижение запылённости до нормативов</p>
+              <div class="prod-btn" style="margin:18px 0 0 !important;padding:0 !important;"><a class="btn-primary" href="proekty.html">Проекты →</a></div>
             </div>
           </div>
-          <div class="prod-card">
-            <div class="prod-photo"><img src="assets/pylepodavlenie/nozzle-ship.jpg" alt="Форсуночный контур по стреле судопогрузочной машины" loading="lazy" /></div>
-            <div class="prod-body">
-              <div class="prod-name">Судопогрузочные машины</div>
-              <p class="prod-desc">Локальные форсуночные контуры на выгрузных телескопах и желобах: подавление пыли при погрузке сыпучих грузов в трюм без потери массы продукта</p>
-              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Проекты →</a></div>
+        <div class="pyl-noz-card prod-card" style="display:flex;flex-direction:column;padding:24px;">
+            <div class="prod-photo" style="margin:0;flex:0 0 auto;"><img src="assets/pylepodavlenie/nozzle-ship.jpg" alt="Форсуночный контур по стреле судопогрузочной машины" loading="lazy" /></div>
+            <div class="prod-body" style="display:flex;flex-direction:column;flex:1 1 auto;min-height:0;padding:18px 0 0 !important;padding-left:0 !important;padding-right:0 !important;">
+              <div class="prod-name" style="margin:0 0 10px !important;padding:0 !important;">Судопогрузочные машины</div>
+              <p class="prod-desc" style="margin:0 !important;padding:0 !important;">Локальные форсуночные контуры на выгрузных телескопах и желобах: подавление пыли при погрузке сыпучих грузов в трюм без потери массы продукта</p>
+              <div class="prod-btn" style="margin:18px 0 0 !important;padding:0 !important;"><a class="btn-primary" href="proekty.html">Проекты →</a></div>
             </div>
           </div>
-          <div class="prod-card">
-            <div class="prod-photo"><img src="assets/pylepodavlenie/nozzle-conveyor.jpg" alt="Форсуночные кольца в точках пересыпа ленточных конвейеров" loading="lazy" /></div>
-            <div class="prod-body">
-              <div class="prod-name">Транспортировочные ленты и точки пересыпа</div>
-              <p class="prod-desc">Форсуночные контуры в укрытиях конвейеров и узлах перегрузки: связывание витающей пыли в момент смены направления потока материала</p>
-              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Проекты →</a></div>
+        <div class="pyl-noz-card prod-card" style="display:flex;flex-direction:column;padding:24px;">
+            <div class="prod-photo" style="margin:0;flex:0 0 auto;"><img src="assets/pylepodavlenie/nozzle-conveyor.jpg" alt="Форсуночные кольца в точках пересыпа ленточных конвейеров" loading="lazy" /></div>
+            <div class="prod-body" style="display:flex;flex-direction:column;flex:1 1 auto;min-height:0;padding:18px 0 0 !important;padding-left:0 !important;padding-right:0 !important;">
+              <div class="prod-name" style="margin:0 0 10px !important;padding:0 !important;">Транспортировочные ленты и точки пересыпа</div>
+              <p class="prod-desc" style="margin:0 !important;padding:0 !important;">Форсуночные контуры в укрытиях конвейеров и узлах перегрузки: связывание витающей пыли в момент смены направления потока материала</p>
+              <div class="prod-btn" style="margin:18px 0 0 !important;padding:0 !important;"><a class="btn-primary" href="proekty.html">Проекты →</a></div>
             </div>
           </div>
-          <div class="prod-card">
-            <div class="prod-photo"><img src="assets/pylepodavlenie/nozzle-ceh.png" alt="Форсуночные кольца в точках пересыпа ленточных конвейеров" loading="lazy" /></div>
-            <div class="prod-body">
-              <div class="prod-name">Цеха и производственные помещения</div>
-              <p class="prod-desc">Потолочные и настенные форсуночные модули: быстрое осаждение витающей пыли, безопасный микроклимат и защита оборудования без образования конденсата</p>
-              <div class="prod-btn"><a class="btn-primary" href="proekty.html">Проекты →</a></div>
+        <div class="pyl-noz-card prod-card" style="display:flex;flex-direction:column;padding:24px;">
+            <div class="prod-photo" style="margin:0;flex:0 0 auto;"><img src="assets/pylepodavlenie/nozzle-ceh.png" alt="Форсуночные кольца в точках пересыпа ленточных конвейеров" loading="lazy" /></div>
+            <div class="prod-body" style="display:flex;flex-direction:column;flex:1 1 auto;min-height:0;padding:18px 0 0 !important;padding-left:0 !important;padding-right:0 !important;">
+              <div class="prod-name" style="margin:0 0 10px !important;padding:0 !important;">Цеха и производственные помещения</div>
+              <p class="prod-desc" style="margin:0 !important;padding:0 !important;">Потолочные и настенные форсуночные модули: быстрое осаждение витающей пыли, безопасный микроклимат и защита оборудования без образования конденсата</p>
+              <div class="prod-btn" style="margin:18px 0 0 !important;padding:0 !important;"><a class="btn-primary" href="proekty.html">Проекты →</a></div>
             </div>
           </div>
         </div>
@@ -1215,6 +1259,33 @@
     btn.parentNode.replaceChild(clone, btn);
     bind(clone);
   });
+})();
+</script>
+
+
+<script>
+/* nozzles-flush-js v2: обнуление горизонтальных паддингов текста, кнопки восстанавливаются */
+(function(){
+  function flush(){
+    var p = document.getElementById('rev-nozzles');
+    if(!p) return;
+    p.querySelectorAll('.prod-body, .prod-body *').forEach(function(el){
+      var tn = el.tagName;
+      if(tn === 'A' || tn === 'BUTTON'){
+        el.style.paddingLeft = '';
+        el.style.paddingRight = '';
+        el.style.marginLeft = '';
+        el.style.marginRight = '';
+        return;
+      }
+      el.style.paddingLeft = '0px';
+      el.style.paddingRight = '0px';
+    });
+  }
+  window.addEventListener('load', flush);
+  window.addEventListener('resize', flush);
+  document.addEventListener('click', function(){ setTimeout(flush, 150); });
+  setTimeout(flush, 100);
 })();
 </script>
 </body>
