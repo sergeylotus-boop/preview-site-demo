@@ -308,7 +308,31 @@
   [class*="prod-card"]:hover:not(button):not(a), [class*="bnf"]:hover:not(button):not(a),
   [class*="tile"]:hover:not(button):not(a), .mon-b-card:hover:not(button):not(a) {
     box-shadow:none !important; transform:none !important;
-  }</style>
+  }  /* ── index: основные направления единым блоком + красная рамка по ховеру ── */
+  .idx-dir-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0 !important; background:#fff !important;
+    border:1px solid rgba(14,14,16,.18); padding:0 !important; }
+  .idx-dir-card { position:relative; min-width:0; background:#fff !important; margin:0 !important; box-shadow:none !important;
+    border:0 !important; border-left:1px solid rgba(14,14,16,.18) !important; border-top:1px solid rgba(14,14,16,.18) !important;
+    padding:24px !important; }
+  .idx-dir-card:nth-child(3n+1) { border-left:0 !important; }
+  .idx-dir-card:nth-child(-n+3) { border-top:0 !important; }
+  .idx-dir-card .photo { aspect-ratio:4/3; overflow:hidden; background:#EDEBE6; margin:0 0 12px !important; }
+  .idx-dir-card .photo img { display:block; width:100%; height:100%; object-fit:cover; }
+  .idx-dir-card > div:last-child { padding:0 !important; display:flex; flex-direction:column; flex:1; }
+  .idx-dir-card h3 { margin:0 0 10px !important; padding:0 !important; }
+  .idx-dir-card p { margin:0 !important; padding:0 !important; flex:1; }
+  .idx-dir-card .mt-auto { margin-top:18px !important; padding:0 !important; }
+  .idx-dir-card::after { content:''; position:absolute; inset:0; border:2px solid #E62B53;
+    opacity:0; transition:opacity .2s ease; pointer-events:none; z-index:6; }
+  .idx-dir-card:hover::after { opacity:1; }
+  @media (max-width:1023px) {
+    .idx-dir-grid { grid-template-columns:1fr; }
+    .idx-dir-card { border-left:0 !important; }
+    .idx-dir-card:nth-child(-n+3) { border-top:1px solid rgba(14,14,16,.18) !important; }
+    .idx-dir-card:first-child { border-top:0 !important; }
+  }    /* ── idx-dir: индекс на линии заголовка справа ── */
+  .idx-dir-card > div:last-child { position:relative; }
+  .idx-dir-card > div:last-child > div:first-child { position:absolute; top:5px; right:0; margin:0 !important; justify-content:flex-end; }  </style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="density-spacious antialiased">
@@ -324,8 +348,8 @@
       <div class="nav-dropdown">
         <button class="nav-dropdown-toggle">Решения <svg width="10" height="10" viewBox="0 0 10 10" class="opacity-60"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
         <div class="nav-dropdown-menu" style="min-width:560px;grid-template-columns:1fr 1fr;">
-          <a href="pylepodavlenie.html"><div class="dditem-num">01</div><div class="dditem-title">Системы пылеподавления</div><div class="dditem-sub">Форсуночные и пушки до 100 м</div></a>
-          <a href="uvlazhnenie.html"><div class="dditem-num">02</div><div class="dditem-title">Системы увлажнения</div><div class="dditem-sub">Точный контроль влажности, капля от 5 мкм</div></a>
+          <a href="pylepodavlenie.html"><div class="dditem-num">01</div><div class="dditem-title">Системы пылеподавления</div><div class="dditem-sub">Форсуночные системы и пушки<br>пылеподавления до 100 м</div></a>
+          <a href="uvlazhnenie.html"><div class="dditem-num">02</div><div class="dditem-title">Системы увлажнения</div><div class="dditem-sub">Точный контроль влажности,<br>капля от 5 мкм</div></a>
           <a href="dezbariers.html"><div class="dditem-num">03</div><div class="dditem-title">Дезинфекционные барьеры</div><div class="dditem-sub">Арочные, направленный аэрозоль</div></a>
           <a href="ohlazhdenie.html"><div class="dditem-num">04</div><div class="dditem-title">Системы охлаждения</div><div class="dditem-sub">Адиабатические, снижение на 5–7 °C</div></a>
           <a href="osushenie.html"><div class="dditem-num">05</div><div class="dditem-title">Системы форсированного испарения</div><div class="dditem-sub">Управление водными рисками</div></a>
@@ -451,11 +475,11 @@
       <div class="hero-metric px-6  md:border-r border-white/10">
         <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[03] Команда</div>
         <div class="metric-num display num mt-1 leading-none">30<span class="brand-text text-[22px] align-top ml-1">+</span></div>
-        <div class="text-[12px] text-white/65 mt-1">Инженеры, монтаж, пусконаладка</div>
+        <div class="text-[12px] text-white/65 mt-1">Проектировщики, инженеры, монтаж</div>
       </div>
       <div class="hero-metric px-6 border-t border-white/10 md:border-t-0">
         <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[04] Гарантия</div>
-        <div class="metric-num display num mt-1 leading-none">до 24<span class="text-[18px] text-white/65 ml-2">мес.</span></div>
+        <div class="metric-num display num mt-1 leading-none"><span class="text-[18px] text-white/65 ml-2">до</span> 24<span class="text-[18px] text-white/65 ml-2">мес.</span></div>
         <div class="text-[12px] text-white/65 mt-1">на оборудование TM VIRSTON</div>
       </div>
     </div>
@@ -513,12 +537,12 @@
       </div>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div class="sol-card">
+    <div class="idx-dir-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="idx-dir-card sol-card">
         <div class="photo"><img src="assets/index/pushka-karier.png" alt="" class="w-full h-full object-cover" /></div>
         <div class="p-6 md:p-8 flex flex-col flex-grow">
           <div class="flex items-center justify-between mb-4">
-            <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">01</span>
+            <span class="mono text-[16px] tracking-[.2em] uppercase text-mute" style="font-size:16px;line-height:1;">01</span>
             
           </div>
           <h3 class="display text-[26px] tracking-tighter">Системы<br/>пылеподавления</h3>
@@ -526,11 +550,11 @@
           <div class="mt-auto pt-6"><a href="pylepodavlenie.html" class="btn-primary">Подробнее →</a></div>
         </div>
       </div>
-      <div class="sol-card">
+      <div class="idx-dir-card sol-card">
         <div class="photo"><img src="assets/index/warehouse.png" alt="" class="w-full h-full object-cover" /></div>
         <div class="p-6 md:p-8 flex flex-col flex-grow">
           <div class="flex items-center justify-between mb-4">
-            <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">02</span>
+            <span class="mono text-[16px] tracking-[.2em] uppercase text-mute" style="font-size:16px;line-height:1;">02</span>
             
           </div>
           <h3 class="display text-[26px] tracking-tighter">Системы<br/>увлажнения</h3>
@@ -538,23 +562,23 @@
           <div class="mt-auto pt-6"><a href="uvlazhnenie.html" class="btn-primary">Подробнее →</a></div>
         </div>
       </div>
-      <div class="sol-card">
+      <div class="idx-dir-card sol-card">
         <div class="photo"><img src="assets/index/dezbarrier.png" alt="" class="w-full h-full object-cover" /></div>
         <div class="p-6 md:p-8 flex flex-col flex-grow">
           <div class="flex items-center justify-between mb-4">
-            <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">03</span>
+            <span class="mono text-[16px] tracking-[.2em] uppercase text-mute" style="font-size:16px;line-height:1;">03</span>
             
           </div>
-          <h3 class="display text-[26px] tracking-tighter">Дезбарьеры</h3>
+          <h3 class="display text-[26px] tracking-tighter">Дезбарьеры и<br>системы дезинфекции </h3>
           <p class="text-[14px] text-steel mt-3 leading-[1.6]">Решения для высококачественной обработки автотранспорта направленным аэрозолем с целью предотвращения заноса инфекций на предприятия</p>
           <div class="mt-auto pt-6"><a href="dezbariers.html" class="btn-primary">Подробнее →</a></div>
         </div>
       </div>
-      <div class="sol-card">
+      <div class="idx-dir-card sol-card">
         <div class="photo"><img src="assets/osushit/osushit-hero.png" alt="" class="w-full h-full object-cover" /></div>
         <div class="p-6 md:p-8 flex flex-col flex-grow">
           <div class="flex items-center justify-between mb-4">
-            <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">04</span>
+            <span class="mono text-[16px] tracking-[.2em] uppercase text-mute" style="font-size:16px;line-height:1;">04</span>
             
           </div>
           <h3 class="display text-[26px] tracking-tighter">Системы форсированного<br/>испарения</h3>
@@ -562,11 +586,11 @@
           <div class="mt-auto pt-6"><a href="osushenie.html" class="btn-primary">Подробнее →</a></div>
         </div>
       </div>
-      <div class="sol-card">
+      <div class="idx-dir-card sol-card">
         <div class="photo"><img src="assets/index/auto-paint.png" alt="" class="w-full h-full object-cover" /></div>
         <div class="p-6 md:p-8 flex flex-col flex-grow">
           <div class="flex items-center justify-between mb-4">
-            <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">05</span>
+            <span class="mono text-[16px] tracking-[.2em] uppercase text-mute" style="font-size:16px;line-height:1;">05</span>
             
           </div>
           <h3 class="display text-[26px] tracking-tighter">Системы охлаждения<br/>для автопрома</h3>
@@ -574,11 +598,11 @@
           <div class="mt-auto pt-6"><a href="ohlazhdenie.html" class="btn-primary">Подробнее →</a></div>
         </div>
       </div>
-      <div class="sol-card">
+      <div class="idx-dir-card sol-card">
         <div class="photo"><img src="assets/monitor/monitor-hero.png" alt="" class="w-full h-full object-cover" /></div>
         <div class="p-6 md:p-8 flex flex-col flex-grow">
           <div class="flex items-center justify-between mb-4">
-            <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">06</span>
+            <span class="mono text-[16px] tracking-[.2em] uppercase text-mute" style="font-size:16px;line-height:1;">06</span>
             
           </div>
           <h3 class="display text-[26px] tracking-tighter">Автоматизированный<br/>мониторинг</h3>
@@ -586,7 +610,7 @@
           <div class="mt-auto pt-6"><a href="monitoring.html" class="btn-primary">Подробнее →</a></div>
         </div>
       </div>
-    </div>
+      </div>
   </div>
 </section>
 
@@ -645,60 +669,6 @@
         <div class="absolute left-0 bottom-0 brand-bar h-[3px] w-0 group-hover:w-full transition-all duration-500"></div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ===== PROCESS / 5 STEPS ===== -->
-<section id="process" class="s bg-ink text-white relative overflow-hidden">
-  <!-- diagonal red corner -->
-  <div class="absolute top-0 right-0 brand-bar w-[200px] h-[6px]"></div>
-  <div class="container-x">
-    <div class="grid-12 mb-16">
-      <div class="col-span-12 md:col-span-5">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="brand-bar w-6 h-[2px]"></span>
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-white/55">№ 04 / Как мы работаем</span>
-        </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter text-white">От заявки —<br/>до сервиса</h2>
-      </div>
-      <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
-        <p class="text-[17px] text-white/70 leading-[1.55] max-w-[520px]">
-          5 этапов под одним договором. Без передачи объекта между подрядчиками — все компетенции в одной команде</p>
-      </div>
-    </div>
-
-    <ol class="grid grid-cols-1 md:grid-cols-5 gap-px bg-white/10 border border-white/10">
-      <li class="bg-ink p-7 relative">
-        <div class="display text-[64px] num leading-none brand-text">01</div>
-        <div class="mono text-[10px] tracking-[.2em] uppercase text-white/55 mt-2">Сегодня</div>
-        <h4 class="display text-[20px] tracking-tighter mt-5">Заявка</h4>
-        <p class="text-[13px] text-white/65 mt-2 leading-[1.55]">Запрос с сайта или звонок. Связываемся в течение рабочего дня</p>
-      </li>
-      <li class="bg-ink p-7 relative">
-        <div class="display text-[64px] num leading-none brand-text">02</div>
-        <div class="mono text-[10px] tracking-[.2em] uppercase text-white/55 mt-2">+ 1—5 дней</div>
-        <h4 class="display text-[20px] tracking-tighter mt-5">Обследование</h4>
-        <p class="text-[13px] text-white/65 mt-2 leading-[1.55]">Выезд на объект, замеры, ТЗ и предпроектный расчёт</p>
-      </li>
-      <li class="bg-ink p-7 relative">
-        <div class="display text-[64px] num leading-none brand-text">03</div>
-        <div class="mono text-[10px] tracking-[.2em] uppercase text-white/55 mt-2">+ 3—8 нед</div>
-        <h4 class="display text-[20px] tracking-tighter mt-5">Производство</h4>
-        <p class="text-[13px] text-white/65 mt-2 leading-[1.55]">Изготовление на собственных мощностях. Сроки и стоимость зафиксированы в договоре</p>
-      </li>
-      <li class="bg-ink p-7 relative">
-        <div class="display text-[64px] num leading-none brand-text">04</div>
-        <div class="mono text-[10px] tracking-[.2em] uppercase text-white/55 mt-2">+ 1—4 нед</div>
-        <h4 class="display text-[20px] tracking-tighter mt-5">Монтаж и пуск</h4>
-        <p class="text-[13px] text-white/65 mt-2 leading-[1.55]">Аттестованные специалисты. Пусконаладка и обучение персонала заказчика</p>
-      </li>
-      <li class="bg-ink p-7 relative">
-        <div class="display text-[64px] num leading-none brand-text">05</div>
-        <div class="mono text-[10px] tracking-[.2em] uppercase text-white/55 mt-2">18 мес. + далее</div>
-        <h4 class="display text-[20px] tracking-tighter mt-5">Сервис</h4>
-        <p class="text-[13px] text-white/65 mt-2 leading-[1.55]">Гарантийное обслуживание, постгарантийный ремонт, ТО и поставка комплектующих</p>
-      </li>
-    </ol>
   </div>
 </section>
 
