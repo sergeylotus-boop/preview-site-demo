@@ -224,7 +224,12 @@
   [class*="prod-card"]:hover:not(button):not(a), [class*="bnf"]:hover:not(button):not(a),
   [class*="tile"]:hover:not(button):not(a), .mon-b-card:hover:not(button):not(a) {
     box-shadow:none !important; transform:none !important;
-  }</style>
+  }  /* ── isp-adv: красная полоса снизу карточки по ховеру ── */
+  .isp-adv-cell { position:relative; }
+  .isp-adv-cell::after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px;
+    background:#E62B53; transform:scaleX(0); transform-origin:left center;
+    transition:transform .28s ease; pointer-events:none; z-index:2; }
+  .isp-adv-cell:hover::after { transform:scaleX(1); }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -316,12 +321,10 @@
       <p class="hero-lead max-w-[600px] text-white/80 leading-[1.55] rise d3">
         Проектируем и производим плавучие и наземные установки VIRSTON BorChip. Ускоряем испарение промышленных стоков и технических вод до 12 раз без строительства очистных и вывоза ассенизаторами. Работают с кислой, щелочной и высокоминерализованной водой</p>
       <div class="hero-actions flex flex-wrap items-center gap-3 rise d4">
-        <a href="index.html#form" class="btn-primary !text-[14px]">
-          Запросить расчёт
+        <a href="#form" class="btn-primary !text-[14px]">Запросить расчёт
           <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
         </a>
-        <a href="#cases" class="btn-on-dark">Где применяется →</a>
-      </div>
+        </div>
     </div>
 
     <aside class="hero-app rise d5">
@@ -346,7 +349,7 @@
       </div>
       <div class="hero-metric px-6 md:border-r border-white/10">
         <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[02] КАЧЕСТВО ВОДЫ</div>
-        <div class="metric-num display num mt-1 leading-none"><span class="text-[18px] text-white/65 ml-2">любой</span> pH и TDS</span></div>
+        <div class="metric-num display num mt-1 leading-none"><span class="text-[18px] text-white/65 ml-2">любой &nbsp</span>pH</span></div>
         <div class="text-[12px] text-white/65 mt-1">кислая, щелочная, с примесями</div>
       </div>
       <div class="hero-metric px-6 border-t border-white/10 md:border-t-0 border-r md:border-r border-white/10">
@@ -356,8 +359,8 @@
       </div>
       <div class="hero-metric px-6 border-t border-white/10 md:border-t-0">
         <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[04] МОНТАЖ И ЗАПУСК</div>
-        <div class="metric-num display num mt-1 leading-none"><span class="text-[18px] text-white/65 mr-2">От</span>1 до 22<span class="text-[18px] text-white/65 ml-2"></span></div>
-        <div class="text-[12px] text-white/65 mt-1">на понтоне или на берегу</div>
+        <div class="metric-num display num mt-1 leading-none"><span class="text-[18px] text-white/65 mr-2">за</span>1 день<span class="text-[18px] text-white/65 ml-2"></span></div>
+        <div class="text-[12px] text-white/65 mt-1">без стройки, на понтоне или берегу</div>
       </div>
     </div>
   </div>
@@ -372,34 +375,31 @@
           <span class="brand-bar w-6 h-[2px]"></span>
           <span class="label-eyebrow">№ 01 / ЧТО РЕШАЕТ СИСТЕМА ИСПАРЕНИЯ</span>
         </div>
-        <h2 class="display text-[44px] md:text-[64px] tracking-tighter">Избыточная вода<br/>скрытая угроза</h2>
+        <h2 class="display tracking-tighter" style="font-size:clamp(30px,4.4vw,64px);line-height:1.05;"><span style="white-space:nowrap;">Избыточная вода —</span><br/><span class="brand-text">скрытая угроза</span></h2>
       </div>
-      <div class="col-span-12 md:col-span-6 md:col-start-7 self-end">
+      <div class="col-span-12 md:col-span-5 md:col-start-8 self-end">
         <p class="text-[17px] text-steel leading-[1.55] max-w-[540px]">
           Накопление промышленных и карьерных стоков грозит прорывом дамб, штрафами и остановкой предприятия. Строительство очистных требует огромных бюджетов, а вывоз ассенизаторами обходится дорого. Системы VIRSTON BorChip утилизируют избыточную воду прямо на площадке</p>
       </div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 border hairline-strong divide-y md:divide-y-0 md:divide-x divide-[rgba(14,14,16,0.18)] bg-white">
-      <div class="p-8">
-        <div class="flex items-start justify-between mb-12">
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">01</span>
+      <div class="isp-adv-cell p-8">
+        <div class="flex items-start justify-between mb-12" style="justify-content:flex-end;">
           <span class="display num text-[40px] brand-text">×10</span>
         </div>
-        <h3 class="display text-[24px] tracking-tighter">Ускоренное испарение стоков</h3>
-        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Мелкодисперсный распыл увеличивает площадь испарения в десятки раз: избыточные стоки и технические воды уходят в атмосферу в 10 раз быстрее естественного испарения — без строительства очистных и рейсов ассенизаторов</p>
+        <h3 class="display text-[24px] tracking-tighter">Затраты на вывоз</h3>
+        <p class="text-[14px] text-steel mt-3 leading-[1.6]">Регулярная откачка и вывоз промышленных стоков спецтехникой формируют постоянную статью расходов. Форсированное испарение VIRSTON сокращает объём воды на объекте без транспортных затрат и строительства дорогостоящих очистных сооружений</p>
       </div>
-      <div class="p-8">
-        <div class="flex items-start justify-between mb-12">
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">02</span>
+      <div class="isp-adv-cell p-8">
+        <div class="flex items-start justify-between mb-12" style="justify-content:flex-end;">
           <span class="display num text-[40px] brand-text">СТОП</span>
         </div>
         <h3 class="display text-[24px] tracking-tighter">Переполнение накопителей</h3>
         <p class="text-[14px] text-steel mt-3 leading-[1.6]">Сезонные паводки и интенсивный приток технической воды быстро заполняют хвостохранилища, шламовые амбары и пруды-накопители. Превышение проектного уровня воды вынуждает предприятие снижать темпы добычи или полностью останавливать работу</p>
       </div>
-      <div class="p-8">
-        <div class="flex items-start justify-between mb-12">
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">03</span>
+      <div class="isp-adv-cell p-8">
+        <div class="flex items-start justify-between mb-12" style="justify-content:flex-end;">
           <span class="display num text-[40px] brand-text">ЭКО</span>
         </div>
         <h3 class="display text-[24px] tracking-tighter">Экологический контроль</h3>
@@ -413,7 +413,7 @@
 <section class="s bg-card border-y hairline">
   <div class="container-x">
     <div class="grid-12 mb-14">
-      <div class="col-span-12 md:col-span-5">
+      <div class="col-span-12 md:col-span-6">
         <div class="flex items-center gap-3 mb-4">
           <span class="brand-bar w-6 h-[2px]"></span>
           <span class="label-eyebrow">№ 02 / Принцип работы</span>
@@ -524,7 +524,7 @@
 </section>
 
 <!-- ===== COMPARE ===== -->
-<section class="s bg-ink text-white">
+<section class="s bg-ink text-white" id="form">
   <div class="container-x">
     <div class="grid-12 mb-14">
       <div class="col-span-12 md:col-span-5">
