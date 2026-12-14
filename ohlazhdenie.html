@@ -379,7 +379,13 @@
   [class*="prod-card"]:hover:not(button):not(a), [class*="bnf"]:hover:not(button):not(a),
   [class*="tile"]:hover:not(button):not(a), .mon-b-card:hover:not(button):not(a) {
     box-shadow:none !important; transform:none !important;
-  }</style>
+  }  /* ── ohl-adv: красная полоса снизу карточки по ховеру + метрика справа ── */
+  .ohl-adv-cell { position:relative; }
+  .ohl-adv-cell > div:first-child { justify-content:flex-end; }
+  .ohl-adv-cell::after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px;
+    background:#E62B53; transform:scaleX(0); transform-origin:left center;
+    transition:transform .28s ease; pointer-events:none; z-index:2; }
+  .ohl-adv-cell:hover::after { transform:scaleX(1); }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -501,7 +507,7 @@
       <div class="hero-metric pr-6 border-r border-white/10">
         
     <div class="mono text-[10px] uppercase tracking-[.2em] text-white/55">[01] СНИЖЕНИЕ ТЕМПЕРАТУРЫ</div>
-        <div class="metric-num display num mt-1 leading-none">на 5–7<span class="text-[18px] text-white/65 ml-2">°C</span></div>
+        <div class="metric-num display num mt-1 leading-none"><span class="text-[18px] text-white/65 ml-2">на</span> 5–7<span class="text-[18px] text-white/65 ml-2">°C</span></div>
         <div class="text-[12px] text-white/65 mt-1">от исходного воздуха</div>
       </div>
       <div class="hero-metric px-6 md:border-r border-white/10">
@@ -521,10 +527,7 @@
       </div>
     </div>
   </div>
-</section>
-
-<!-- ===== PROBLEM ===== -->
-<section class="s bg-paper">
+</section><section class="s bg-card">
   <div class="container-x">
     <div class="grid-12 mb-14">
       <div class="col-span-12 md:col-span-5">
@@ -541,25 +544,22 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 border hairline-strong divide-y md:divide-y-0 md:divide-x divide-[rgba(14,14,16,0.18)] bg-white">
-      <div class="p-8">
-        <div class="flex items-start justify-between mb-12">
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">01</span>
+      <div class="ohl-adv-cell p-8" style="padding-top:24px;">
+        <div class="flex items-start justify-between mb-6">
           <span class="display num text-[40px] brand-text">+34 °C</span>
         </div>
         <h3 class="display text-[24px] tracking-tighter">Брак на окраске и сушке</h3>
         <p class="text-[14px] text-steel mt-3 leading-[1.6]">При температуре выше +30 °C на окрасочных участках возникают «шагрень», подтёки и дефекты покрытия, а в сушильных камерах сбивается режим полимеризации. Локальное охлаждение VIRSTON удерживает стабильный микроклимат в зоне нанесения</p>
       </div>
-      <div class="p-8">
-        <div class="flex items-start justify-between mb-12">
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">02</span>
+      <div class="ohl-adv-cell p-8" style="padding-top:24px;">
+        <div class="flex items-start justify-between mb-6">
           <span class="display num text-[40px] brand-text">−30 %</span>
         </div>
         <h3 class="display text-[24px] tracking-tighter">Производительность</h3>
         <p class="text-[14px] text-steel mt-3 leading-[1.6]">При работе в жару свыше +28 °C производительность персонала падает на 20–30 %, а санитарные нормы требуют сокращения смен и длительных перерывов. Охлаждение воздуха на 5–7 °C возвращает комфортные условия труда и штатный темп работы</p>
       </div>
-      <div class="p-8">
-        <div class="flex items-start justify-between mb-12">
-          <span class="mono text-[11px] tracking-[.2em] uppercase text-mute">03</span>
+      <div class="ohl-adv-cell p-8" style="padding-top:24px;">
+        <div class="flex items-start justify-between mb-6">
           <span class="display num text-[40px] brand-text">×10</span>
         </div>
         <h3 class="display text-[24px] tracking-tighter">Затраты на охлаждение</h3>
@@ -567,10 +567,7 @@
       </div>
     </div>
   </div>
-</section>
-
-<!-- ===== PRINCIPLE ===== -->
-<section class="s bg-card border-y hairline">
+</section><section class="s bg-paper border-y hairline">
   <div class="container-x">
     <div class="grid-12 mb-14">
       <div class="col-span-12 md:col-span-5">
@@ -666,11 +663,7 @@
       
     </div>
   </div>
-</section>
-
-<!-- ===== TWO TYPES ===== -->
-<!-- ===== ГДЕ РАБОТАЕТ · ЛЕНТА ===== -->
-<section class="bg-card border-y hairline">
+</section><section class="bg-card border-y hairline">
   <div class="container-x oh-tape">
     <div class="oh-tape-label"><span class="bar"></span><span>Где работает</span></div>
     <div class="oh-tape-view">
@@ -694,10 +687,7 @@
       </div>
     </div>
   </div>
-</section>
-
-<!-- ===== № 03 / ПРОЕКТЫ ===== -->
-<section id="cases" class="s bg-paper">
+</section><section id="cases" class="s bg-paper">
   <div class="container-x">
     <div class="flex items-center gap-3 mb-4">
       <span class="brand-bar w-6 h-[2px]"></span>
@@ -764,16 +754,7 @@
       </div>
     </div>
   </div>
-</section>
-
-<!-- ===== ВИДЕО С ОБЪЕКТА ===== -->
-
-
-<!-- ===== FAQ ===== -->
-
-
-<!-- ===== FORM ===== -->
-<section id="form" class="s bg-ink text-white form-dark">
+</section><section id="form" class="s bg-card ">
   <div class="container-x">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
       <div class="lg:col-span-5">
@@ -786,7 +767,7 @@
           Опишите объект и задачу — свяжемся в день обращения, чтобы уточнить детали и подготовить расчёт стоимости</p>
 
         <div class="mt-10 pt-6" style="width: 600px">
-          <div class="req-hairline" style="height:1px;background:rgba(255,255,255,.22);margin:28px 0;"></div>
+          <div class="req-hairline" style="height:1px;background:rgba(14,14,16,.16);margin:28px 0;"></div>
         <div class="mono text-[11px] tracking-[.2em] uppercase text-mute mb-3">Или напрямую</div>
           <a href="tel:+74991100080" class="display text-[28px] tracking-tighter block" style="font-size: 28px; width: 327px">+7 (499) 110-00-80</a>
           <a href="tel:+79253010555" class="display mt-3 text-[28px] tracking-tighter block text-steel">+7 (925) 301-05-55</a>
@@ -896,10 +877,20 @@
 
 
 <script>
-  document.getElementById('quickForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    document.getElementById('thanks').classList.remove('hidden');
-  });
+  (function(){
+    var cf = document.getElementById('contactForm');
+    if (cf) cf.addEventListener('submit', function(e){
+      e.preventDefault();
+      var th = document.getElementById('thanks');
+      if (th) th.classList.remove('hidden');
+    });
+    var qf = document.getElementById('quickForm');
+    if (qf) qf.addEventListener('submit', function(e){
+      e.preventDefault();
+      var th = document.getElementById('thanks');
+      if (th) th.classList.remove('hidden');
+    });
+  })();
 </script>
 
 <script>
