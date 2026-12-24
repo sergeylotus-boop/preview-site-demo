@@ -225,7 +225,7 @@
   @keyframes heroRise { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
 
     /* ── География: расположение старого сайта, стилистика нового ── */
-  .geo-grid { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+  .geo-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
     gap:clamp(20px,2vw,32px); align-items:start; }
   .geo-col { display:flex; flex-direction:column; gap:clamp(16px,2.2vh,24px); }
   .geo-card { position:relative; overflow:hidden; background:#fff;
@@ -263,13 +263,15 @@
   .geo-map iframe { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
   @media (max-width:1023px) { .geo-grid { grid-template-columns:1fr; } }
   /* ── География: красные флажки старого сайта, типографика нового ── */
-  .geo-ribbon { display:inline-flex; align-items:center; width:max-content; max-width:100%;
-    background:linear-gradient(90deg,#E62B53,#FF4F74); color:#fff;
-    font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:500;
-    letter-spacing:.15em; text-transform:uppercase; line-height:1;
-    padding:9px 32px 9px 14px;
-    clip-path:polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  .geo-ribbon { display:flex; align-items:center; gap:12px; width:auto; max-width:100%;
+    background:none; color:#0E0E10;
+    font-family:'Manrope',sans-serif; font-weight:700;
+    font-size:clamp(22px,calc(2.2vh + .6vw),30px);
+    letter-spacing:-.02em; text-transform:none; line-height:1.05;
+    padding:0; clip-path:none;
     margin:0 0 12px; }
+  .geo-ribbon::before { content:''; flex:0 0 auto; width:26px; height:26px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 2v20' stroke='%23E62B53' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M6 3l13 4.5L6 12z' fill='%23E62B53'/%3E%3C/svg%3E") center/contain no-repeat; }
   .geo-mapcap { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.14em;
     text-transform:uppercase; color:#8C8D92; margin-top:10px; line-height:1.6; }  /* ── Заголовок hero: размер точно как на главной ── */
   .hero-fit .hero-title { font-size:clamp(30px,calc(4.4vh + 1vw),64px); line-height:1.05; }
@@ -430,10 +432,8 @@
 
         <div class="geo-card">
           <div class="geo-ribbon">Россия</div>
-          <div class="geo-city">Смоленск</div>
-          <div class="geo-role">Головной офис · производство</div>
           <div class="geo-co">ООО «ИННОВАЦИИ И ТЕХНОЛОГИИ»</div>
-          <div class="geo-addr">214020, ул. Шевченко, 86, помещ. 5А</div>
+          <div class="geo-addr">214020, Россия, г. Смоленск, ул. Шевченко, д. 86, помещ. 5А</div>
           <ul class="geo-lines">
             <li><a href="tel:+78005000403">+7 (800) 500-04-03</a><button type="button" class="geo-copy" data-copy="+7 (800) 500-04-03">Copy</button></li>
             <li><a href="tel:+74991100080">+7 (499) 110-00-80</a><button type="button" class="geo-copy" data-copy="+7 (499) 110-00-80">Copy</button></li>
@@ -444,10 +444,8 @@
 
         <div class="geo-card">
           <div class="geo-ribbon">Беларусь</div>
-          <div class="geo-city">Минск</div>
-          <div class="geo-role">Офис продаж</div>
           <div class="geo-co">ООО «ВИРСТОН»</div>
-          <div class="geo-addr">220080, ул. Будславская, 31, эт. 2, пом. 5</div>
+          <div class="geo-addr">220080, Беларусь, г. Минск, ул. Будславская, 31, пом. 5, этаж 2</div>
           <ul class="geo-lines">
             <li><a href="tel:+375173360000">+375 (17) 336-00-00</a><button type="button" class="geo-copy" data-copy="+375 (17) 336-00-00">Copy</button></li>
             <li><a href="tel:+375173361515">+375 (17) 336-15-15</a><button type="button" class="geo-copy" data-copy="+375 (17) 336-15-15">Copy</button></li>
@@ -458,10 +456,7 @@
 
         <div class="geo-card">
           <div class="geo-ribbon">Казахстан</div>
-          <div class="geo-city">Алматы</div>
-          <div class="geo-role">Офис продаж</div>
-          <div class="geo-co">Представительство VIRSTON</div>
-          <div class="geo-addr">050065, г. Алматы, Алмалинский район</div>
+          <div class="geo-addr">050065, Казахстан, г. Алматы, Алмалинский район</div>
           <ul class="geo-lines">
             <li><a href="tel:+77172696006">+7 (717) 269-60-06</a><button type="button" class="geo-copy" data-copy="+7 (717) 269-60-06">Copy</button></li>
             <li><a href="tel:+74991100080">+7 (499) 110-00-80</a><button type="button" class="geo-copy" data-copy="+7 (499) 110-00-80">Copy</button></li>
@@ -474,10 +469,8 @@
       <div class="geo-side">
         <div class="geo-card">
           <div class="geo-ribbon">Производственный участок</div>
-          <div class="geo-city">Минск</div>
-          <div class="geo-role">Цех / отгрузка</div>
           <div class="geo-co">ООО «ВИРСТОН»</div>
-          <div class="geo-addr">220037, ул. Будславская, 31</div>
+          <div class="geo-addr">220080, Беларусь, г. Минск, ул. Будславская, 31, эт. 1</div>
           <ul class="geo-lines">
             <li><a href="tel:+375173360000">+375 (17) 336-00-00</a><button type="button" class="geo-copy" data-copy="+375 (17) 336-00-00">Copy</button></li>
             <li><a href="tel:+375445105050">+375 (44) 510-50-50</a><button type="button" class="geo-copy" data-copy="+375 (44) 510-50-50">Copy</button></li>
