@@ -375,7 +375,13 @@
     .uvl-adv-cell:first-child { border-top:0; }
   }  /* ── uvlazhnenie: отступ между иконкой и текстом в преимуществах ── */
   .uvl-adv-cell > *:first-child { margin-bottom:18px; }
-  .uvl-adv-cell > *:has(> svg) { margin-bottom:18px; }</style>
+  .uvl-adv-cell > *:has(> svg) { margin-bottom:18px; }  /* ── схема: туман кроссфейдом двух рендеров ── */
+  .dz-photo { position:relative; }
+  .sch-foglayer { position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    opacity:0; pointer-events:none; animation:fogPulse 8s ease-in-out infinite; }
+  @keyframes fogPulse { 0%,100% { opacity:0; } 12% { opacity:.95; } 48% { opacity:.9; } 66% { opacity:0; } }
+  @media (prefers-reduced-motion:reduce){ .sch-foglayer { animation:none; opacity:.9; } }  /* ── схема: видео с туманом базовым слоем ── */
+  .dz-photo video { width:100%; height:auto; display:block; }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -599,7 +605,7 @@
 
     <div class="dz-grid">
       <figure class="dz-photo">
-        <img src="assets/uvlag/schema.png" alt="Схема промышленной системы увлажнения с нумерацией узлов" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove();" />
+        <video class="dz-video" src="assets/uvlag/schema-video.mp4" poster="assets/uvlag/schema.png" autoplay muted loop playsinline preload="metadata" aria-label="Схема промышленной системы увлажнения с нумерацией узлов"></video>
         <figcaption>Схема · промышленная система увлажнения · узлы 1—6</figcaption>
       </figure>
       <div class="dz-legend">
@@ -1015,5 +1021,146 @@
   align();
 })();
 </script>
-</body>
+<style>
+  /* ── схема: живой туман и тултипы на узлах ── */
+  .sch-fog { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  .sch-fog i { position:absolute; border-radius:50%;
+    background:radial-gradient(closest-side, rgba(255,255,255,.9), rgba(255,255,255,.38) 55%, rgba(255,255,255,0) 78%);
+    filter:blur(6px); mix-blend-mode:screen; opacity:0;
+    transform:translate(-50%,-50%) scale(.6);
+    animation:schFog 4.6s ease-in-out infinite; }
+  @keyframes schFog {
+    0%   { opacity:0;  transform:translate(calc(-50% - var(--dx,0px)*.35), -50%) scale(.5); }
+    30%  { opacity:.5; transform:translate(calc(-50% + var(--dx,0px)*.1), -52%) scale(.85); }
+    60%  { opacity:.32; transform:translate(calc(-50% + var(--dx,0px)*.6), -55%) scale(1.05); }
+    100% { opacity:0;  transform:translate(calc(-50% + var(--dx,0px)), -60%) scale(1.25); }
+  }
+  .sch-pin { cursor:pointer; }
+  .sch-pin .sch-tip { position:absolute; left:50%; bottom:calc(100% + 12px);
+    transform:translateX(-50%) translateY(6px);
+    background:#0E0E10; color:#fff; font:600 12px 'Inter',sans-serif; letter-spacing:.02em;
+    padding:8px 11px; white-space:nowrap; opacity:0; pointer-events:none;
+    transition:opacity .18s ease, transform .18s ease; z-index:9;
+    box-shadow:0 10px 26px -10px rgba(14,14,16,.55); }
+  .sch-pin .sch-tip::after { content:''; position:absolute; left:50%; top:100%; transform:translateX(-50%);
+    border:6px solid transparent; border-top-color:#0E0E10; }
+  .sch-pin:hover .sch-tip, .sch-pin:focus .sch-tip { opacity:1; transform:translateX(-50%) translateY(0); }
+  @media (prefers-reduced-motion:reduce){ .sch-fog i { animation:none; opacity:.28; } }
+</style>
+<script>
+(function(){
+  var NAMES = {1:'Система фильтрации',2:'Установка высокого давления',3:'Шкаф управления',4:'Электромагнитный клапан',5:'Форсунки / трубы / арматура',6:'Датчик влажности / температуры'};
+  var SRC_W = 1194, SRC_H = 714;
+  var PUFFS = [
+    [355,75,86,0,4.6,-42],[450,75,86,.7,5.2,42],
+    [345,115,82,1.4,4.4,-42],[440,115,82,2.1,5.0,42],
+    [320,140,88,1.1,5.4,-46],[432,140,88,2.6,4.8,46],
+    [325,178,82,.4,5.1,-42],[412,178,82,1.8,4.6,42],
+    [300,208,86,.9,4.6,-46],[380,240,86,3.0,5.0,42],
+    [720,70,84,1.2,4.8,-42],[790,70,84,2.4,5.2,42],
+    [740,110,82,.6,4.4,-42],[828,110,82,1.5,5.0,42],
+    [878,128,84,2.0,5.3,42],
+    [785,152,82,3.0,4.6,-42],[902,152,82,.9,5.1,42],
+    [820,182,84,1.8,4.8,-42],[932,182,84,2.6,5.4,42],
+    [960,230,86,.4,4.5,42]
+  ];
+  function fogPos(imgEl){
+    var r = imgEl.getBoundingClientRect();
+    var Wb = r.width, Hb = r.height;
+    var Ws = imgEl.naturalWidth || SRC_W, Hs = imgEl.naturalHeight || SRC_H;
+    var s = Math.max(Wb/Ws, Hb/Hs);
+    var Wv = Wb/s, Hv = Hb/s;
+    var x0 = (Ws-Wv)/2, y0 = (Hs-Hv)/2;
+    return function(px, py){ return [ (px-x0)/Wv*100, (py-y0)/Hv*100 ]; };
+  }
+  function buildFog(wrap, imgEl){
+    var fog = document.createElement('div'); fog.className = 'sch-fog';
+    var puffs = PUFFS.map(function(p){
+      var i = document.createElement('i');
+      i.style.width = p[2]+'px'; i.style.height = Math.round(p[2]*.62)+'px';
+      i.style.animationDelay = p[3]+'s'; i.style.animationDuration = p[4]+'s';
+      i.style.setProperty('--dx', (p[5]||0)+'px');
+      fog.appendChild(i);
+      return { el:i, px:p[0], py:p[1] };
+    });
+    function layout(){
+      var m = fogPos(imgEl);
+      puffs.forEach(function(o){ var c = m(o.px, o.py); o.el.style.left = c[0].toFixed(2)+'%'; o.el.style.top = c[1].toFixed(2)+'%'; });
+    }
+    wrap.appendChild(fog);
+    layout();
+    window.addEventListener('resize', layout);
+    if (imgEl.complete) { layout(); } else { imgEl.addEventListener('load', layout); }
+  }
+  function leaf(el){ return el.children.length === 0; }
+  var cap = null;
+  document.querySelectorAll('figcaption,div,span,p').forEach(function(el){
+    if (!cap && leaf(el) && /промышленная система увлажнения/i.test(el.textContent || '')) cap = el;
+  });
+  if (!cap) return;
+  var box = cap.closest('figure') || cap.parentElement;
+  while (box && box.parentElement && !box.querySelector('img')) box = box.parentElement;
+  if (!box) return;
+  var img = box.querySelector('img');
+  var wrap = img ? img.parentElement : box;
+  if (getComputedStyle(wrap).position === 'static') wrap.style.position = 'relative';
+  
+  box.querySelectorAll('*').forEach(function(el){
+    if (!leaf(el)) return;
+    var t = (el.textContent || '').trim();
+    if (!/^[1-6]$/.test(t)) return;
+    var pin = el;
+    for (var k = 0; k < 3 && pin.parentElement; k++){
+      var cs = getComputedStyle(pin);
+      if (cs.borderRadius !== '0px' || cs.position === 'absolute') break;
+      pin = pin.parentElement;
+    }
+    if (pin.querySelector('.sch-tip')) return;
+    pin.classList.add('sch-pin');
+    pin.setAttribute('tabindex', '0');
+    var tip = document.createElement('span');
+    tip.className = 'sch-tip';
+    tip.textContent = NAMES[t] || '';
+    pin.appendChild(tip);
+  });
+})();
+</script><script>
+/* ── sch-calib: Alt+клик по схеме копирует координаты клуба ── */
+(function(){
+  function leaf(el){ return el.children.length === 0; }
+  var cap = null;
+  document.querySelectorAll('figcaption,div,span,p').forEach(function(el){
+    if (!cap && leaf(el) && /промышленная система увлажнения/i.test(el.textContent || '')) cap = el;
+  });
+  if (!cap) return;
+  var box = cap.closest('figure') || cap.parentElement;
+  while (box && box.parentElement && !box.querySelector('img')) box = box.parentElement;
+  if (!box) return;
+  var img = box.querySelector('img'); var wrap = img ? img.parentElement : box;
+  wrap.addEventListener('click', function(ev){
+    if (!ev.altKey) return;
+    ev.preventDefault();
+    var r = wrap.getBoundingClientRect();
+    var x = ((ev.clientX - r.left) / r.width * 100).toFixed(1);
+    var y = ((ev.clientY - r.top) / r.height * 100).toFixed(1);
+    var s = x + ',' + y;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s);
+    console.log('PUFF [' + s + ']');
+  }, true);
+})();
+</script><script>
+/* ── schema-video-autoplay: играет в кадре, пауза вне экрана ── */
+(function(){
+  var v = document.querySelector('.dz-photo video');
+  if (!v) return;
+  var kick = function(){ v.play().catch(function(){}); };
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if (en.isIntersecting) { v.play().catch(function(){}); } else { v.pause(); } });
+    }, { threshold: .2 });
+    io.observe(v);
+  }
+  document.addEventListener('pointerdown', kick, { once: true });
+})();
+</script></body>
 </html>
