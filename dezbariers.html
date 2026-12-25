@@ -389,7 +389,8 @@
   .dez-adv-cell::after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px;
     background:#E62B53; transform:scaleX(0); transform-origin:left center;
     transition:transform .28s ease; pointer-events:none; z-index:2; }
-  .dez-adv-cell:hover::after { transform:scaleX(1); }</style>
+  .dez-adv-cell:hover::after { transform:scaleX(1); }  /* ── dezbariers: видео принципа работы ── */
+  figure video, .dz-photo video { width:100%; height:auto; display:block; }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -590,7 +591,7 @@
 
     <div class="dz-grid">
       <figure class="dz-photo">
-        <img src="assets/dezbariers/dezb-rabota.png" alt="Схема дезбарьера VIRSTON с нумерацией узлов" loading="lazy" />
+        <video class="dz-video" src="assets/dezbariers/principle-video.mp4" poster="assets/dezbariers/dezb-rabota.png" autoplay muted loop playsinline preload="metadata" aria-label="Видео: принцип работы дезбарьера VIRSTON"></video>
         <figcaption>Схема · дезбарьер VIRSTON · нумерация узлов 1—9</figcaption>
       </figure>
       <div class="dz-legend">
@@ -992,5 +993,19 @@
   align();
 })();
 </script>
-</body>
+<script>
+/* ── video-autoplay-dez: играет в кадре, пауза вне экрана ── */
+(function(){
+  var v = document.querySelector('figure video');
+  if (!v) return;
+  var kick = function(){ v.play().catch(function(){}); };
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if (en.isIntersecting) { v.play().catch(function(){}); } else { v.pause(); } });
+    }, { threshold: .2 });
+    io.observe(v);
+  }
+  document.addEventListener('pointerdown', kick, { once: true });
+})();
+</script></body>
 </html>
