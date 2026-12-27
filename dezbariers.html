@@ -390,7 +390,12 @@
     background:#E62B53; transform:scaleX(0); transform-origin:left center;
     transition:transform .28s ease; pointer-events:none; z-index:2; }
   .dez-adv-cell:hover::after { transform:scaleX(1); }  /* ── dezbariers: видео принципа работы ── */
-  figure video, .dz-photo video { width:100%; height:auto; display:block; }</style>
+  figure video, .dz-photo video { width:100%; height:auto; display:block; }  /* ── dezbariers: слой-маска с цифрами поверх видео ── */
+  figure { position:relative; }
+  .dz-video-mask { position:absolute; inset:0; width:100%; height:100%;
+    object-fit:fill; pointer-events:none; z-index:4; }  /* ── dezbariers: маска строго по кадру видео ── */
+  .dz-video-wrap { position:relative; }
+  .dz-video-mask.is-off { display:none; }</style>
   <link rel="stylesheet" href="assets/shared/topbar.css" />
 </head>
 <body class="antialiased">
@@ -591,7 +596,7 @@
 
     <div class="dz-grid">
       <figure class="dz-photo">
-        <video class="dz-video" src="assets/dezbariers/principle-video.mp4" poster="assets/dezbariers/dezb-rabota.png" autoplay muted loop playsinline preload="metadata" aria-label="Видео: принцип работы дезбарьера VIRSTON"></video>
+        <div class="dz-video-wrap"><video class="dz-video" src="assets/dezbariers/principle-video.mp4" poster="assets/dezbariers/dezb-rabota.png" autoplay muted loop playsinline preload="metadata" aria-label="Видео: принцип работы дезбарьера VIRSTON"></video><img class="dz-video-mask" src="assets/dezbariers/maska.png" alt="" aria-hidden="true" /></div>
         <figcaption>Схема · дезбарьер VIRSTON · нумерация узлов 1—9</figcaption>
       </figure>
       <div class="dz-legend">
